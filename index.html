@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -183,10 +184,63 @@
       display: flex;
       justify-content: space-around;
       padding: 12px 3px calc(12px + env(safe-area-inset-bottom));
+      z-index: 10;
     }
     .nav a { text-decoration: none; color: #8956b5; font-size: 11px; text-align: center; }
     .nav span { display: block; font-size: 21px; margin-bottom: 3px; }
     section { scroll-margin-top: 15px; }
+
+    /* WORKOUT PLANNER */
+    .workout-day {
+      background: white;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 12px 0;
+      box-shadow: 0 4px 15px #8956b510;
+    }
+    .workout-day h3 { color: #8956b5; }
+    .workout-tag {
+      display: inline-block;
+      background: #f0e8fa;
+      color: #8956b5;
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      margin: 3px 3px 3px 0;
+    }
+    .exercise {
+      padding: 11px 0;
+      border-bottom: 1px solid #f3eaf5;
+    }
+    .exercise:last-child { border-bottom: 0; }
+    .exercise p { font-size: 13px; line-height: 1.5; margin: 5px 0; }
+    .exercise input {
+      width: 85px;
+      padding: 8px;
+      border: 1px solid #eadcf0;
+      border-radius: 9px;
+      margin: 4px;
+    }
+    .exercise label { font-size: 12px; }
+    .workout-complete {
+      width: 20px;
+      height: 20px;
+      accent-color: #8956b5;
+    }
+    .workout-done {
+      background: #e8f6f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .workout-alternative {
+      background: #fff7fb;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
   </style>
 </head>
 
@@ -247,16 +301,234 @@
       <div class="tile yellow">
         <div class="emoji">🏋️</div>
         <h3>Move</h3>
-        <p>Explore today's workout</p>
+        <p><a href="#workouts" style="color:#8956b5">Explore today's workout</a></p>
         <p class="small">Strong, happy and blooming! 💗</p>
       </div>
     </div>
+
+    <!-- WORKOUT PLANNER -->
+    <section id="workouts">
+      <h2>🏋️ My Workout Planner</h2>
+      <div class="tracker">
+        <p class="small">Your default plan has four gym days: Monday, Tuesday, Thursday and Saturday. Choose a gym workout or use the home and outdoor alternatives. Start gently, use comfortable weights and focus on good technique.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="small">Weekly gym days</span>
+            <strong>4 days</strong>
+          </div>
+          <div class="stat">
+            <span class="small">Your workout week</span>
+            <strong id="workoutCount">0 / 4</strong>
+          </div>
+        </div>
+
+        <p class="small" id="workoutProgress">Every workout is progress, even when you take things slowly.</p>
+
+        <div class="workout-day">
+          <h3>🌷 Monday – Legs & Glutes</h3>
+          <span class="workout-tag">Gym</span>
+          <span class="workout-tag">Lower body</span>
+          <p class="small">Warm up: 5–10 minutes of easy treadmill walking.</p>
+
+          <div class="exercise">
+            <strong>1. Leg press</strong>
+            <p>3 sets × 10–12 reps · Rest 90 seconds</p>
+            <p class="small">Push through your feet. Keep your knees in line with your toes and avoid locking your knees.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-1" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>2. Seated leg curl</strong>
+            <p>3 sets × 10–12 reps · Rest 60–90 seconds</p>
+            <p class="small">Curl the pad towards you slowly. Control the movement on the way back.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-2" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>3. Glute bridge</strong>
+            <p>3 sets × 12 reps · Rest 60 seconds</p>
+            <p class="small">Lift your hips gently, squeeze your glutes and avoid arching your lower back.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-3" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>4. Hip abduction machine</strong>
+            <p>2 sets × 12–15 reps · Rest 60 seconds</p>
+            <p class="small">Move your knees outward slowly and return with control.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-4" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>5. Calf raises</strong>
+            <p>2 sets × 12 reps · Rest 45–60 seconds</p>
+            <p class="small">Rise onto your toes, pause briefly and lower slowly.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-5" placeholder="kg"></label>
+          </div>
+
+          <div class="workout-alternative">
+            <strong>🏡 Home alternative:</strong> Chair squats, glute bridges, supported reverse lunges and calf raises.
+
+            <br><strong>🌳 Outdoor alternative:</strong> Brisk walking, gentle hill walking and step-ups on a safe low step.
+          </div>
+          <p><label><input class="workout-complete" type="checkbox" id="done-mon"> I completed Monday's workout</label></p>
+        </div>
+
+        <div class="workout-day">
+          <h3>💜 Tuesday – Back, Arms & Core</h3>
+          <span class="workout-tag">Gym</span>
+          <span class="workout-tag">Upper body</span>
+          <p class="small">Warm up: 5 minutes of easy walking or cycling.</p>
+
+          <div class="exercise">
+            <strong>1. Lat pulldown</strong>
+            <p>3 sets × 10–12 reps · Rest 60–90 seconds</p>
+            <p class="small">Pull the bar towards your upper chest. Keep your shoulders relaxed.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-1" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>2. Seated cable row</strong>
+            <p>3 sets × 10–12 reps · Rest 60–90 seconds</p>
+            <p class="small">Pull towards your waist while keeping your back comfortable and steady.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-2" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>3. Chest press machine</strong>
+            <p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
+            <p class="small">Push forward smoothly. Keep your shoulders down and wrists comfortable.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-3" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>4. Dumbbell bicep curl</strong>
+            <p>2 sets × 10 reps · Rest 60 seconds</p>
+            <p class="small">Keep your elbows near your sides. Record the weight of each dumbbell.</p>
+            <label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-tue-4" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>5. Bird dog</strong>
+            <p>2 sets × 8 reps per side · Rest 45 seconds</p>
+            <p class="small">On hands and knees, extend opposite arm and leg without twisting your body.</p>
+            <label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-tue-5" placeholder="kg"></label>
+          </div>
+
+          <div class="workout-alternative">
+            <strong>🏡 Home alternative:</strong> Resistance-band rows, wall push-ups, light dumbbell curls and bird dogs.
+
+            <br><strong>🌳 Outdoor alternative:</strong> Comfortable brisk walking with gentle arm movements and a short bodyweight routine.
+          </div>
+          <p><label><input class="workout-complete" type="checkbox" id="done-tue"> I completed Tuesday's workout</label></p>
+        </div>
+
+        <div class="workout-day">
+          <h3>🌿 Thursday – Cardio & Full Body</h3>
+          <span class="workout-tag">Gym</span>
+          <span class="workout-tag">Cardio</span>
+          <p class="small">Warm up: 5 minutes of gentle movement.</p>
+
+          <div class="exercise">
+            <strong>1. Treadmill walk</strong>
+            <p>10–15 minutes · Comfortable pace</p>
+            <p class="small">Start with a pace where you can still speak comfortably. Increase only if it feels good.</p>
+          </div>
+          <div class="exercise">
+            <strong>2. Goblet squat to a comfortable depth</strong>
+            <p>2 sets × 10 reps · Rest 60–90 seconds</p>
+            <p class="small">Hold one light dumbbell close to your chest, sit back and stand up smoothly.</p>
+            <label>Dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-1" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>3. Dumbbell shoulder press</strong>
+            <p>2 sets × 10 reps · Rest 60 seconds</p>
+            <p class="small">Use light weights and press overhead only through a comfortable range.</p>
+            <label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-2" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>4. Cable or machine row</strong>
+            <p>2 sets × 12 reps · Rest 60 seconds</p>
+            <p class="small">Pull with control, keeping your shoulders relaxed.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-thu-3" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>5. Dead bug</strong>
+            <p>2 sets × 8 reps per side · Rest 45 seconds</p>
+            <p class="small">Lie on your back and slowly lower opposite arm and leg while keeping your back comfortable.</p>
+          </div>
+
+          <div class="workout-alternative">
+            <strong>🏡 Home alternative:</strong> Marching in place, chair squats, wall push-ups, light dumbbell shoulder presses and dead bugs.
+
+            <br><strong>🌳 Outdoor alternative:</strong> A comfortable walk with short brisk intervals, followed by gentle bodyweight movements.
+          </div>
+          <p><label><input class="workout-complete" type="checkbox" id="done-thu"> I completed Thursday's workout</label></p>
+        </div>
+
+        <div class="workout-day">
+          <h3>🌸 Saturday – Legs, Glutes & Strength</h3>
+          <span class="workout-tag">Gym</span>
+          <span class="workout-tag">Strength</span>
+          <p class="small">Warm up: 5–10 minutes of easy walking.</p>
+
+          <div class="exercise">
+            <strong>1. Leg extension machine</strong>
+            <p>2 sets × 10–12 reps · Rest 60 seconds</p>
+            <p class="small">Extend your legs smoothly without snapping your knees straight.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-1" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>2. Dumbbell Romanian deadlift</strong>
+            <p>2 sets × 10 reps · Rest 90 seconds</p>
+            <p class="small">Keep a soft bend in your knees, push your hips back and keep weights close to your legs. Ask a trainer to check your technique.</p>
+            <label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-sat-2" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>3. Supported step-ups</strong>
+            <p>2 sets × 8 reps per leg · Rest 60 seconds</p>
+            <p class="small">Use a low stable step and hold support if needed.</p>
+            <label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-sat-3" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>4. Hip abduction machine</strong>
+            <p>2 sets × 12 reps · Rest 60 seconds</p>
+            <p class="small">Use a comfortable resistance and control each repetition.</p>
+            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-4" placeholder="kg"></label>
+          </div>
+          <div class="exercise">
+            <strong>5. Gentle stretching</strong>
+            <p>5 minutes · Relaxed breathing</p>
+            <p class="small">Stretch gently without bouncing or forcing a position.</p>
+          </div>
+
+          <div class="workout-alternative">
+            <strong>🏡 Home alternative:</strong> Chair squats, hip hinges, supported step-ups and glute bridges.
+
+            <br><strong>🌳 Outdoor alternative:</strong> A comfortable walk, gentle hill walking and supported bodyweight squats.
+          </div>
+          <p><label><input class="workout-complete" type="checkbox" id="done-sat"> I completed Saturday's workout</label></p>
+        </div>
+
+        <div class="workout-day">
+          <h3>🦋 Recovery days</h3>
+          <p><strong>Wednesday, Friday and Sunday</strong></p>
+          <p class="small">Rest is part of getting stronger. Choose gentle walking, stretching, mobility or complete rest. You do not need to exercise every day.</p>
+        </div>
+
+        <div class="workout-day">
+          <h3>📊 Your workout history</h3>
+          <p class="small">Your exercise weights and completed workout days are saved in this browser.</p>
+          <div id="workoutHistory">
+            <p class="small">Your workout records will appear here.</p>
+          </div>
+          <button onclick="saveWorkoutWeights()">Save exercise weights</button>
+          <p id="workoutMessage" class="small" aria-live="polite"></p>
+        </div>
+
+        <div class="workout-alternative">
+          <strong>💗 A little reminder from Edha</strong>
+          <p>Start with light or no weights until you are comfortable with each movement. Increase resistance only when you can complete all repetitions with good technique and no pain. Ask a qualified gym trainer to demonstrate unfamiliar machines. Stop if you feel pain, dizziness or unwell.</p>
+        </div>
+      </div>
+    </section>
 
     <section id="weight">
       <h2>⚖️ My Weight Journey</h2>
       <div class="tracker">
         <p class="small">Your journey is personal. Choose your own starting weight and goal.</p>
-
         <div class="field">
           <label for="startWeight">Starting weight (kg)</label>
           <input id="startWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68">
@@ -288,7 +560,6 @@
         <div id="weightChart" class="chart">
           <p class="small">Your chart will appear after you add weight entries.</p>
         </div>
-
         <h3>🌸 Weight history</h3>
         <div id="weightHistory"><p class="small">No weight entries yet.</p></div>
       </div>
@@ -297,8 +568,7 @@
     <section id="measurements">
       <h2>📏 Body Measurements</h2>
       <div class="tracker">
-        <p class="small">Your body is more than a number on a scale. Record the measurements you choose in centimetres. We recommend checking every 2–4 weeks, under similar conditions.</p>
-
+        <p class="small">Record measurements in centimetres. We recommend checking every 2–4 weeks under similar conditions.</p>
         <div class="field">
           <label for="waist">Waist (cm)</label>
           <input id="waist" type="number" min="1" max="300" step="0.1" placeholder="e.g. 78">
@@ -315,19 +585,12 @@
           <label for="chest">Bust / chest (cm)</label>
           <input id="chest" type="number" min="1" max="300" step="0.1" placeholder="e.g. 90">
         </div>
-
         <button onclick="saveMeasurements()">Save measurements</button>
         <p class="small" id="measurementMessage" aria-live="polite"></p>
-
         <h3>🌷 Your latest measurements</h3>
-        <div id="latestMeasurements">
-          <p class="small">Your measurements will appear here after your first entry.</p>
-        </div>
-
+        <div id="latestMeasurements"><p class="small">Your measurements will appear here after your first entry.</p></div>
         <h3>💗 Your measurement history</h3>
-        <div id="measurementHistory">
-          <p class="small">No measurement entries yet.</p>
-        </div>
+        <div id="measurementHistory"><p class="small">No measurement entries yet.</p></div>
       </div>
     </section>
 
@@ -354,9 +617,10 @@
 
   <nav class="nav">
     <a href="#"><span>🏠</span>Home</a>
+    <a href="#workouts"><span>🏋️</span>Move</a>
     <a href="#habits"><span>🌷</span>Habits</a>
     <a href="#weight"><span>⚖️</span>Weight</a>
-    <a href="#measurements"><span>📏</span>Measurements</a>
+    <a href="#measurements"><span>📏</span>Measures</a>
   </nav>
 
   <script>
@@ -557,7 +821,6 @@
         });
       }
     }
-
     renderWeight();
 
     // BODY MEASUREMENTS TRACKER
@@ -605,11 +868,8 @@
 
       const entry = { date: todayKey, ...measurements };
 
-      if (existingIndex >= 0) {
-        measurementEntries[existingIndex] = entry;
-      } else {
-        measurementEntries.push(entry);
-      }
+      if (existingIndex >= 0) measurementEntries[existingIndex] = entry;
+      else measurementEntries.push(entry);
 
       measurementEntries.sort((a, b) => a.date.localeCompare(b.date));
 
@@ -630,7 +890,6 @@
     function renderMeasurements() {
       const latestContainer = document.getElementById("latestMeasurements");
       const historyContainer = document.getElementById("measurementHistory");
-
       latestContainer.innerHTML = "";
       historyContainer.innerHTML = "";
 
@@ -658,10 +917,8 @@
 
         const card = document.createElement("div");
         card.className = "measurement-card";
-
         const title = document.createElement("strong");
         title.textContent = names[field] + ": " + latest[field] + " cm";
-
         const detail = document.createElement("p");
         detail.className = "small";
 
@@ -679,19 +936,15 @@
         latestContainer.appendChild(card);
       });
 
-      const historyList = measurementEntries.slice().reverse();
-
-      historyList.forEach(entry => {
+      measurementEntries.slice().reverse().forEach(entry => {
         const card = document.createElement("div");
         card.className = "measurement-card";
-
         const date = document.createElement("strong");
         date.textContent = entry.date;
         card.appendChild(date);
 
         measurementFields.forEach(field => {
           if (entry[field] === null || entry[field] === undefined) return;
-
           const line = document.createElement("p");
           line.className = "small";
           line.textContent = names[field] + ": " + entry[field] + " cm";
@@ -701,8 +954,141 @@
         historyContainer.appendChild(card);
       });
     }
-
     renderMeasurements();
+
+    // WORKOUT TRACKER
+    const workoutDays = ["mon", "tue", "thu", "sat"];
+    const exerciseIds = [
+      "weight-mon-1", "weight-mon-2", "weight-mon-3", "weight-mon-4", "weight-mon-5",
+      "weight-tue-1", "weight-tue-2", "weight-tue-3", "weight-tue-4", "weight-tue-5",
+      "weight-thu-1", "weight-thu-2", "weight-thu-3",
+      "weight-sat-1", "weight-sat-2", "weight-sat-3", "weight-sat-4"
+    ];
+
+    function getWeekKey() {
+      const date = new Date();
+      const day = date.getDay();
+      date.setDate(date.getDate() - ((day + 6) % 7));
+      return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+    }
+
+    const workoutWeekKey = "bloomzy-workouts-" + getWeekKey();
+    const workoutWeightKey = "bloomzy-exercise-weights";
+    let workoutRecords = readSaved(workoutWeekKey, {});
+    let exerciseWeights = readSaved(workoutWeightKey, {});
+
+    function renderWorkout() {
+      let count = 0;
+
+      workoutDays.forEach(day => {
+        const checkbox = document.getElementById("done-" + day);
+        checkbox.checked = workoutRecords[day] === true;
+        if (checkbox.checked) count++;
+
+        checkbox.onchange = () => {
+          workoutRecords[day] = checkbox.checked;
+          localStorage.setItem(workoutWeekKey, JSON.stringify(workoutRecords));
+          renderWorkout();
+        };
+      });
+
+      document.getElementById("workoutCount").textContent = count + " / 4";
+      document.getElementById("workoutProgress").textContent =
+        count === 4
+          ? "Amazing! You've completed all four planned workouts this week! 🌸"
+          : count + " of 4 planned gym days completed. Every little step counts! 💗";
+
+      exerciseIds.forEach(id => {
+        const input = document.getElementById(id);
+        if (input && exerciseWeights[id] !== undefined) {
+          input.value = exerciseWeights[id];
+        }
+      });
+
+      renderWorkoutHistory();
+    }
+
+    function saveWorkoutWeights() {
+      const updatedWeights = {};
+
+      exerciseIds.forEach(id => {
+        const input = document.getElementById(id);
+        const value = input.value.trim();
+
+        if (value !== "") {
+          const number = Number(value);
+          if (!Number.isFinite(number) || number < 0 || number > 1000) {
+            updatedWeights.invalid = true;
+          } else {
+            updatedWeights[id] = number;
+          }
+        }
+      });
+
+      if (updatedWeights.invalid) {
+        document.getElementById("workoutMessage").textContent =
+          "Please enter valid exercise weights in kg.";
+        return;
+      }
+
+      exerciseIds.forEach(id => {
+        if (updatedWeights[id] !== undefined) {
+          exerciseWeights[id] = updatedWeights[id];
+        }
+      });
+
+      localStorage.setItem(workoutWeightKey, JSON.stringify(exerciseWeights));
+      document.getElementById("workoutMessage").textContent =
+        "Your exercise weights have been saved! 💗";
+      renderWorkoutHistory();
+    }
+
+    function renderWorkoutHistory() {
+      const container = document.getElementById("workoutHistory");
+      container.innerHTML = "";
+
+      const names = {
+        "weight-mon-1": "Monday – Leg press",
+        "weight-mon-2": "Monday – Leg curl",
+        "weight-mon-3": "Monday – Glute bridge",
+        "weight-mon-4": "Monday – Hip abduction",
+        "weight-mon-5": "Monday – Calf raises",
+        "weight-tue-1": "Tuesday – Lat pulldown",
+        "weight-tue-2": "Tuesday – Seated row",
+        "weight-tue-3": "Tuesday – Chest press",
+        "weight-tue-4": "Tuesday – Bicep curl",
+        "weight-tue-5": "Tuesday – Bird dog",
+        "weight-thu-1": "Thursday – Goblet squat",
+        "weight-thu-2": "Thursday – Shoulder press",
+        "weight-thu-3": "Thursday – Row",
+        "weight-sat-1": "Saturday – Leg extension",
+        "weight-sat-2": "Saturday – Romanian deadlift",
+        "weight-sat-3": "Saturday – Step-ups",
+        "weight-sat-4": "Saturday – Hip abduction"
+      };
+
+      let found = false;
+      exerciseIds.forEach(id => {
+        if (exerciseWeights[id] === undefined) return;
+        found = true;
+        const item = document.createElement("div");
+        item.className = "history-item";
+        const name = document.createElement("span");
+        name.textContent = names[id];
+        const weight = document.createElement("strong");
+        weight.textContent = exerciseWeights[id] + " kg";
+        item.append(name, weight);
+        container.appendChild(item);
+      });
+
+      if (!found) {
+        container.innerHTML = '<p class="small">No exercise weights saved yet.</p>';
+      }
+    }
+
+    renderWorkout();
 
     // SERVICE WORKER
     if ("serviceWorker" in navigator) {
