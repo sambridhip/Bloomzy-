@@ -1,1102 +1,706 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bloomzy — Grow happy. Glow strong.</title>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#F6A8D0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bloomzy">
-  <link rel="apple-touch-icon" href="./icons/bloomzy-192.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomzy — Grow happy. Glow strong.</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#F6A8D0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloomzy">
+<link rel="apple-touch-icon" href="./icons/bloomzy-192.png">
 
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #fff8fc;
-      color: #60476f;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    header {
-      padding: 24px 20px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo { font-size: 28px; font-weight: 800; color: #8956b5; }
-    .tag { font-size: 10px; letter-spacing: 1.5px; color: #a27cb5; }
-    .mascot { font-size: 40px; }
-    main { padding: 12px 18px 100px; max-width: 600px; margin: auto; }
-    .welcome {
-      background: linear-gradient(135deg, #f9ddec, #eee3fc);
-      padding: 22px;
-      border-radius: 24px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-    .welcome h1 { font-size: 23px; margin: 0 0 8px; color: #8956b5; }
-    .welcome p { margin: 0; line-height: 1.5; }
-    .edha-message {
-      background: linear-gradient(135deg, #fff0f7, #f1eaff);
-      padding: 18px;
-      border-radius: 22px;
-      margin-top: 16px;
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-    .edha-message h2 { font-size: 17px; margin: 0 0 8px; color: #8956b5; }
-    .edha-message p { margin: 0; line-height: 1.6; font-size: 14px; }
-    .message-icon { font-size: 38px; }
-    .edha { font-size: 65px; }
-    h2 { font-size: 19px; color: #8956b5; margin: 25px 0 13px; }
-    h3 { margin: 8px 0 5px; font-size: 15px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .tile { padding: 17px; border-radius: 19px; min-height: 125px; }
-    .tile .emoji { font-size: 27px; }
-    .tile p { margin: 0; font-size: 14px; }
-    .pink { background: #fce8f2; }
-    .lav { background: #f0e8fa; }
-    .mint { background: #e8f6f0; }
-    .yellow { background: #fff2d9; }
-    .habits, .tracker {
-      background: white;
-      border-radius: 20px;
-      padding: 17px;
-      box-shadow: 0 4px 18px #8956b510;
-    }
-    .habit {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid #f3eaf5;
-    }
-    .habit:last-of-type { border: 0; }
-    input[type="checkbox"] { width: 21px; height: 21px; accent-color: #b77bd0; }
-    .habit label { flex: 1; }
-    button {
-      border: 0;
-      border-radius: 14px;
-      padding: 11px 15px;
-      background: #8956b5;
-      color: white;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .water {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-    .water button { padding: 9px 13px; }
-    .small { font-size: 12px; color: #987fa5; line-height: 1.5; }
-    .field { margin: 13px 0; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .field input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #eadcf0;
-      border-radius: 12px;
-      background: #fffafd;
-      color: #60476f;
-      font-size: 16px;
-    }
-    .button-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 15px 0;
-    }
-    .stat {
-      background: #fff0f7;
-      border-radius: 15px;
-      padding: 13px;
-    }
-    .stat strong {
-      display: block;
-      font-size: 21px;
-      color: #8956b5;
-      margin-top: 5px;
-    }
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 0;
-      border-bottom: 1px solid #f3eaf5;
-      font-size: 14px;
-    }
-    .history-item:last-child { border-bottom: 0; }
-    .chart {
-      display: flex;
-      align-items: end;
-      gap: 9px;
-      height: 145px;
-      padding: 15px 4px 0;
-      overflow-x: auto;
-    }
-    .bar-wrap {
-      min-width: 34px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: end;
-      height: 100%;
-      gap: 5px;
-    }
-    .bar {
-      width: 22px;
-      min-height: 5px;
-      background: linear-gradient(#c9a9f2, #f6a8d0);
-      border-radius: 8px 8px 3px 3px;
-    }
-    .bar-label { font-size: 10px; color: #987fa5; }
-    .measurement-card {
-      background: #fff7fb;
-      border-radius: 14px;
-      padding: 12px;
-      margin: 10px 0;
-    }
-    .measurement-card strong { color: #8956b5; }
-    .nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      box-shadow: 0 -3px 16px #8956b510;
-      display: flex;
-      justify-content: space-around;
-      padding: 12px 3px calc(12px + env(safe-area-inset-bottom));
-      z-index: 10;
-    }
-    .nav a { text-decoration: none; color: #8956b5; font-size: 11px; text-align: center; }
-    .nav span { display: block; font-size: 21px; margin-bottom: 3px; }
-    section { scroll-margin-top: 15px; }
-
-    /* WORKOUT PLANNER */
-    .workout-day {
-      background: white;
-      border-radius: 18px;
-      padding: 15px;
-      margin: 12px 0;
-      box-shadow: 0 4px 15px #8956b510;
-    }
-    .workout-day h3 { color: #8956b5; }
-    .workout-tag {
-      display: inline-block;
-      background: #f0e8fa;
-      color: #8956b5;
-      padding: 5px 9px;
-      border-radius: 10px;
-      font-size: 11px;
-      margin: 3px 3px 3px 0;
-    }
-    .exercise {
-      padding: 11px 0;
-      border-bottom: 1px solid #f3eaf5;
-    }
-    .exercise:last-child { border-bottom: 0; }
-    .exercise p { font-size: 13px; line-height: 1.5; margin: 5px 0; }
-    .exercise input {
-      width: 85px;
-      padding: 8px;
-      border: 1px solid #eadcf0;
-      border-radius: 9px;
-      margin: 4px;
-    }
-    .exercise label { font-size: 12px; }
-    .workout-complete {
-      width: 20px;
-      height: 20px;
-      accent-color: #8956b5;
-    }
-    .workout-done {
-      background: #e8f6f0;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-    .workout-alternative {
-      background: #fff7fb;
-      padding: 12px;
-      border-radius: 12px;
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8fc;color:#60476f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:800;color:#8956b5}
+.tag{font-size:10px;letter-spacing:1.5px;color:#a27cb5}
+.mascot{font-size:40px}
+main{padding:12px 18px 100px;max-width:650px;margin:auto}
+.welcome{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:22px;border-radius:24px;display:flex;gap:12px;align-items:center}
+.welcome h1{font-size:23px;margin:0 0 8px;color:#8956b5}
+.welcome p{margin:0;line-height:1.5}
+.edha-message{background:linear-gradient(135deg,#fff0f7,#f1eaff);padding:18px;border-radius:22px;margin-top:16px;display:flex;gap:14px;align-items:center}
+.edha-message h2{font-size:17px;margin:0 0 8px;color:#8956b5}
+.edha-message p{margin:0;line-height:1.6;font-size:14px}
+.message-icon{font-size:38px}
+.edha{font-size:65px}
+h2{font-size:19px;color:#8956b5;margin:25px 0 13px}
+h3{margin:8px 0 5px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:17px;border-radius:19px;min-height:125px}
+.tile .emoji{font-size:27px}
+.tile p{margin:0;font-size:14px}
+.pink{background:#fce8f2}
+.lav{background:#f0e8fa}
+.mint{background:#e8f6f0}
+.yellow{background:#fff2d9}
+.habits,.tracker{background:white;border-radius:20px;padding:17px;box-shadow:0 4px 18px #8956b510}
+.habit{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3eaf5}
+.habit:last-of-type{border:0}
+input[type=checkbox]{width:21px;height:21px;accent-color:#b77bd0}
+.habit label{flex:1}
+button{border:0;border-radius:14px;padding:11px 15px;background:#8956b5;color:white;font-size:14px;font-weight:600;cursor:pointer}
+.water{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.water button{padding:9px 13px}
+.small{font-size:12px;color:#987fa5;line-height:1.5}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:12px;border:1px solid #eadcf0;border-radius:12px;background:#fffafd;color:#60476f;font-size:16px}
+.button-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.stat{background:#fff0f7;border-radius:15px;padding:13px}
+.stat strong{display:block;font-size:21px;color:#8956b5;margin-top:5px}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f3eaf5;font-size:14px}
+.history-item:last-child{border-bottom:0}
+.chart{display:flex;align-items:end;gap:9px;height:145px;padding:15px 4px 0;overflow-x:auto}
+.bar-wrap{min-width:34px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}
+.bar{width:22px;min-height:5px;background:linear-gradient(#c9a9f2,#f6a8d0);border-radius:8px 8px 3px 3px}
+.bar-label{font-size:10px;color:#987fa5}
+.measurement-card{background:#fff7fb;border-radius:14px;padding:12px;margin:10px 0}
+.measurement-card strong{color:#8956b5}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 16px #8956b510;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.nav a{text-decoration:none;color:#8956b5;font-size:11px;text-align:center}
+.nav span{display:block;font-size:21px;margin-bottom:3px}
+section{scroll-margin-top:15px}
+.workout-day{background:white;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 15px #8956b510}
+.workout-day h3{color:#8956b5}
+.workout-tag{display:inline-block;background:#f0e8fa;color:#8956b5;padding:5px 9px;border-radius:10px;font-size:11px;margin:3px 3px 3px 0}
+.exercise{padding:13px 0;border-bottom:1px solid #f3eaf5}
+.exercise:last-child{border-bottom:0}
+.exercise p{font-size:13px;line-height:1.5;margin:5px 0}
+.exercise input{width:85px;padding:8px;border:1px solid #eadcf0;border-radius:9px;margin:4px}
+.exercise label{font-size:12px}
+.exercise-video{display:inline-block;margin:7px 0;padding:9px 13px;background:#f0e8fa;color:#8956b5;border-radius:12px;text-decoration:none;font-size:13px;font-weight:700}
+.exercise-video:hover{background:#fce8f2}
+.workout-complete{width:20px;height:20px;accent-color:#8956b5}
+.workout-alternative{background:#fff7fb;padding:12px;border-radius:12px;margin-top:10px;font-size:13px;line-height:1.6}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.welcome h1{font-size:20px}}
+</style>
 </head>
 
 <body>
-  <header>
-    <div>
-      <div class="logo">Bloomzy 🌸</div>
-      <div class="tag">GROW HAPPY. GLOW STRONG.</div>
-    </div>
-    <div class="mascot">🦋</div>
-  </header>
-
-  <main>
-    <section class="welcome">
-      <div class="edha">🦋</div>
-      <div>
-        <h1>Welcome to Bloomzy! 🌸</h1>
-        <p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p>
-      </div>
-    </section>
-
-    <section class="edha-message">
-      <div class="message-icon">🦋</div>
-      <div>
-        <h2>Edha's little reminder 💗</h2>
-        <p id="dailyMessage">You don't have to bloom overnight. Every little step helps you grow.</p>
-      </div>
-    </section>
-
-    <h2>🌸 Today's Bloom</h2>
-    <div class="grid">
-      <div class="tile lav">
-        <div class="emoji">👟</div>
-        <h3>Steps</h3>
-        <p>0 / 10,000 steps</p>
-        <p class="small">Every step is a little victory! 💗</p>
-      </div>
-
-      <div class="tile mint">
-        <div class="emoji">💧</div>
-        <h3>Water</h3>
-        <div class="water">
-          <div>
-            <p id="water">0 glasses</p>
-            <p class="small">Little sips add up! 💗</p>
-          </div>
-          <button onclick="addWater()">+ Add</button>
-        </div>
-      </div>
-
-      <div class="tile pink">
-        <div class="emoji">🥗</div>
-        <h3>Nourish</h3>
-        <p>Discover today's meals</p>
-        <p class="small">Nourish your body with kindness. 💗</p>
-      </div>
-
-      <div class="tile yellow">
-        <div class="emoji">🏋️</div>
-        <h3>Move</h3>
-        <p><a href="#workouts" style="color:#8956b5">Explore today's workout</a></p>
-        <p class="small">Strong, happy and blooming! 💗</p>
-      </div>
-    </div>
-
-    <!-- WORKOUT PLANNER -->
-    <section id="workouts">
-      <h2>🏋️ My Workout Planner</h2>
-      <div class="tracker">
-        <p class="small">Your default plan has four gym days: Monday, Tuesday, Thursday and Saturday. Choose a gym workout or use the home and outdoor alternatives. Start gently, use comfortable weights and focus on good technique.</p>
-
-        <div class="stats">
-          <div class="stat">
-            <span class="small">Weekly gym days</span>
-            <strong>4 days</strong>
-          </div>
-          <div class="stat">
-            <span class="small">Your workout week</span>
-            <strong id="workoutCount">0 / 4</strong>
-          </div>
-        </div>
-
-        <p class="small" id="workoutProgress">Every workout is progress, even when you take things slowly.</p>
-
-        <div class="workout-day">
-          <h3>🌷 Monday – Legs & Glutes</h3>
-          <span class="workout-tag">Gym</span>
-          <span class="workout-tag">Lower body</span>
-          <p class="small">Warm up: 5–10 minutes of easy treadmill walking.</p>
-
-          <div class="exercise">
-            <strong>1. Leg press</strong>
-            <p>3 sets × 10–12 reps · Rest 90 seconds</p>
-            <p class="small">Push through your feet. Keep your knees in line with your toes and avoid locking your knees.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-1" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>2. Seated leg curl</strong>
-            <p>3 sets × 10–12 reps · Rest 60–90 seconds</p>
-            <p class="small">Curl the pad towards you slowly. Control the movement on the way back.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-2" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>3. Glute bridge</strong>
-            <p>3 sets × 12 reps · Rest 60 seconds</p>
-            <p class="small">Lift your hips gently, squeeze your glutes and avoid arching your lower back.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-3" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>4. Hip abduction machine</strong>
-            <p>2 sets × 12–15 reps · Rest 60 seconds</p>
-            <p class="small">Move your knees outward slowly and return with control.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-4" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>5. Calf raises</strong>
-            <p>2 sets × 12 reps · Rest 45–60 seconds</p>
-            <p class="small">Rise onto your toes, pause briefly and lower slowly.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-5" placeholder="kg"></label>
-          </div>
-
-          <div class="workout-alternative">
-            <strong>🏡 Home alternative:</strong> Chair squats, glute bridges, supported reverse lunges and calf raises.
-
-            <br><strong>🌳 Outdoor alternative:</strong> Brisk walking, gentle hill walking and step-ups on a safe low step.
-          </div>
-          <p><label><input class="workout-complete" type="checkbox" id="done-mon"> I completed Monday's workout</label></p>
-        </div>
-
-        <div class="workout-day">
-          <h3>💜 Tuesday – Back, Arms & Core</h3>
-          <span class="workout-tag">Gym</span>
-          <span class="workout-tag">Upper body</span>
-          <p class="small">Warm up: 5 minutes of easy walking or cycling.</p>
-
-          <div class="exercise">
-            <strong>1. Lat pulldown</strong>
-            <p>3 sets × 10–12 reps · Rest 60–90 seconds</p>
-            <p class="small">Pull the bar towards your upper chest. Keep your shoulders relaxed.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-1" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>2. Seated cable row</strong>
-            <p>3 sets × 10–12 reps · Rest 60–90 seconds</p>
-            <p class="small">Pull towards your waist while keeping your back comfortable and steady.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-2" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>3. Chest press machine</strong>
-            <p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
-            <p class="small">Push forward smoothly. Keep your shoulders down and wrists comfortable.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-3" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>4. Dumbbell bicep curl</strong>
-            <p>2 sets × 10 reps · Rest 60 seconds</p>
-            <p class="small">Keep your elbows near your sides. Record the weight of each dumbbell.</p>
-            <label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-tue-4" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>5. Bird dog</strong>
-            <p>2 sets × 8 reps per side · Rest 45 seconds</p>
-            <p class="small">On hands and knees, extend opposite arm and leg without twisting your body.</p>
-            <label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-tue-5" placeholder="kg"></label>
-          </div>
-
-          <div class="workout-alternative">
-            <strong>🏡 Home alternative:</strong> Resistance-band rows, wall push-ups, light dumbbell curls and bird dogs.
-
-            <br><strong>🌳 Outdoor alternative:</strong> Comfortable brisk walking with gentle arm movements and a short bodyweight routine.
-          </div>
-          <p><label><input class="workout-complete" type="checkbox" id="done-tue"> I completed Tuesday's workout</label></p>
-        </div>
-
-        <div class="workout-day">
-          <h3>🌿 Thursday – Cardio & Full Body</h3>
-          <span class="workout-tag">Gym</span>
-          <span class="workout-tag">Cardio</span>
-          <p class="small">Warm up: 5 minutes of gentle movement.</p>
-
-          <div class="exercise">
-            <strong>1. Treadmill walk</strong>
-            <p>10–15 minutes · Comfortable pace</p>
-            <p class="small">Start with a pace where you can still speak comfortably. Increase only if it feels good.</p>
-          </div>
-          <div class="exercise">
-            <strong>2. Goblet squat to a comfortable depth</strong>
-            <p>2 sets × 10 reps · Rest 60–90 seconds</p>
-            <p class="small">Hold one light dumbbell close to your chest, sit back and stand up smoothly.</p>
-            <label>Dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-1" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>3. Dumbbell shoulder press</strong>
-            <p>2 sets × 10 reps · Rest 60 seconds</p>
-            <p class="small">Use light weights and press overhead only through a comfortable range.</p>
-            <label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-2" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>4. Cable or machine row</strong>
-            <p>2 sets × 12 reps · Rest 60 seconds</p>
-            <p class="small">Pull with control, keeping your shoulders relaxed.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-thu-3" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>5. Dead bug</strong>
-            <p>2 sets × 8 reps per side · Rest 45 seconds</p>
-            <p class="small">Lie on your back and slowly lower opposite arm and leg while keeping your back comfortable.</p>
-          </div>
-
-          <div class="workout-alternative">
-            <strong>🏡 Home alternative:</strong> Marching in place, chair squats, wall push-ups, light dumbbell shoulder presses and dead bugs.
-
-            <br><strong>🌳 Outdoor alternative:</strong> A comfortable walk with short brisk intervals, followed by gentle bodyweight movements.
-          </div>
-          <p><label><input class="workout-complete" type="checkbox" id="done-thu"> I completed Thursday's workout</label></p>
-        </div>
-
-        <div class="workout-day">
-          <h3>🌸 Saturday – Legs, Glutes & Strength</h3>
-          <span class="workout-tag">Gym</span>
-          <span class="workout-tag">Strength</span>
-          <p class="small">Warm up: 5–10 minutes of easy walking.</p>
-
-          <div class="exercise">
-            <strong>1. Leg extension machine</strong>
-            <p>2 sets × 10–12 reps · Rest 60 seconds</p>
-            <p class="small">Extend your legs smoothly without snapping your knees straight.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-1" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>2. Dumbbell Romanian deadlift</strong>
-            <p>2 sets × 10 reps · Rest 90 seconds</p>
-            <p class="small">Keep a soft bend in your knees, push your hips back and keep weights close to your legs. Ask a trainer to check your technique.</p>
-            <label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-sat-2" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>3. Supported step-ups</strong>
-            <p>2 sets × 8 reps per leg · Rest 60 seconds</p>
-            <p class="small">Use a low stable step and hold support if needed.</p>
-            <label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-sat-3" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>4. Hip abduction machine</strong>
-            <p>2 sets × 12 reps · Rest 60 seconds</p>
-            <p class="small">Use a comfortable resistance and control each repetition.</p>
-            <label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-4" placeholder="kg"></label>
-          </div>
-          <div class="exercise">
-            <strong>5. Gentle stretching</strong>
-            <p>5 minutes · Relaxed breathing</p>
-            <p class="small">Stretch gently without bouncing or forcing a position.</p>
-          </div>
-
-          <div class="workout-alternative">
-            <strong>🏡 Home alternative:</strong> Chair squats, hip hinges, supported step-ups and glute bridges.
-
-            <br><strong>🌳 Outdoor alternative:</strong> A comfortable walk, gentle hill walking and supported bodyweight squats.
-          </div>
-          <p><label><input class="workout-complete" type="checkbox" id="done-sat"> I completed Saturday's workout</label></p>
-        </div>
-
-        <div class="workout-day">
-          <h3>🦋 Recovery days</h3>
-          <p><strong>Wednesday, Friday and Sunday</strong></p>
-          <p class="small">Rest is part of getting stronger. Choose gentle walking, stretching, mobility or complete rest. You do not need to exercise every day.</p>
-        </div>
-
-        <div class="workout-day">
-          <h3>📊 Your workout history</h3>
-          <p class="small">Your exercise weights and completed workout days are saved in this browser.</p>
-          <div id="workoutHistory">
-            <p class="small">Your workout records will appear here.</p>
-          </div>
-          <button onclick="saveWorkoutWeights()">Save exercise weights</button>
-          <p id="workoutMessage" class="small" aria-live="polite"></p>
-        </div>
-
-        <div class="workout-alternative">
-          <strong>💗 A little reminder from Edha</strong>
-          <p>Start with light or no weights until you are comfortable with each movement. Increase resistance only when you can complete all repetitions with good technique and no pain. Ask a qualified gym trainer to demonstrate unfamiliar machines. Stop if you feel pain, dizziness or unwell.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="weight">
-      <h2>⚖️ My Weight Journey</h2>
-      <div class="tracker">
-        <p class="small">Your journey is personal. Choose your own starting weight and goal.</p>
-        <div class="field">
-          <label for="startWeight">Starting weight (kg)</label>
-          <input id="startWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68">
-        </div>
-        <div class="field">
-          <label for="goalWeight">Goal weight (kg)</label>
-          <input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 58">
-        </div>
-        <button onclick="saveWeightProfile()">Save my goals</button>
-        <p class="small" id="profileMessage" aria-live="polite"></p>
-
-        <h3>🌷 Record today's weight</h3>
-        <div class="field">
-          <label for="currentWeight">Today's weight (kg)</label>
-          <input id="currentWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 67.5">
-        </div>
-        <button onclick="saveWeight()">Save today's weight</button>
-        <p class="small" id="weightMessage" aria-live="polite"></p>
-
-        <div class="stats">
-          <div class="stat"><span class="small">Starting weight</span><strong id="statStart">—</strong></div>
-          <div class="stat"><span class="small">Latest weight</span><strong id="statCurrent">—</strong></div>
-          <div class="stat"><span class="small">Goal weight</span><strong id="statGoal">—</strong></div>
-          <div class="stat"><span class="small">Change so far</span><strong id="statChange">—</strong></div>
-        </div>
-        <p id="weightEncouragement" class="small">Every entry is a little step in your journey. 💗</p>
-
-        <h3>📈 Your recent progress</h3>
-        <div id="weightChart" class="chart">
-          <p class="small">Your chart will appear after you add weight entries.</p>
-        </div>
-        <h3>🌸 Weight history</h3>
-        <div id="weightHistory"><p class="small">No weight entries yet.</p></div>
-      </div>
-    </section>
-
-    <section id="measurements">
-      <h2>📏 Body Measurements</h2>
-      <div class="tracker">
-        <p class="small">Record measurements in centimetres. We recommend checking every 2–4 weeks under similar conditions.</p>
-        <div class="field">
-          <label for="waist">Waist (cm)</label>
-          <input id="waist" type="number" min="1" max="300" step="0.1" placeholder="e.g. 78">
-        </div>
-        <div class="field">
-          <label for="hips">Hips (cm)</label>
-          <input id="hips" type="number" min="1" max="300" step="0.1" placeholder="e.g. 98">
-        </div>
-        <div class="field">
-          <label for="thigh">Thigh (cm)</label>
-          <input id="thigh" type="number" min="1" max="200" step="0.1" placeholder="e.g. 55">
-        </div>
-        <div class="field">
-          <label for="chest">Bust / chest (cm)</label>
-          <input id="chest" type="number" min="1" max="300" step="0.1" placeholder="e.g. 90">
-        </div>
-        <button onclick="saveMeasurements()">Save measurements</button>
-        <p class="small" id="measurementMessage" aria-live="polite"></p>
-        <h3>🌷 Your latest measurements</h3>
-        <div id="latestMeasurements"><p class="small">Your measurements will appear here after your first entry.</p></div>
-        <h3>💗 Your measurement history</h3>
-        <div id="measurementHistory"><p class="small">No measurement entries yet.</p></div>
-      </div>
-    </section>
-
-    <section id="habits">
-      <h2>🌷 Today's habits</h2>
-      <div class="habits">
-        <div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my step goal</label></div>
-        <div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink enough water</label></div>
-        <div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div>
-        <div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div>
-        <div class="habit"><input type="checkbox" id="h5"><label for="h5">Get a good night's sleep</label></div>
-        <p class="small" id="habitProgress">0 of 5 habits completed</p>
-      </div>
-    </section>
-
-    <section id="progress">
-      <h2>💗 Your journey</h2>
-      <div class="tile pink">
-        <h3>Every little step counts</h3>
-        <p>Keep showing up for yourself. You don't have to bloom overnight.</p>
-      </div>
-    </section>
-  </main>
-
-  <nav class="nav">
-    <a href="#"><span>🏠</span>Home</a>
-    <a href="#workouts"><span>🏋️</span>Move</a>
-    <a href="#habits"><span>🌷</span>Habits</a>
-    <a href="#weight"><span>⚖️</span>Weight</a>
-    <a href="#measurements"><span>📏</span>Measures</a>
-  </nav>
-
-  <script>
-    function getTodayKey() {
-      const now = new Date();
-      return now.getFullYear() + "-" +
-        String(now.getMonth() + 1).padStart(2, "0") + "-" +
-        String(now.getDate()).padStart(2, "0");
-    }
-
-    function readSaved(key, fallback) {
-      try {
-        const value = localStorage.getItem(key);
-        return value === null ? fallback : JSON.parse(value);
-      } catch {
-        return fallback;
-      }
-    }
-
-    const todayKey = getTodayKey();
-
-    const edhaMessages = [
-      "You don't have to bloom overnight. Every little step helps you grow. 💗",
-      "Be proud of yourself for showing up today. 🌸",
-      "Your journey is yours. Take it one step at a time. 🦋",
-      "Rest is productive too. Give yourself kindness today. 💕",
-      "Small steps can lead to beautiful changes. 🌷",
-      "You are stronger than you think. Keep blooming! ✨",
-      "Today is another chance to care for yourself. 💗"
-    ];
-
-    const dayNumber = Math.floor(
-      (new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000
-    );
-    document.getElementById("dailyMessage").textContent =
-      edhaMessages[dayNumber % edhaMessages.length];
-
-    // WATER TRACKER
-    const waterKey = "bloomzy-water-" + todayKey;
-    let glasses = Number(localStorage.getItem(waterKey) || 0);
-
-    function showWater() {
-      document.getElementById("water").textContent =
-        glasses + (glasses === 1 ? " glass" : " glasses");
-    }
-
-    function addWater() {
-      glasses++;
-      localStorage.setItem(waterKey, glasses);
-      showWater();
-    }
-    showWater();
-
-    // HABIT TRACKER
-    function updateHabits() {
-      const boxes = [...document.querySelectorAll(".habit input")];
-      const done = boxes.filter(box => box.checked).length;
-      document.getElementById("habitProgress").textContent =
-        done + " of 5 habits completed";
-      localStorage.setItem(
-        "bloomzy-habits-" + todayKey,
-        JSON.stringify(boxes.map(box => box.checked))
-      );
-    }
-
-    const habitBoxes = [...document.querySelectorAll(".habit input")];
-    const savedHabits = readSaved("bloomzy-habits-" + todayKey, null);
-
-    if (savedHabits) {
-      habitBoxes.forEach((box, index) => {
-        box.checked = savedHabits[index] === true;
-      });
-    }
-    updateHabits();
-    habitBoxes.forEach(box => box.addEventListener("change", updateHabits));
-
-    // WEIGHT TRACKER
-    let weightProfile = readSaved("bloomzy-weight-profile", {
-      start: "", goal: ""
-    });
-    let weightEntries = readSaved("bloomzy-weight-entries", []);
-
-    document.getElementById("startWeight").value = weightProfile.start || "";
-    document.getElementById("goalWeight").value = weightProfile.goal || "";
-
-    function saveWeightProfile() {
-      const start = Number(document.getElementById("startWeight").value);
-      const goal = Number(document.getElementById("goalWeight").value);
-
-      if (!start || !goal || start <= 0 || goal <= 0 ||
-          start > 500 || goal > 500) {
-        document.getElementById("profileMessage").textContent =
-          "Please enter a valid starting weight and goal in kg.";
-        return;
-      }
-
-      weightProfile = { start, goal };
-      localStorage.setItem("bloomzy-weight-profile", JSON.stringify(weightProfile));
-      document.getElementById("profileMessage").textContent =
-        "Your personal goals have been saved! 💗";
-      renderWeight();
-    }
-
-    function saveWeight() {
-      const value = Number(document.getElementById("currentWeight").value);
-
-      if (!value || value <= 0 || value > 500) {
-        document.getElementById("weightMessage").textContent =
-          "Please enter a valid weight in kg.";
-        return;
-      }
-
-      const index = weightEntries.findIndex(entry => entry.date === todayKey);
-      const entry = { date: todayKey, weight: value };
-
-      if (index >= 0) weightEntries[index] = entry;
-      else weightEntries.push(entry);
-
-      weightEntries.sort((a, b) => a.date.localeCompare(b.date));
-      localStorage.setItem("bloomzy-weight-entries", JSON.stringify(weightEntries));
-
-      document.getElementById("weightMessage").textContent =
-        "Today's weight has been saved! 🌷";
-      document.getElementById("currentWeight").value = "";
-      renderWeight();
-    }
-
-    function renderWeight() {
-      const latest = weightEntries.length
-        ? weightEntries[weightEntries.length - 1].weight : null;
-
-      document.getElementById("statStart").textContent =
-        weightProfile.start ? weightProfile.start + " kg" : "—";
-      document.getElementById("statGoal").textContent =
-        weightProfile.goal ? weightProfile.goal + " kg" : "—";
-      document.getElementById("statCurrent").textContent =
-        latest !== null ? latest + " kg" : "—";
-
-      let changeText = "—";
-      let encouragement = "Every entry is a little step in your journey. 💗";
-
-      if (weightProfile.start && latest !== null) {
-        const change = weightProfile.start - latest;
-        changeText = (change > 0 ? "+" : "") + change.toFixed(1) + " kg";
-        encouragement = change > 0
-          ? "Your recorded weight is lower than your starting weight. Celebrate your consistency! 🌸"
-          : change < 0
-          ? "Bodies naturally fluctuate. Be kind to yourself and keep caring for your wellbeing. 💗"
-          : "You're showing up for yourself. That matters! 🦋";
-      }
-
-      document.getElementById("statChange").textContent = changeText;
-      document.getElementById("weightEncouragement").textContent = encouragement;
-
-      const chart = document.getElementById("weightChart");
-      chart.innerHTML = "";
-      const recent = weightEntries.slice(-7);
-
-      if (!recent.length) {
-        chart.innerHTML = '<p class="small">Your chart will appear after you add weight entries.</p>';
-      } else {
-        const values = recent.map(entry => entry.weight);
-        const min = Math.min(...values);
-        const range = Math.max(Math.max(...values) - min, 1);
-
-        recent.forEach(entry => {
-          const wrap = document.createElement("div");
-          wrap.className = "bar-wrap";
-          const value = document.createElement("span");
-          value.className = "bar-label";
-          value.textContent = entry.weight;
-          const bar = document.createElement("div");
-          bar.className = "bar";
-          bar.style.height = (25 + ((entry.weight - min) / range) * 65) + "%";
-          const date = document.createElement("span");
-          date.className = "bar-label";
-          date.textContent = entry.date.slice(5);
-          wrap.append(value, bar, date);
-          chart.appendChild(wrap);
-        });
-      }
-
-      const history = document.getElementById("weightHistory");
-      history.innerHTML = "";
-
-      if (!weightEntries.length) {
-        history.innerHTML = '<p class="small">No weight entries yet.</p>';
-      } else {
-        weightEntries.slice().reverse().forEach(entry => {
-          const item = document.createElement("div");
-          item.className = "history-item";
-          const date = document.createElement("span");
-          date.textContent = entry.date;
-          const weight = document.createElement("strong");
-          weight.textContent = entry.weight + " kg";
-          item.append(date, weight);
-          history.appendChild(item);
-        });
-      }
-    }
-    renderWeight();
-
-    // BODY MEASUREMENTS TRACKER
-    const measurementFields = ["waist", "hips", "thigh", "chest"];
-    let measurementEntries = readSaved("bloomzy-measurement-entries", []);
-
-    function saveMeasurements() {
-      const measurements = {};
-      let hasValue = false;
-      let invalid = false;
-
-      measurementFields.forEach(field => {
-        const raw = document.getElementById(field).value.trim();
-
-        if (raw === "") {
-          measurements[field] = null;
-          return;
-        }
-
-        const value = Number(raw);
-
-        if (!Number.isFinite(value) || value <= 0 || value > 300) {
-          invalid = true;
-        } else {
-          measurements[field] = value;
-          hasValue = true;
-        }
-      });
-
-      const message = document.getElementById("measurementMessage");
-
-      if (invalid) {
-        message.textContent = "Please check your measurements. Enter valid centimetres.";
-        return;
-      }
-
-      if (!hasValue) {
-        message.textContent = "Please enter at least one measurement.";
-        return;
-      }
-
-      const existingIndex = measurementEntries.findIndex(
-        entry => entry.date === todayKey
-      );
-
-      const entry = { date: todayKey, ...measurements };
-
-      if (existingIndex >= 0) measurementEntries[existingIndex] = entry;
-      else measurementEntries.push(entry);
-
-      measurementEntries.sort((a, b) => a.date.localeCompare(b.date));
-
-      localStorage.setItem(
-        "bloomzy-measurement-entries",
-        JSON.stringify(measurementEntries)
-      );
-
-      message.textContent = "Your measurements have been saved! 💗";
-
-      measurementFields.forEach(field => {
-        document.getElementById(field).value = "";
-      });
-
-      renderMeasurements();
-    }
-
-    function renderMeasurements() {
-      const latestContainer = document.getElementById("latestMeasurements");
-      const historyContainer = document.getElementById("measurementHistory");
-      latestContainer.innerHTML = "";
-      historyContainer.innerHTML = "";
-
-      if (!measurementEntries.length) {
-        latestContainer.innerHTML =
-          '<p class="small">Your measurements will appear here after your first entry.</p>';
-        historyContainer.innerHTML =
-          '<p class="small">No measurement entries yet.</p>';
-        return;
-      }
-
-      const latest = measurementEntries[measurementEntries.length - 1];
-      const previous = measurementEntries.length > 1
-        ? measurementEntries[measurementEntries.length - 2] : null;
-
-      const names = {
-        waist: "Waist",
-        hips: "Hips",
-        thigh: "Thigh",
-        chest: "Bust / chest"
-      };
-
-      measurementFields.forEach(field => {
-        if (latest[field] === null || latest[field] === undefined) return;
-
-        const card = document.createElement("div");
-        card.className = "measurement-card";
-        const title = document.createElement("strong");
-        title.textContent = names[field] + ": " + latest[field] + " cm";
-        const detail = document.createElement("p");
-        detail.className = "small";
-
-        if (previous && previous[field] !== null &&
-            previous[field] !== undefined) {
-          const difference = latest[field] - previous[field];
-          const sign = difference > 0 ? "+" : "";
-          detail.textContent = "Change since previous entry: " +
-            sign + difference.toFixed(1) + " cm";
-        } else {
-          detail.textContent = "Your first recorded measurement.";
-        }
-
-        card.append(title, detail);
-        latestContainer.appendChild(card);
-      });
-
-      measurementEntries.slice().reverse().forEach(entry => {
-        const card = document.createElement("div");
-        card.className = "measurement-card";
-        const date = document.createElement("strong");
-        date.textContent = entry.date;
-        card.appendChild(date);
-
-        measurementFields.forEach(field => {
-          if (entry[field] === null || entry[field] === undefined) return;
-          const line = document.createElement("p");
-          line.className = "small";
-          line.textContent = names[field] + ": " + entry[field] + " cm";
-          card.appendChild(line);
-        });
-
-        historyContainer.appendChild(card);
-      });
-    }
-    renderMeasurements();
-
-    // WORKOUT TRACKER
-    const workoutDays = ["mon", "tue", "thu", "sat"];
-    const exerciseIds = [
-      "weight-mon-1", "weight-mon-2", "weight-mon-3", "weight-mon-4", "weight-mon-5",
-      "weight-tue-1", "weight-tue-2", "weight-tue-3", "weight-tue-4", "weight-tue-5",
-      "weight-thu-1", "weight-thu-2", "weight-thu-3",
-      "weight-sat-1", "weight-sat-2", "weight-sat-3", "weight-sat-4"
-    ];
-
-    function getWeekKey() {
-      const date = new Date();
-      const day = date.getDay();
-      date.setDate(date.getDate() - ((day + 6) % 7));
-      return date.getFullYear() + "-" +
-        String(date.getMonth() + 1).padStart(2, "0") + "-" +
-        String(date.getDate()).padStart(2, "0");
-    }
-
-    const workoutWeekKey = "bloomzy-workouts-" + getWeekKey();
-    const workoutWeightKey = "bloomzy-exercise-weights";
-    let workoutRecords = readSaved(workoutWeekKey, {});
-    let exerciseWeights = readSaved(workoutWeightKey, {});
-
-    function renderWorkout() {
-      let count = 0;
-
-      workoutDays.forEach(day => {
-        const checkbox = document.getElementById("done-" + day);
-        checkbox.checked = workoutRecords[day] === true;
-        if (checkbox.checked) count++;
-
-        checkbox.onchange = () => {
-          workoutRecords[day] = checkbox.checked;
-          localStorage.setItem(workoutWeekKey, JSON.stringify(workoutRecords));
-          renderWorkout();
-        };
-      });
-
-      document.getElementById("workoutCount").textContent = count + " / 4";
-      document.getElementById("workoutProgress").textContent =
-        count === 4
-          ? "Amazing! You've completed all four planned workouts this week! 🌸"
-          : count + " of 4 planned gym days completed. Every little step counts! 💗";
-
-      exerciseIds.forEach(id => {
-        const input = document.getElementById(id);
-        if (input && exerciseWeights[id] !== undefined) {
-          input.value = exerciseWeights[id];
-        }
-      });
-
-      renderWorkoutHistory();
-    }
-
-    function saveWorkoutWeights() {
-      const updatedWeights = {};
-
-      exerciseIds.forEach(id => {
-        const input = document.getElementById(id);
-        const value = input.value.trim();
-
-        if (value !== "") {
-          const number = Number(value);
-          if (!Number.isFinite(number) || number < 0 || number > 1000) {
-            updatedWeights.invalid = true;
-          } else {
-            updatedWeights[id] = number;
-          }
-        }
-      });
-
-      if (updatedWeights.invalid) {
-        document.getElementById("workoutMessage").textContent =
-          "Please enter valid exercise weights in kg.";
-        return;
-      }
-
-      exerciseIds.forEach(id => {
-        if (updatedWeights[id] !== undefined) {
-          exerciseWeights[id] = updatedWeights[id];
-        }
-      });
-
-      localStorage.setItem(workoutWeightKey, JSON.stringify(exerciseWeights));
-      document.getElementById("workoutMessage").textContent =
-        "Your exercise weights have been saved! 💗";
-      renderWorkoutHistory();
-    }
-
-    function renderWorkoutHistory() {
-      const container = document.getElementById("workoutHistory");
-      container.innerHTML = "";
-
-      const names = {
-        "weight-mon-1": "Monday – Leg press",
-        "weight-mon-2": "Monday – Leg curl",
-        "weight-mon-3": "Monday – Glute bridge",
-        "weight-mon-4": "Monday – Hip abduction",
-        "weight-mon-5": "Monday – Calf raises",
-        "weight-tue-1": "Tuesday – Lat pulldown",
-        "weight-tue-2": "Tuesday – Seated row",
-        "weight-tue-3": "Tuesday – Chest press",
-        "weight-tue-4": "Tuesday – Bicep curl",
-        "weight-tue-5": "Tuesday – Bird dog",
-        "weight-thu-1": "Thursday – Goblet squat",
-        "weight-thu-2": "Thursday – Shoulder press",
-        "weight-thu-3": "Thursday – Row",
-        "weight-sat-1": "Saturday – Leg extension",
-        "weight-sat-2": "Saturday – Romanian deadlift",
-        "weight-sat-3": "Saturday – Step-ups",
-        "weight-sat-4": "Saturday – Hip abduction"
-      };
-
-      let found = false;
-      exerciseIds.forEach(id => {
-        if (exerciseWeights[id] === undefined) return;
-        found = true;
-        const item = document.createElement("div");
-        item.className = "history-item";
-        const name = document.createElement("span");
-        name.textContent = names[id];
-        const weight = document.createElement("strong");
-        weight.textContent = exerciseWeights[id] + " kg";
-        item.append(name, weight);
-        container.appendChild(item);
-      });
-
-      if (!found) {
-        container.innerHTML = '<p class="small">No exercise weights saved yet.</p>';
-      }
-    }
-
-    renderWorkout();
-
-    // SERVICE WORKER
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch(error => console.error("Bloomzy offline setup:", error));
-      });
-    }
-  </script>
+<header>
+<div>
+<div class="logo">Bloomzy 🌸</div>
+<div class="tag">GROW HAPPY. GLOW STRONG.</div>
+</div>
+<div class="mascot">🦋</div>
+</header>
+
+<main>
+<section class="welcome">
+<div class="edha">🦋</div>
+<div>
+<h1>Welcome to Bloomzy! 🌸</h1>
+<p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p>
+</div>
+</section>
+
+<section class="edha-message">
+<div class="message-icon">🦋</div>
+<div>
+<h2>Edha's little reminder 💗</h2>
+<p id="dailyMessage">You don't have to bloom overnight. Every little step helps you grow.</p>
+</div>
+</section>
+
+<h2>🌸 Today's Bloom</h2>
+<div class="grid">
+<div class="tile lav">
+<div class="emoji">👟</div><h3>Steps</h3>
+<p>0 / 10,000 steps</p>
+<p class="small">Every step is a little victory! 💗</p>
+</div>
+<div class="tile mint">
+<div class="emoji">💧</div><h3>Water</h3>
+<div class="water">
+<div><p id="water">0 glasses</p><p class="small">Little sips add up! 💗</p></div>
+<button onclick="addWater()">+ Add</button>
+</div>
+</div>
+<div class="tile pink">
+<div class="emoji">🥗</div><h3>Nourish</h3>
+<p>Discover today's meals</p>
+<p class="small">Nourish your body with kindness. 💗</p>
+</div>
+<div class="tile yellow">
+<div class="emoji">🏋️</div><h3>Move</h3>
+<p><a href="#workouts" style="color:#8956b5">Explore today's workout</a></p>
+<p class="small">Strong, happy and blooming! 💗</p>
+</div>
+</div>
+
+<!-- WORKOUT PLANNER -->
+<section id="workouts">
+<h2>🏋️ My Workout Planner</h2>
+<div class="tracker">
+<p class="small">Four planned gym days: Monday, Tuesday, Thursday and Saturday. Beginner-friendly options are included. Choose comfortable resistance, take breaks and focus on good technique.</p>
+
+<div class="stats">
+<div class="stat"><span class="small">Weekly gym days</span><strong>4 days</strong></div>
+<div class="stat"><span class="small">Completed this week</span><strong id="workoutCount">0 / 4</strong></div>
+</div>
+<p class="small" id="workoutProgress">Every workout is progress, even when you take things slowly.</p>
+
+<div class="workout-day">
+<h3>🌷 Monday – Legs & Glutes</h3>
+<span class="workout-tag">Gym</span><span class="workout-tag">Lower body</span>
+<p class="small">Warm up: 5–10 minutes of easy treadmill walking.</p>
+
+<div class="exercise">
+<strong>1. Leg press</strong>
+<p>2 sets × 10–12 reps · Rest 90 seconds</p>
+<p class="small">Push through your feet. Keep your knees in line with your toes and avoid locking your knees.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg press demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-1" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>2. Seated leg curl</strong>
+<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
+<p class="small">Curl the pad towards you slowly. Control the movement on the way back.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+leg+curl+machine+how+to" target="_blank" rel="noopener">▶ Watch leg curl demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-2" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>3. Glute bridge</strong>
+<p>2 sets × 12 reps · Rest 60 seconds</p>
+<p class="small">Lift your hips gently, squeeze your glutes and avoid arching your lower back.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+glute+bridge+exercise+proper+form" target="_blank" rel="noopener">▶ Watch glute bridge demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-3" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>4. Hip abduction machine</strong>
+<p>2 sets × 12–15 reps · Rest 60 seconds</p>
+<p class="small">Move your knees outward slowly and return with control.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-4" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>5. Calf raises</strong>
+<p>2 sets × 12 reps · Rest 45–60 seconds</p>
+<p class="small">Rise onto your toes, pause briefly and lower slowly.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+standing+calf+raises+proper+form" target="_blank" rel="noopener">▶ Watch calf raises demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-5" placeholder="kg"></label>
+</div>
+
+<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Chair squats, glute bridges, supported reverse lunges and calf raises.<br><strong>🌳 Outdoor alternative:</strong> Brisk walking and gentle hill walking.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-mon"> I completed Monday's workout</label></p>
+</div>
+
+<div class="workout-day">
+<h3>💜 Tuesday – Back, Arms & Core</h3>
+<span class="workout-tag">Gym</span><span class="workout-tag">Upper body</span>
+<p class="small">Warm up: 5 minutes of easy walking or cycling.</p>
+
+<div class="exercise">
+<strong>1. Lat pulldown</strong>
+<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
+<p class="small">Pull the bar towards your upper chest. Keep your shoulders relaxed.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+lat+pulldown+proper+form" target="_blank" rel="noopener">▶ Watch lat pulldown demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-1" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>2. Seated cable row</strong>
+<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
+<p class="small">Pull towards your waist while keeping your back comfortable and steady.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+cable+row+proper+form" target="_blank" rel="noopener">▶ Watch seated row demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-2" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>3. Chest press machine</strong>
+<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
+<p class="small">Push forward smoothly. Keep your shoulders down and wrists comfortable.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+chest+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch chest press demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-3" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>4. Dumbbell bicep curl</strong>
+<p>2 sets × 10 reps · Rest 60 seconds</p>
+<p class="small">Keep your elbows near your sides. Record the weight of each dumbbell.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+bicep+curl+proper+form" target="_blank" rel="noopener">▶ Watch bicep curl demonstration</a><br>
+<label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-tue-4" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>5. Bird dog</strong>
+<p>2 sets × 8 reps per side · Rest 45 seconds</p>
+<p class="small">On hands and knees, extend opposite arm and leg without twisting your body.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+bird+dog+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch bird dog demonstration</a><br>
+<label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-tue-5" placeholder="kg"></label>
+</div>
+
+<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Resistance-band rows, wall push-ups, light dumbbell curls and bird dogs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable brisk walking and a short bodyweight routine.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-tue"> I completed Tuesday's workout</label></p>
+</div>
+
+<div class="workout-day">
+<h3>🌿 Thursday – Cardio & Full Body</h3>
+<span class="workout-tag">Gym</span><span class="workout-tag">Cardio</span>
+<p class="small">Warm up: 5 minutes of gentle movement.</p>
+
+<div class="exercise">
+<strong>1. Treadmill walking</strong>
+<p>10–15 minutes · Comfortable pace</p>
+<p class="small">Start with a pace where you can still speak comfortably. Increase only if it feels good.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+treadmill+walking+workout+gym" target="_blank" rel="noopener">▶ Watch treadmill walking demonstration</a>
+</div>
+
+<div class="exercise">
+<strong>2. Stationary cycling</strong>
+<p>5–10 minutes · Easy to moderate pace</p>
+<p class="small">Adjust the seat so your knee stays slightly bent at the bottom of the pedal stroke. Begin with low resistance.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+stationary+exercise+bike+setup+workout" target="_blank" rel="noopener">▶ Watch stationary cycling demonstration</a>
+</div>
+
+<div class="exercise">
+<strong>3. Goblet squat</strong>
+<p>2 sets × 8–10 reps · Rest 60–90 seconds</p>
+<p class="small">Hold one light dumbbell close to your chest. Sit back to a comfortable depth and stand smoothly.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+goblet+squat+proper+form" target="_blank" rel="noopener">▶ Watch goblet squat demonstration</a><br>
+<label>Dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-1" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>4. Dumbbell shoulder press</strong>
+<p>2 sets × 10 reps · Rest 60 seconds</p>
+<p class="small">Use light weights and press overhead only through a comfortable range.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+shoulder+press+proper+form" target="_blank" rel="noopener">▶ Watch shoulder press demonstration</a><br>
+<label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-2" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>5. Dead bug</strong>
+<p>2 sets × 8 reps per side · Rest 45 seconds</p>
+<p class="small">Lie on your back and slowly lower opposite arm and leg while keeping your back comfortable.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dead+bug+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch dead bug demonstration</a>
+</div>
+
+<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Marching in place, chair squats, wall push-ups and dead bugs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking with short brisk intervals, followed by gentle bodyweight movements.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-thu"> I completed Thursday's workout</label></p>
+</div>
+
+<div class="workout-day">
+<h3>🌸 Saturday – Legs, Glutes & Strength</h3>
+<span class="workout-tag">Gym</span><span class="workout-tag">Strength</span>
+<p class="small">Warm up: 5–10 minutes of easy walking.</p>
+
+<div class="exercise">
+<strong>1. Leg extension machine</strong>
+<p>2 sets × 10–12 reps · Rest 60 seconds</p>
+<p class="small">Extend your legs smoothly without snapping your knees straight.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+extension+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg extension demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-1" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>2. Dumbbell Romanian deadlift</strong>
+<p>2 sets × 10 reps · Rest 90 seconds</p>
+<p class="small">Keep a soft bend in your knees, push your hips back and keep weights close to your legs. Ask a trainer to check your technique.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+Romanian+deadlift+proper+form" target="_blank" rel="noopener">▶ Watch Romanian deadlift demonstration</a><br>
+<label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-sat-2" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>3. Supported step-ups</strong>
+<p>2 sets × 8 reps per leg · Rest 60 seconds</p>
+<p class="small">Use a low, stable step and hold support if needed.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+supported+step+ups+exercise+proper+form" target="_blank" rel="noopener">▶ Watch step-up demonstration</a><br>
+<label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-sat-3" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>4. Hip abduction machine</strong>
+<p>2 sets × 12 reps · Rest 60 seconds</p>
+<p class="small">Use a comfortable resistance and control each repetition.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br>
+<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-4" placeholder="kg"></label>
+</div>
+
+<div class="exercise">
+<strong>5. Gentle stretching</strong>
+<p>5 minutes · Relaxed breathing</p>
+<p class="small">Stretch gently without bouncing or forcing a position.</p>
+<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+gentle+full+body+stretching+cool+down" target="_blank" rel="noopener">▶ Watch gentle stretching</a>
+</div>
+
+<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Chair squats, hip hinges, supported step-ups and glute bridges.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking and gentle hill walking.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-sat"> I completed Saturday's workout</label></p>
+</div>
+
+<div class="workout-day">
+<h3>🦋 Recovery days</h3>
+<p><strong>Wednesday, Friday and Sunday</strong></p>
+<p class="small">Rest is part of getting stronger. Choose gentle walking, stretching, mobility or complete rest. You do not need to exercise every day.</p>
+</div>
+
+<div class="workout-day">
+<h3>📊 Your workout history</h3>
+<p class="small">Your latest exercise weights and completed workout days are saved in this browser.</p>
+<div id="workoutHistory"><p class="small">Your workout records will appear here.</p></div>
+<button onclick="saveWorkoutWeights()">Save exercise weights</button>
+<p id="workoutMessage" class="small" aria-live="polite"></p>
+</div>
+
+<div class="workout-alternative">
+<strong>💗 A little reminder from Edha</strong>
+<p>Start with light or no weights until you are comfortable with each movement. Increase resistance only when you can complete all repetitions with good technique and no pain. Ask a qualified gym trainer to demonstrate unfamiliar machines. Stop if you feel pain, dizziness or unwell.</p>
+</div>
+</div>
+</section>
+
+<section id="weight">
+<h2>⚖️ My Weight Journey</h2>
+<div class="tracker">
+<p class="small">Your journey is personal. Choose your own starting weight and goal.</p>
+<div class="field"><label for="startWeight">Starting weight (kg)</label><input id="startWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></div>
+<div class="field"><label for="goalWeight">Goal weight (kg)</label><input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 58"></div>
+<button onclick="saveWeightProfile()">Save my goals</button>
+<p class="small" id="profileMessage" aria-live="polite"></p>
+<h3>🌷 Record today's weight</h3>
+<div class="field"><label for="currentWeight">Today's weight (kg)</label><input id="currentWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 67.5"></div>
+<button onclick="saveWeight()">Save today's weight</button>
+<p class="small" id="weightMessage" aria-live="polite"></p>
+<div class="stats">
+<div class="stat"><span class="small">Starting weight</span><strong id="statStart">—</strong></div>
+<div class="stat"><span class="small">Latest weight</span><strong id="statCurrent">—</strong></div>
+<div class="stat"><span class="small">Goal weight</span><strong id="statGoal">—</strong></div>
+<div class="stat"><span class="small">Change so far</span><strong id="statChange">—</strong></div>
+</div>
+<p id="weightEncouragement" class="small">Every entry is a little step in your journey. 💗</p>
+<h3>📈 Your recent progress</h3>
+<div id="weightChart" class="chart"><p class="small">Your chart will appear after you add weight entries.</p></div>
+<h3>🌸 Weight history</h3>
+<div id="weightHistory"><p class="small">No weight entries yet.</p></div>
+</div>
+</section>
+
+<section id="measurements">
+<h2>📏 Body Measurements</h2>
+<div class="tracker">
+<p class="small">Record measurements in centimetres. We recommend checking every 2–4 weeks under similar conditions.</p>
+<div class="field"><label for="waist">Waist (cm)</label><input id="waist" type="number" min="1" max="300" step="0.1" placeholder="e.g. 78"></div>
+<div class="field"><label for="hips">Hips (cm)</label><input id="hips" type="number" min="1" max="300" step="0.1" placeholder="e.g. 98"></div>
+<div class="field"><label for="thigh">Thigh (cm)</label><input id="thigh" type="number" min="1" max="200" step="0.1" placeholder="e.g. 55"></div>
+<div class="field"><label for="chest">Bust / chest (cm)</label><input id="chest" type="number" min="1" max="300" step="0.1" placeholder="e.g. 90"></div>
+<button onclick="saveMeasurements()">Save measurements</button>
+<p class="small" id="measurementMessage" aria-live="polite"></p>
+<h3>🌷 Your latest measurements</h3>
+<div id="latestMeasurements"><p class="small">Your measurements will appear here after your first entry.</p></div>
+<h3>💗 Your measurement history</h3>
+<div id="measurementHistory"><p class="small">No measurement entries yet.</p></div>
+</div>
+</section>
+
+<section id="habits">
+<h2>🌷 Today's habits</h2>
+<div class="habits">
+<div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my step goal</label></div>
+<div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink enough water</label></div>
+<div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div>
+<div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div>
+<div class="habit"><input type="checkbox" id="h5"><label for="h5">Get a good night's sleep</label></div>
+<p class="small" id="habitProgress">0 of 5 habits completed</p>
+</div>
+</section>
+
+<section id="progress">
+<h2>💗 Your journey</h2>
+<div class="tile pink"><h3>Every little step counts</h3><p>Keep showing up for yourself. You don't have to bloom overnight.</p></div>
+</section>
+</main>
+
+<nav class="nav">
+<a href="#"><span>🏠</span>Home</a>
+<a href="#workouts"><span>🏋️</span>Move</a>
+<a href="#habits"><span>🌷</span>Habits</a>
+<a href="#weight"><span>⚖️</span>Weight</a>
+<a href="#measurements"><span>📏</span>Measures</a>
+</nav>
+
+<script>
+function getTodayKey(){
+const now=new Date();
+return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+}
+function readSaved(key,fallback){
+try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}
+catch{return fallback}
+}
+const todayKey=getTodayKey();
+
+const edhaMessages=[
+"You don't have to bloom overnight. Every little step helps you grow. 💗",
+"Be proud of yourself for showing up today. 🌸",
+"Your journey is yours. Take it one step at a time. 🦋",
+"Rest is productive too. Give yourself kindness today. 💕",
+"Small steps can lead to beautiful changes. 🌷",
+"You are stronger than you think. Keep blooming! ✨",
+"Today is another chance to care for yourself. 💗"
+];
+const dayNumber=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000);
+document.getElementById("dailyMessage").textContent=edhaMessages[dayNumber%edhaMessages.length];
+
+// WATER TRACKER
+const waterKey="bloomzy-water-"+todayKey;
+let glasses=Number(localStorage.getItem(waterKey)||0);
+function showWater(){document.getElementById("water").textContent=glasses+(glasses===1?" glass":" glasses")}
+function addWater(){glasses++;localStorage.setItem(waterKey,glasses);showWater()}
+showWater();
+
+// HABIT TRACKER
+function updateHabits(){
+const boxes=[...document.querySelectorAll(".habit input")];
+const done=boxes.filter(box=>box.checked).length;
+document.getElementById("habitProgress").textContent=done+" of 5 habits completed";
+localStorage.setItem("bloomzy-habits-"+todayKey,JSON.stringify(boxes.map(box=>box.checked)));
+}
+const habitBoxes=[...document.querySelectorAll(".habit input")];
+const savedHabits=readSaved("bloomzy-habits-"+todayKey,null);
+if(savedHabits)habitBoxes.forEach((box,index)=>box.checked=savedHabits[index]===true);
+updateHabits();
+habitBoxes.forEach(box=>box.addEventListener("change",updateHabits));
+
+// WEIGHT TRACKER
+let weightProfile=readSaved("bloomzy-weight-profile",{start:"",goal:""});
+let weightEntries=readSaved("bloomzy-weight-entries",[]);
+document.getElementById("startWeight").value=weightProfile.start||"";
+document.getElementById("goalWeight").value=weightProfile.goal||"";
+
+function saveWeightProfile(){
+const start=Number(document.getElementById("startWeight").value);
+const goal=Number(document.getElementById("goalWeight").value);
+if(!start||!goal||start<=0||goal<=0||start>500||goal>500){
+document.getElementById("profileMessage").textContent="Please enter a valid starting weight and goal in kg.";return;
+}
+weightProfile={start,goal};
+localStorage.setItem("bloomzy-weight-profile",JSON.stringify(weightProfile));
+document.getElementById("profileMessage").textContent="Your personal goals have been saved! 💗";
+renderWeight();
+}
+function saveWeight(){
+const value=Number(document.getElementById("currentWeight").value);
+if(!value||value<=0||value>500){
+document.getElementById("weightMessage").textContent="Please enter a valid weight in kg.";return;
+}
+const index=weightEntries.findIndex(entry=>entry.date===todayKey);
+const entry={date:todayKey,weight:value};
+if(index>=0)weightEntries[index]=entry;else weightEntries.push(entry);
+weightEntries.sort((a,b)=>a.date.localeCompare(b.date));
+localStorage.setItem("bloomzy-weight-entries",JSON.stringify(weightEntries));
+document.getElementById("weightMessage").textContent="Today's weight has been saved! 🌷";
+document.getElementById("currentWeight").value="";
+renderWeight();
+}
+function renderWeight(){
+const latest=weightEntries.length?weightEntries[weightEntries.length-1].weight:null;
+document.getElementById("statStart").textContent=weightProfile.start?weightProfile.start+" kg":"—";
+document.getElementById("statGoal").textContent=weightProfile.goal?weightProfile.goal+" kg":"—";
+document.getElementById("statCurrent").textContent=latest!==null?latest+" kg":"—";
+let changeText="—";
+let encouragement="Every entry is a little step in your journey. 💗";
+if(weightProfile.start&&latest!==null){
+const change=weightProfile.start-latest;
+changeText=(change>0?"+":"")+change.toFixed(1)+" kg";
+encouragement=change>0?"Your recorded weight is lower than your starting weight. Celebrate your consistency! 🌸":change<0?"Bodies naturally fluctuate. Be kind to yourself and keep caring for your wellbeing. 💗":"You're showing up for yourself. That matters! 🦋";
+}
+document.getElementById("statChange").textContent=changeText;
+document.getElementById("weightEncouragement").textContent=encouragement;
+const chart=document.getElementById("weightChart");
+chart.innerHTML="";
+const recent=weightEntries.slice(-7);
+if(!recent.length){chart.innerHTML='<p class="small">Your chart will appear after you add weight entries.</p>'}
+else{
+const values=recent.map(entry=>entry.weight);
+const min=Math.min(...values);
+const range=Math.max(Math.max(...values)-min,1);
+recent.forEach(entry=>{
+const wrap=document.createElement("div");wrap.className="bar-wrap";
+const value=document.createElement("span");value.className="bar-label";value.textContent=entry.weight;
+const bar=document.createElement("div");bar.className="bar";bar.style.height=(25+((entry.weight-min)/range)*65)+"%";
+const date=document.createElement("span");date.className="bar-label";date.textContent=entry.date.slice(5);
+wrap.append(value,bar,date);chart.appendChild(wrap);
+});
+}
+const history=document.getElementById("weightHistory");history.innerHTML="";
+if(!weightEntries.length){history.innerHTML='<p class="small">No weight entries yet.</p>'}
+else weightEntries.slice().reverse().forEach(entry=>{
+const item=document.createElement("div");item.className="history-item";
+const date=document.createElement("span");date.textContent=entry.date;
+const weight=document.createElement("strong");weight.textContent=entry.weight+" kg";
+item.append(date,weight);history.appendChild(item);
+});
+}
+renderWeight();
+
+// BODY MEASUREMENTS TRACKER
+const measurementFields=["waist","hips","thigh","chest"];
+let measurementEntries=readSaved("bloomzy-measurement-entries",[]);
+function saveMeasurements(){
+const measurements={};let hasValue=false;let invalid=false;
+measurementFields.forEach(field=>{
+const raw=document.getElementById(field).value.trim();
+if(raw===""){measurements[field]=null;return}
+const value=Number(raw);
+if(!Number.isFinite(value)||value<=0||value>300)invalid=true;
+else{measurements[field]=value;hasValue=true}
+});
+const message=document.getElementById("measurementMessage");
+if(invalid){message.textContent="Please check your measurements. Enter valid centimetres.";return}
+if(!hasValue){message.textContent="Please enter at least one measurement.";return}
+const existingIndex=measurementEntries.findIndex(entry=>entry.date===todayKey);
+const entry={date:todayKey,...measurements};
+if(existingIndex>=0)measurementEntries[existingIndex]=entry;else measurementEntries.push(entry);
+measurementEntries.sort((a,b)=>a.date.localeCompare(b.date));
+localStorage.setItem("bloomzy-measurement-entries",JSON.stringify(measurementEntries));
+message.textContent="Your measurements have been saved! 💗";
+measurementFields.forEach(field=>document.getElementById(field).value="");
+renderMeasurements();
+}
+function renderMeasurements(){
+const latestContainer=document.getElementById("latestMeasurements");
+const historyContainer=document.getElementById("measurementHistory");
+latestContainer.innerHTML="";historyContainer.innerHTML="";
+if(!measurementEntries.length){
+latestContainer.innerHTML='<p class="small">Your measurements will appear here after your first entry.</p>';
+historyContainer.innerHTML='<p class="small">No measurement entries yet.</p>';return;
+}
+const latest=measurementEntries[measurementEntries.length-1];
+const previous=measurementEntries.length>1?measurementEntries[measurementEntries.length-2]:null;
+const names={waist:"Waist",hips:"Hips",thigh:"Thigh",chest:"Bust / chest"};
+measurementFields.forEach(field=>{
+if(latest[field]===null||latest[field]===undefined)return;
+const card=document.createElement("div");card.className="measurement-card";
+const title=document.createElement("strong");title.textContent=names[field]+": "+latest[field]+" cm";
+const detail=document.createElement("p");detail.className="small";
+if(previous&&previous[field]!==null&&previous[field]!==undefined){
+const difference=latest[field]-previous[field];
+detail.textContent="Change since previous entry: "+(difference>0?"+":"")+difference.toFixed(1)+" cm";
+}else detail.textContent="Your first recorded measurement.";
+card.append(title,detail);latestContainer.appendChild(card);
+});
+measurementEntries.slice().reverse().forEach(entry=>{
+const card=document.createElement("div");card.className="measurement-card";
+const date=document.createElement("strong");date.textContent=entry.date;card.appendChild(date);
+measurementFields.forEach(field=>{
+if(entry[field]===null||entry[field]===undefined)return;
+const line=document.createElement("p");line.className="small";
+line.textContent=names[field]+": "+entry[field]+" cm";card.appendChild(line);
+});
+historyContainer.appendChild(card);
+});
+}
+renderMeasurements();
+
+// WORKOUT TRACKER
+const workoutDays=["mon","tue","thu","sat"];
+const exerciseIds=[
+"weight-mon-1","weight-mon-2","weight-mon-3","weight-mon-4","weight-mon-5",
+"weight-tue-1","weight-tue-2","weight-tue-3","weight-tue-4","weight-tue-5",
+"weight-thu-1","weight-thu-2",
+"weight-sat-1","weight-sat-2","weight-sat-3","weight-sat-4"
+];
+function getWeekKey(){
+const date=new Date();const day=date.getDay();
+date.setDate(date.getDate()-((day+6)%7));
+return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+const workoutWeekKey="bloomzy-workouts-"+getWeekKey();
+const workoutWeightKey="bloomzy-exercise-weights";
+let workoutRecords=readSaved(workoutWeekKey,{});
+let exerciseWeights=readSaved(workoutWeightKey,{});
+
+function renderWorkout(){
+let count=0;
+workoutDays.forEach(day=>{
+const checkbox=document.getElementById("done-"+day);
+checkbox.checked=workoutRecords[day]===true;
+if(checkbox.checked)count++;
+checkbox.onchange=()=>{
+workoutRecords[day]=checkbox.checked;
+localStorage.setItem(workoutWeekKey,JSON.stringify(workoutRecords));
+renderWorkout();
+};
+});
+document.getElementById("workoutCount").textContent=count+" / 4";
+document.getElementById("workoutProgress").textContent=count===4?
+"Amazing! You've completed all four planned workouts this week! 🌸":
+count+" of 4 planned gym days completed. Every little step counts! 💗";
+exerciseIds.forEach(id=>{
+const input=document.getElementById(id);
+if(input&&exerciseWeights[id]!==undefined)input.value=exerciseWeights[id];
+});
+renderWorkoutHistory();
+}
+function saveWorkoutWeights(){
+const updatedWeights={};let invalid=false;
+exerciseIds.forEach(id=>{
+const input=document.getElementById(id);const value=input.value.trim();
+if(value!==""){
+const number=Number(value);
+if(!Number.isFinite(number)||number<0||number>1000)invalid=true;
+else updatedWeights[id]=number;
+}
+});
+if(invalid){
+document.getElementById("workoutMessage").textContent="Please enter valid exercise weights in kg.";return;
+}
+exerciseIds.forEach(id=>{
+if(updatedWeights[id]!==undefined)exerciseWeights[id]=updatedWeights[id];
+});
+localStorage.setItem(workoutWeightKey,JSON.stringify(exerciseWeights));
+document.getElementById("workoutMessage").textContent="Your exercise weights have been saved! 💗";
+renderWorkoutHistory();
+}
+function renderWorkoutHistory(){
+const container=document.getElementById("workoutHistory");container.innerHTML="";
+const names={
+"weight-mon-1":"Monday – Leg press",
+"weight-mon-2":"Monday – Leg curl",
+"weight-mon-3":"Monday – Glute bridge",
+"weight-mon-4":"Monday – Hip abduction",
+"weight-mon-5":"Monday – Calf raises",
+"weight-tue-1":"Tuesday – Lat pulldown",
+"weight-tue-2":"Tuesday – Seated row",
+"weight-tue-3":"Tuesday – Chest press",
+"weight-tue-4":"Tuesday – Bicep curl",
+"weight-tue-5":"Tuesday – Bird dog",
+"weight-thu-1":"Thursday – Goblet squat",
+"weight-thu-2":"Thursday – Shoulder press",
+"weight-sat-1":"Saturday – Leg extension",
+"weight-sat-2":"Saturday – Romanian deadlift",
+"weight-sat-3":"Saturday – Step-ups",
+"weight-sat-4":"Saturday – Hip abduction"
+};
+let found=false;
+exerciseIds.forEach(id=>{
+if(exerciseWeights[id]===undefined)return;
+found=true;
+const item=document.createElement("div");item.className="history-item";
+const name=document.createElement("span");name.textContent=names[id];
+const weight=document.createElement("strong");weight.textContent=exerciseWeights[id]+" kg";
+item.append(name,weight);container.appendChild(item);
+});
+if(!found)container.innerHTML='<p class="small">No exercise weights saved yet.</p>';
+}
+renderWorkout();
+
+// SERVICE WORKER
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.catch(error=>console.error("Bloomzy offline setup:",error));
+});
+}
+</script>
 </body>
 </html>
