@@ -260,7 +260,21 @@ section{scroll-margin-top:15px}
 
 <script>
 
-let glasses=0;
+let glasses=0;const edhaMessages = [
+  "You don't have to bloom overnight. Every little step helps you grow. 💗",
+  "Be proud of yourself for showing up today. 🌸",
+  "Your journey is yours. Take it one step at a time. 🦋",
+  "Rest is productive too. Give yourself kindness today. 💕",
+  "Small steps can lead to beautiful changes. 🌷",
+  "You are stronger than you think. Keep blooming! ✨",
+  "Today is another chance to care for yourself. 💗"
+const today = new Date();
+const dayNumber = Math.floor(
+  (today - new Date(today.getFullYear(), 0, 0)) / 86400000
+);
+
+document.getElementById("dailyMessage").textContent =
+  edhaMessages[dayNumber % edhaMessages.length];
 
 function addWater(){
 
