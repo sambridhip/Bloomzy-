@@ -14,43 +14,169 @@
 
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #fff8fc; color: #60476f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { padding: 24px 20px 12px; display: flex; justify-content: space-between; align-items: center; }
+    body {
+      margin: 0;
+      background: #fff8fc;
+      color: #60476f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 24px 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .logo { font-size: 28px; font-weight: 800; color: #8956b5; }
     .tag { font-size: 10px; letter-spacing: 1.5px; color: #a27cb5; }
     .mascot { font-size: 40px; }
     main { padding: 12px 18px 100px; max-width: 600px; margin: auto; }
-    .welcome { background: linear-gradient(135deg, #f9ddec, #eee3fc); padding: 22px; border-radius: 24px; display: flex; gap: 12px; align-items: center; }
+    .welcome {
+      background: linear-gradient(135deg, #f9ddec, #eee3fc);
+      padding: 22px;
+      border-radius: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
     .welcome h1 { font-size: 23px; margin: 0 0 8px; color: #8956b5; }
     .welcome p { margin: 0; line-height: 1.5; }
-    .edha-message { background: linear-gradient(135deg, #fff0f7, #f1eaff); padding: 18px; border-radius: 22px; margin-top: 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 4px 15px #8956b510; }
+    .edha-message {
+      background: linear-gradient(135deg, #fff0f7, #f1eaff);
+      padding: 18px;
+      border-radius: 22px;
+      margin-top: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
     .edha-message h2 { font-size: 17px; margin: 0 0 8px; color: #8956b5; }
     .edha-message p { margin: 0; line-height: 1.6; font-size: 14px; }
     .message-icon { font-size: 38px; }
     .edha { font-size: 65px; }
     h2 { font-size: 19px; color: #8956b5; margin: 25px 0 13px; }
+    h3 { margin: 8px 0 5px; font-size: 15px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .tile { padding: 17px; border-radius: 19px; min-height: 125px; }
     .tile .emoji { font-size: 27px; }
-    .tile h3 { margin: 8px 0 5px; font-size: 15px; }
     .tile p { margin: 0; font-size: 14px; }
     .pink { background: #fce8f2; }
     .lav { background: #f0e8fa; }
     .mint { background: #e8f6f0; }
     .yellow { background: #fff2d9; }
-    .habits { background: white; border-radius: 20px; padding: 17px; box-shadow: 0 4px 18px #8956b510; }
-    .habit { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3eaf5; }
+    .habits, .tracker {
+      background: white;
+      border-radius: 20px;
+      padding: 17px;
+      box-shadow: 0 4px 18px #8956b510;
+    }
+    .habit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3eaf5;
+    }
     .habit:last-of-type { border: 0; }
     input[type="checkbox"] { width: 21px; height: 21px; accent-color: #b77bd0; }
     .habit label { flex: 1; }
-    button { border: 0; border-radius: 14px; padding: 11px 15px; background: #8956b5; color: white; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .water { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 15px;
+      background: #8956b5;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #f0e8fa; color: #8956b5; }
+    .water {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
     .water button { padding: 9px 13px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; box-shadow: 0 -3px 16px #8956b510; display: flex; justify-content: space-around; padding: 12px 3px calc(12px + env(safe-area-inset-bottom)); }
+    .small { font-size: 12px; color: #987fa5; }
+    .field { margin: 13px 0; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #eadcf0;
+      border-radius: 12px;
+      background: #fffafd;
+      color: #60476f;
+      font-size: 16px;
+    }
+    .button-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .stat {
+      background: #fff0f7;
+      border-radius: 15px;
+      padding: 13px;
+    }
+    .stat strong { display: block; font-size: 21px; color: #8956b5; margin-top: 5px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #f3eaf5;
+      font-size: 14px;
+    }
+    .history-item:last-child { border-bottom: 0; }
+    .chart {
+      display: flex;
+      align-items: end;
+      gap: 9px;
+      height: 145px;
+      padding: 15px 4px 0;
+      overflow-x: auto;
+    }
+    .bar-wrap {
+      min-width: 34px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      height: 100%;
+      gap: 5px;
+    }
+    .bar {
+      width: 22px;
+      min-height: 5px;
+      background: linear-gradient(#c9a9f2, #f6a8d0);
+      border-radius: 8px 8px 3px 3px;
+    }
+    .bar-label { font-size: 10px; color: #987fa5; }
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      box-shadow: 0 -3px 16px #8956b510;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 3px calc(12px + env(safe-area-inset-bottom));
+    }
     .nav a { text-decoration: none; color: #8956b5; font-size: 11px; text-align: center; }
     .nav span { display: block; font-size: 21px; margin-bottom: 3px; }
     section { scroll-margin-top: 15px; }
-    .small { font-size: 12px; color: #987fa5; }
   </style>
 </head>
 
@@ -81,12 +207,11 @@
     </section>
 
     <h2>🌸 Today's Bloom</h2>
-
     <div class="grid">
       <div class="tile lav">
         <div class="emoji">👟</div>
         <h3>Steps</h3>
-        <p id="steps">0 / 10,000 steps</p>
+        <p>0 / 10,000 steps</p>
         <p class="small">Every step is a little victory! 💗</p>
       </div>
 
@@ -116,6 +241,67 @@
         <p class="small">Strong, happy and blooming! 💗</p>
       </div>
     </div>
+
+    <section id="weight">
+      <h2>⚖️ My Weight Journey</h2>
+      <div class="tracker">
+        <p class="small">Your journey is personal. Choose your own starting weight and goal. You can update them whenever you need.</p>
+
+        <div class="field">
+          <label for="startWeight">Starting weight (kg)</label>
+          <input id="startWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68">
+        </div>
+
+        <div class="field">
+          <label for="goalWeight">Goal weight (kg)</label>
+          <input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 58">
+        </div>
+
+        <button onclick="saveWeightProfile()">Save my goals</button>
+        <p class="small" id="profileMessage" aria-live="polite"></p>
+
+        <div class="divider"></div>
+
+        <h3>🌷 Record today's weight</h3>
+        <div class="field">
+          <label for="currentWeight">Today's weight (kg)</label>
+          <input id="currentWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 67.5">
+        </div>
+        <button onclick="saveWeight()">Save today's weight</button>
+        <p class="small" id="weightMessage" aria-live="polite"></p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="small">Starting weight</span>
+            <strong id="statStart">—</strong>
+          </div>
+          <div class="stat">
+            <span class="small">Latest weight</span>
+            <strong id="statCurrent">—</strong>
+          </div>
+          <div class="stat">
+            <span class="small">Goal weight</span>
+            <strong id="statGoal">—</strong>
+          </div>
+          <div class="stat">
+            <span class="small">Change so far</span>
+            <strong id="statChange">—</strong>
+          </div>
+        </div>
+
+        <p id="weightEncouragement" class="small">Every entry is a little step in your journey. 💗</p>
+
+        <h3>📈 Your recent progress</h3>
+        <div id="weightChart" class="chart">
+          <p class="small">Your chart will appear after you add weight entries.</p>
+        </div>
+
+        <h3>🌸 Weight history</h3>
+        <div id="weightHistory">
+          <p class="small">No weight entries yet.</p>
+        </div>
+      </div>
+    </section>
 
     <section id="habits">
       <h2>🌷 Today's habits</h2>
@@ -156,8 +342,8 @@
   <nav class="nav">
     <a href="#"><span>🏠</span>Home</a>
     <a href="#habits"><span>🌷</span>Habits</a>
+    <a href="#weight"><span>⚖️</span>Weight</a>
     <a href="#progress"><span>💗</span>Progress</a>
-    <a href="#habits"><span>✨</span>Rewards</a>
   </nav>
 
   <script>
@@ -169,6 +355,17 @@
       return year + "-" + month + "-" + day;
     }
 
+    function readSaved(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch {
+        return fallback;
+      }
+    }
+
+    const todayKey = getTodayKey();
+
     const edhaMessages = [
       "You don't have to bloom overnight. Every little step helps you grow. 💗",
       "Be proud of yourself for showing up today. 🌸",
@@ -179,18 +376,15 @@
       "Today is another chance to care for yourself. 💗"
     ];
 
-    const today = new Date();
     const dayNumber = Math.floor(
-      (today - new Date(today.getFullYear(), 0, 0)) / 86400000
+      (new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000
     );
 
     document.getElementById("dailyMessage").textContent =
       edhaMessages[dayNumber % edhaMessages.length];
 
-    // WATER TRACKER: load today's saved glasses
-    const todayKey = getTodayKey();
+    // WATER TRACKER
     const waterKey = "bloomzy-water-" + todayKey;
-
     let glasses = Number(localStorage.getItem(waterKey) || 0);
 
     function showWater() {
@@ -206,7 +400,7 @@
 
     showWater();
 
-    // HABIT TRACKER: load and save today's habits
+    // HABIT TRACKER
     function updateHabits() {
       const boxes = [...document.querySelectorAll(".habit input")];
       const done = boxes.filter(box => box.checked).length;
@@ -214,19 +408,14 @@
       document.getElementById("habitProgress").textContent =
         done + " of 5 habits completed";
 
-      const savedHabits = boxes.map(box => box.checked);
-
       localStorage.setItem(
         "bloomzy-habits-" + todayKey,
-        JSON.stringify(savedHabits)
+        JSON.stringify(boxes.map(box => box.checked))
       );
     }
 
     const habitBoxes = [...document.querySelectorAll(".habit input")];
-
-    const savedHabits = JSON.parse(
-      localStorage.getItem("bloomzy-habits-" + todayKey) || "null"
-    );
+    const savedHabits = readSaved("bloomzy-habits-" + todayKey, null);
 
     if (savedHabits) {
       habitBoxes.forEach((box, index) => {
@@ -235,13 +424,170 @@
     }
 
     updateHabits();
+    habitBoxes.forEach(box => box.addEventListener("change", updateHabits));
 
-    habitBoxes.forEach(box => {
-      box.addEventListener("change", updateHabits);
+    // PERSONAL WEIGHT TRACKER
+    let weightProfile = readSaved("bloomzy-weight-profile", {
+      start: "",
+      goal: ""
     });
-  </script>
 
-  <script>
+    let weightEntries = readSaved("bloomzy-weight-entries", []);
+
+    document.getElementById("startWeight").value = weightProfile.start || "";
+    document.getElementById("goalWeight").value = weightProfile.goal || "";
+
+    function saveWeightProfile() {
+      const start = Number(document.getElementById("startWeight").value);
+      const goal = Number(document.getElementById("goalWeight").value);
+
+      if (!start || !goal || start <= 0 || goal <= 0 ||
+          start > 500 || goal > 500) {
+        document.getElementById("profileMessage").textContent =
+          "Please enter a valid starting weight and goal in kg.";
+        return;
+      }
+
+      weightProfile = { start, goal };
+      localStorage.setItem(
+        "bloomzy-weight-profile",
+        JSON.stringify(weightProfile)
+      );
+
+      document.getElementById("profileMessage").textContent =
+        "Your personal goals have been saved! 💗";
+      renderWeight();
+    }
+
+    function saveWeight() {
+      const value = Number(document.getElementById("currentWeight").value);
+
+      if (!value || value <= 0 || value > 500) {
+        document.getElementById("weightMessage").textContent =
+          "Please enter a valid weight in kg.";
+        return;
+      }
+
+      const existingIndex = weightEntries.findIndex(
+        entry => entry.date === todayKey
+      );
+
+      const entry = { date: todayKey, weight: value };
+
+      if (existingIndex >= 0) {
+        weightEntries[existingIndex] = entry;
+      } else {
+        weightEntries.push(entry);
+      }
+
+      weightEntries.sort((a, b) => a.date.localeCompare(b.date));
+
+      localStorage.setItem(
+        "bloomzy-weight-entries",
+        JSON.stringify(weightEntries)
+      );
+
+      document.getElementById("weightMessage").textContent =
+        "Today's weight has been saved! 🌷";
+      document.getElementById("currentWeight").value = "";
+      renderWeight();
+    }
+
+    function renderWeight() {
+      const latest = weightEntries.length
+        ? weightEntries[weightEntries.length - 1].weight
+        : null;
+
+      document.getElementById("statStart").textContent =
+        weightProfile.start ? weightProfile.start + " kg" : "—";
+
+      document.getElementById("statGoal").textContent =
+        weightProfile.goal ? weightProfile.goal + " kg" : "—";
+
+      document.getElementById("statCurrent").textContent =
+        latest !== null ? latest + " kg" : "—";
+
+      let changeText = "—";
+      let encouragement = "Every entry is a little step in your journey. 💗";
+
+      if (weightProfile.start && latest !== null) {
+        const change = weightProfile.start - latest;
+        changeText = (change > 0 ? "+" : "") + change.toFixed(1) + " kg";
+
+        if (change > 0) {
+          encouragement = "Your recorded weight is lower than your starting weight. Celebrate your consistency! 🌸";
+        } else if (change < 0) {
+          encouragement = "Bodies naturally fluctuate. Be kind to yourself and keep caring for your wellbeing. 💗";
+        } else {
+          encouragement = "You're showing up for yourself. That matters! 🦋";
+        }
+      }
+
+      document.getElementById("statChange").textContent = changeText;
+      document.getElementById("weightEncouragement").textContent = encouragement;
+
+      // Recent progress chart
+      const chart = document.getElementById("weightChart");
+      chart.innerHTML = "";
+
+      const recent = weightEntries.slice(-7);
+
+      if (!recent.length) {
+        chart.innerHTML = '<p class="small">Your chart will appear after you add weight entries.</p>';
+      } else {
+        const values = recent.map(entry => entry.weight);
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const range = Math.max(max - min, 1);
+
+        recent.forEach(entry => {
+          const wrap = document.createElement("div");
+          wrap.className = "bar-wrap";
+
+          const value = document.createElement("span");
+          value.className = "bar-label";
+          value.textContent = entry.weight;
+
+          const bar = document.createElement("div");
+          bar.className = "bar";
+          bar.style.height = (25 + ((entry.weight - min) / range) * 65) + "%";
+          bar.title = entry.weight + " kg";
+
+          const date = document.createElement("span");
+          date.className = "bar-label";
+          date.textContent = entry.date.slice(5);
+
+          wrap.append(value, bar, date);
+          chart.appendChild(wrap);
+        });
+      }
+
+      // Weight history
+      const history = document.getElementById("weightHistory");
+      history.innerHTML = "";
+
+      if (!weightEntries.length) {
+        history.innerHTML = '<p class="small">No weight entries yet.</p>';
+      } else {
+        weightEntries.slice().reverse().forEach(entry => {
+          const item = document.createElement("div");
+          item.className = "history-item";
+
+          const date = document.createElement("span");
+          date.textContent = entry.date;
+
+          const weight = document.createElement("strong");
+          weight.textContent = entry.weight + " kg";
+
+          item.append(date, weight);
+          history.appendChild(item);
+        });
+      }
+    }
+
+    renderWeight();
+
+    // SERVICE WORKER
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./service-worker.js")
