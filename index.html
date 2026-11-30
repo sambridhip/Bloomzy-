@@ -1,652 +1,278 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bloomzy — Grow happy. Glow strong.</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#F6A8D0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bloomzy">
-<link rel="apple-touch-icon" href="./icons/bloomzy-192.png">
+<!-- BLOOMZY GARDEN: paste this whole block immediately BEFORE the closing </main> tag -->
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff8fc;color:#60476f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:800;color:#8956b5}
-.tag{font-size:10px;letter-spacing:1.5px;color:#a27cb5}
-.mascot{font-size:40px}
-main{padding:12px 18px 110px;max-width:680px;margin:auto}
-.welcome{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:22px;border-radius:24px;display:flex;gap:12px;align-items:center}
-.welcome h1{font-size:23px;margin:0 0 8px;color:#8956b5}
-.welcome p{margin:0;line-height:1.5}
-.edha-message{background:linear-gradient(135deg,#fff0f7,#f1eaff);padding:18px;border-radius:22px;margin-top:16px;display:flex;gap:14px;align-items:center}
-.edha-message h2{font-size:17px;margin:0 0 8px;color:#8956b5}
-.edha-message p{margin:0;line-height:1.6;font-size:14px}
-.message-icon{font-size:38px}
-.edha{font-size:65px}
-h2{font-size:19px;color:#8956b5;margin:25px 0 13px}
-h3{margin:8px 0 5px;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{padding:17px;border-radius:19px;min-height:125px}
-.tile .emoji{font-size:27px}
-.tile p{margin:0;font-size:14px}
-.pink{background:#fce8f2}
-.lav{background:#f0e8fa}
-.mint{background:#e8f6f0}
-.yellow{background:#fff2d9}
-.habits,.tracker{background:white;border-radius:20px;padding:17px;box-shadow:0 4px 18px #8956b510}
-.habit{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3eaf5}
-.habit:last-of-type{border:0}
-input[type=checkbox]{width:21px;height:21px;accent-color:#b77bd0}
-.habit label{flex:1}
-button{border:0;border-radius:14px;padding:11px 15px;background:#8956b5;color:white;font-size:14px;font-weight:600;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d5b5ed;outline-offset:3px}
-.water{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
-.water button{padding:9px 13px}
-.small{font-size:12px;color:#987fa5;line-height:1.5}
-.field{margin:13px 0}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.field input{width:100%;padding:12px;border:1px solid #eadcf0;border-radius:12px;background:#fffafd;color:#60476f;font-size:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.stat{background:#fff0f7;border-radius:15px;padding:13px}
-.stat strong{display:block;font-size:21px;color:#8956b5;margin-top:5px}
-.history-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #f3eaf5;font-size:14px}
-.history-item:last-child{border-bottom:0}
-.chart{display:flex;align-items:end;gap:9px;height:145px;padding:15px 4px 0;overflow-x:auto}
-.bar-wrap{min-width:34px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}
-.bar{width:22px;min-height:5px;background:linear-gradient(#c9a9f2,#f6a8d0);border-radius:8px 8px 3px 3px}
-.bar-label{font-size:10px;color:#987fa5}
-.measurement-card{background:#fff7fb;border-radius:14px;padding:12px;margin:10px 0}
-.measurement-card strong{color:#8956b5}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 16px #8956b510;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
-.nav a{text-decoration:none;color:#8956b5;font-size:11px;text-align:center}
-.nav span{display:block;font-size:21px;margin-bottom:3px}
-section{scroll-margin-top:15px}
-.workout-day{background:white;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 15px #8956b510}
-.workout-day h3{color:#8956b5}
-.workout-day[hidden]{display:none!important}
-.workout-tag{display:inline-block;background:#f0e8fa;color:#8956b5;padding:5px 9px;border-radius:10px;font-size:11px;margin:3px 3px 3px 0}
-.exercise{padding:13px 0;border-bottom:1px solid #f3eaf5}
-.exercise:last-child{border-bottom:0}
-.exercise p{font-size:13px;line-height:1.5;margin:5px 0}
-.exercise input{width:85px;padding:8px;border:1px solid #eadcf0;border-radius:9px;margin:4px}
-.exercise label{font-size:12px}
-.exercise-video{display:inline-block;margin:7px 0;padding:9px 13px;background:#f0e8fa;color:#8956b5;border-radius:12px;text-decoration:none;font-size:13px;font-weight:700}
-.exercise-video:hover{background:#fce8f2}
-.workout-complete{width:20px;height:20px;accent-color:#8956b5}
-.workout-alternative{background:#fff7fb;padding:12px;border-radius:12px;margin-top:10px;font-size:13px;line-height:1.6}
-.day-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
-.day-card{background:#f8effb;color:#8956b5;border:2px solid transparent;padding:12px 5px;border-radius:15px;min-width:0}
-.day-card .day-name{display:block;font-size:13px;font-weight:800}
-.day-card .day-type{display:block;font-size:10px;margin-top:5px;color:#987fa5}
-.day-card.active{background:#fce8f2;border-color:#d6a8e8}
-.day-card.today:after{content:"TODAY";display:block;font-size:9px;color:#8956b5;margin-top:5px;font-weight:800}
-.day-card.completed{background:#e8f6f0}
-.day-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.day-heading h3{font-size:18px}
-.back-button{background:#f0e8fa;color:#8956b5;padding:8px 12px}
-.recovery-note{background:#e8f6f0;padding:13px;border-radius:13px;margin:12px 0;font-size:13px;line-height:1.6}
-@media(max-width:420px){.day-grid{grid-template-columns:repeat(4,1fr);gap:6px}.day-card{padding:10px 3px}.day-card .day-name{font-size:12px}.day-card .day-type{font-size:9px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}.welcome h1{font-size:20px}}
+.garden-section{margin-top:28px}
+.garden-panel{background:white;border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 4px 18px #8956b510}
+.garden-header{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:20px;border-radius:20px}
+.garden-header h2{margin:0 0 7px}
+.garden-points{display:inline-block;background:white;padding:9px 14px;border-radius:14px;color:#8956b5;font-weight:800;margin-top:12px}
+.garden-canvas{min-height:180px;border-radius:20px;padding:25px 12px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-size:34px;background:linear-gradient(#e9f4ff,#e6f5dd);border-bottom:7px solid #a6c58e}
+.garden-canvas[data-theme="pink"]{background:linear-gradient(#ffe5f1,#f8e2f5);border-color:#e4a6c8}
+.garden-canvas[data-theme="natural"]{background:linear-gradient(#e5f4e3,#d1ebd0);border-color:#8ebc7e}
+.garden-canvas[data-theme="magical"]{background:linear-gradient(#e8dffc,#dce5fc);border-color:#b9a2df}
+.garden-shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.garden-shop-item{background:#f8effb;border-radius:15px;padding:12px 6px;text-align:center}
+.garden-shop-item .garden-emoji{font-size:27px}
+.garden-shop-item p{font-size:12px;margin:5px 0}
+.garden-shop-item button{padding:8px 6px;font-size:11px;width:100%}
+.garden-select{width:100%;padding:12px;border:1px solid #eadcf0;border-radius:12px;background:#fffafd;color:#60476f;font-size:15px}
+.garden-inventory{display:flex;justify-content:space-around;gap:8px;text-align:center}
+.garden-inventory div{background:#fff0f7;border-radius:13px;padding:12px 5px;flex:1}
+.garden-inventory strong{display:block;color:#8956b5;font-size:20px}
+.garden-message{background:#f0e8fa;padding:12px;border-radius:13px;font-size:13px;line-height:1.5;margin-top:12px}
+@media(max-width:380px){.garden-shop-grid{grid-template-columns:1fr 1fr}}
 </style>
-</head>
 
-<body>
-<header>
-<div>
-<div class="logo">Bloomzy 🌸</div>
-<div class="tag">GROW HAPPY. GLOW STRONG.</div>
-</div>
-<div class="mascot">🦋</div>
-</header>
+<section id="garden" class="garden-section">
+  <div class="garden-header">
+    <div style="font-size:38px">🦋🌸</div>
+    <h2>My Happy Little Garden</h2>
+    <p style="font-size:14px;line-height:1.5;margin:0">
+      Every little healthy habit helps your garden grow.
+      Collect flowers, welcome butterflies and create your happy place!
+    </p>
+    <div class="garden-points">
+      🌷 <span id="bloomPointBalance">0</span> Bloom Points
+    </div>
+  </div>
 
-<main>
-<section class="welcome">
-<div class="edha">🦋</div>
-<div>
-<h1>Welcome to Bloomzy! 🌸</h1>
-<p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p>
-</div>
+  <div class="garden-panel">
+    <h3>🌼 Your garden</h3>
+    <p class="small">Choose a style and make this garden your own.</p>
+
+    <select id="gardenTheme" class="garden-select" aria-label="Choose garden style">
+      <option value="mixed">🌷 Mixed garden</option>
+      <option value="pink">🌸 Pink fairy garden</option>
+      <option value="natural">🌿 Natural flower garden</option>
+      <option value="magical">✨ Magical garden</option>
+    </select>
+
+    <div id="gardenCanvas" class="garden-canvas" data-theme="mixed" aria-label="Your virtual garden">
+      🌱 🌷 🌼 🌸 🦋
+    </div>
+
+    <div class="garden-inventory" style="margin-top:12px">
+      <div>
+        <span>🌸</span>
+        <strong id="gardenFlowerCount">3</strong>
+        <span class="small">Flowers</span>
+      </div>
+      <div>
+        <span>🦋</span>
+        <strong id="gardenButterflyCount">1</strong>
+        <span class="small">Butterflies</span>
+      </div>
+      <div>
+        <span>⛲</span>
+        <strong id="gardenFountainCount">0</strong>
+        <span class="small">Fountains</span>
+      </div>
+    </div>
+
+    <div id="gardenMessage" class="garden-message" aria-live="polite">
+      Edha says: Your garden is a special place. Let it grow at your own pace! 💗
+    </div>
+  </div>
+
+  <div class="garden-panel">
+    <h3>🎁 Earn Bloom Points</h3>
+    <p class="small">Bloomzy celebrates healthy habits and personal effort.</p>
+    <div class="history-item"><span>Complete a planned workout</span><strong>+20</strong></div>
+    <div class="history-item"><span>Complete a recovery activity</span><strong>+10</strong></div>
+    <div class="history-item"><span>Complete all 5 daily habits</span><strong>+10</strong></div>
+    <div class="history-item"><span>Drink 5 glasses of water</span><strong>+10</strong></div>
+    <p class="small">Points for each activity are awarded only once per day. There are no penalties for missed days.</p>
+  </div>
+
+  <div class="garden-panel">
+    <h3>🛍️ Garden Shop</h3>
+    <p class="small">Spend your Bloom Points to decorate your garden.</p>
+
+    <div class="garden-shop-grid">
+      <div class="garden-shop-item">
+        <div class="garden-emoji">🌷</div>
+        <strong>Flower</strong>
+        <p>30 points</p>
+        <button type="button" onclick="buyGardenItem('flowers',30)">Collect</button>
+      </div>
+      <div class="garden-shop-item">
+        <div class="garden-emoji">🦋</div>
+        <strong>Butterfly</strong>
+        <p>75 points</p>
+        <button type="button" onclick="buyGardenItem('butterflies',75)">Collect</button>
+      </div>
+      <div class="garden-shop-item">
+        <div class="garden-emoji">⛲</div>
+        <strong>Fountain</strong>
+        <p>120 points</p>
+        <button type="button" onclick="buyGardenItem('fountains',120)">Collect</button>
+      </div>
+    </div>
+  </div>
 </section>
-
-<section class="edha-message">
-<div class="message-icon">🦋</div>
-<div>
-<h2>Edha's little reminder 💗</h2>
-<p id="dailyMessage">You don't have to bloom overnight. Every little step helps you grow.</p>
-</div>
-</section>
-
-<h2>🌸 Today's Bloom</h2>
-<div class="grid">
-<div class="tile lav">
-<div class="emoji">👟</div><h3>Steps</h3>
-<p>0 / 10,000 steps</p>
-<p class="small">Every step is a little victory! 💗</p>
-</div>
-<div class="tile mint">
-<div class="emoji">💧</div><h3>Water</h3>
-<div class="water">
-<div><p id="water">0 glasses</p><p class="small">Little sips add up! 💗</p></div>
-<button onclick="addWater()">+ Add</button>
-</div>
-</div>
-<div class="tile pink">
-<div class="emoji">🥗</div><h3>Nourish</h3>
-<p>Discover today's meals</p>
-<p class="small">Nourish your body with kindness. 💗</p>
-</div>
-<div class="tile yellow">
-<div class="emoji">🏋️</div><h3>Move</h3>
-<p><a href="#workouts" style="color:#8956b5">Explore today's workout</a></p>
-<p class="small">Strong, happy and blooming! 💗</p>
-</div>
-</div>
-
-<section id="workouts">
-<h2>🏋️ My Weekly Workout Planner</h2>
-<div class="tracker">
-<p class="small">Choose any day to open its full plan. Four days are planned strength or fitness sessions. Wednesday, Friday and Sunday are recovery days. You can move gently or rest completely.</p>
-
-<div class="stats">
-<div class="stat"><span class="small">Completed gym days</span><strong id="workoutCount">0 / 4</strong></div>
-<div class="stat"><span class="small">Recovery days checked</span><strong id="recoveryCount">0 / 3</strong></div>
-</div>
-<p class="small" id="workoutProgress">Every workout and every recovery day counts. 💗</p>
-
-<h3>🌷 Choose your day</h3>
-<div class="day-grid" aria-label="Choose a workout day">
-<button type="button" class="day-card" data-day="mon" aria-pressed="false"><span class="day-name">Monday</span><span class="day-type">Legs</span></button>
-<button type="button" class="day-card" data-day="tue" aria-pressed="false"><span class="day-name">Tuesday</span><span class="day-type">Upper</span></button>
-<button type="button" class="day-card" data-day="wed" aria-pressed="false"><span class="day-name">Wednesday</span><span class="day-type">Recovery</span></button>
-<button type="button" class="day-card" data-day="thu" aria-pressed="false"><span class="day-name">Thursday</span><span class="day-type">Full body</span></button>
-<button type="button" class="day-card" data-day="fri" aria-pressed="false"><span class="day-name">Friday</span><span class="day-type">Recovery</span></button>
-<button type="button" class="day-card" data-day="sat" aria-pressed="false"><span class="day-name">Saturday</span><span class="day-type">Strength</span></button>
-<button type="button" class="day-card" data-day="sun" aria-pressed="false"><span class="day-name">Sunday</span><span class="day-type">Recovery</span></button>
-</div>
-
-<p class="small" id="dayPrompt">Choose a day above to see your exercises and instructions.</p>
-
-<div class="workout-day" id="day-mon" data-day-panel="mon" hidden>
-<div class="day-heading"><h3>🌷 Monday – Legs & Glutes</h3><span class="workout-tag">Gym · Lower body</span></div>
-<p class="small">Warm up: 5–10 minutes of easy treadmill walking.</p>
-<div class="exercise"><strong>1. Leg press</strong><p>2 sets × 10–12 reps · Rest 90 seconds</p><p class="small">Push through your feet. Keep your knees in line with your toes and avoid locking your knees.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg press demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-1" placeholder="kg"></label></div>
-<div class="exercise"><strong>2. Seated leg curl</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Curl the pad towards you slowly. Control the movement on the way back.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+leg+curl+machine+how+to" target="_blank" rel="noopener">▶ Watch leg curl demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-2" placeholder="kg"></label></div>
-<div class="exercise"><strong>3. Glute bridge</strong><p>2 sets × 12 reps · Rest 60 seconds</p><p class="small">Lift your hips gently, squeeze your glutes and avoid arching your lower back.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+glute+bridge+exercise+proper+form" target="_blank" rel="noopener">▶ Watch glute bridge demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-3" placeholder="kg"></label></div>
-<div class="exercise"><strong>4. Hip abduction machine</strong><p>2 sets × 12–15 reps · Rest 60 seconds</p><p class="small">Move your knees outward slowly and return with control.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-4" placeholder="kg"></label></div>
-<div class="exercise"><strong>5. Calf raises</strong><p>2 sets × 12 reps · Rest 45–60 seconds</p><p class="small">Rise onto your toes, pause briefly and lower slowly.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+standing+calf+raises+proper+form" target="_blank" rel="noopener">▶ Watch calf raises demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-5" placeholder="kg"></label></div>
-<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Chair squats, glute bridges, supported reverse lunges and calf raises.<br><strong>🌳 Outdoor alternative:</strong> Brisk walking and gentle hill walking.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-mon"> I completed Monday's workout</label></p>
-</div>
-
-<div class="workout-day" id="day-tue" data-day-panel="tue" hidden>
-<div class="day-heading"><h3>💜 Tuesday – Back, Arms & Core</h3><span class="workout-tag">Gym · Upper body</span></div>
-<p class="small">Warm up: 5 minutes of easy walking.</p>
-<div class="exercise"><strong>1. Lat pulldown</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Pull the bar towards your upper chest. Keep your shoulders relaxed.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+lat+pulldown+proper+form" target="_blank" rel="noopener">▶ Watch lat pulldown demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-1" placeholder="kg"></label></div>
-<div class="exercise"><strong>2. Seated cable row</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Pull towards your waist while keeping your back comfortable and steady.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+cable+row+proper+form" target="_blank" rel="noopener">▶ Watch seated row demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-2" placeholder="kg"></label></div>
-<div class="exercise"><strong>3. Chest press machine</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Push forward smoothly. Keep your shoulders down and wrists comfortable.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+chest+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch chest press demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-3" placeholder="kg"></label></div>
-<div class="exercise"><strong>4. Dumbbell bicep curl</strong><p>2 sets × 10 reps · Rest 60 seconds</p><p class="small">Keep your elbows near your sides. Record the weight of each dumbbell.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+bicep+curl+proper+form" target="_blank" rel="noopener">▶ Watch bicep curl demonstration</a><br><label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-tue-4" placeholder="kg"></label></div>
-<div class="exercise"><strong>5. Bird dog</strong><p>2 sets × 8 reps per side · Rest 45 seconds</p><p class="small">On hands and knees, extend opposite arm and leg without twisting your body.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+bird+dog+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch bird dog demonstration</a><br><label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-tue-5" placeholder="kg"></label></div>
-<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Resistance-band rows, wall push-ups, light dumbbell curls and bird dogs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable brisk walking and a short bodyweight routine.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-tue"> I completed Tuesday's workout</label></p>
-</div>
-
-<div class="workout-day" id="day-wed" data-day-panel="wed" hidden>
-<div class="day-heading"><h3>🌿 Wednesday – Gentle Recovery</h3><span class="workout-tag">Recovery day</span></div>
-<div class="recovery-note">Rest is part of getting stronger. Today is about helping your body recover, not pushing harder.</div>
-<div class="exercise"><strong>1. Comfortable walk</strong><p>10–20 minutes · Easy pace</p><p class="small">Walk somewhere you enjoy. You should be able to talk comfortably. Short walks throughout the day count too.</p></div>
-<div class="exercise"><strong>2. Gentle full-body stretching</strong><p>5–8 minutes</p><p class="small">Try gentle shoulder rolls, calf stretches and comfortable thigh stretches. Never force a stretch.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+gentle+full+body+stretching" target="_blank" rel="noopener">▶ Watch gentle stretching</a></div>
-<div class="exercise"><strong>3. Mobility and breathing</strong><p>3–5 minutes</p><p class="small">Move your shoulders and ankles gently, then take slow, relaxed breaths.</p></div>
-<div class="workout-alternative"><strong>💗 Remember:</strong> If you are tired, sore or simply need a full rest day, that is completely okay. You do not need to complete every activity.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-wed"> I did some gentle movement today</label></p>
-</div>
-
-<div class="workout-day" id="day-thu" data-day-panel="thu" hidden>
-<div class="day-heading"><h3>🌸 Thursday – Cardio & Full Body</h3><span class="workout-tag">Gym · Fitness</span></div>
-<p class="small">Warm up: 5 minutes of gentle treadmill walking.</p>
-<div class="exercise"><strong>1. Treadmill walking</strong><p>10–15 minutes · Comfortable pace</p><p class="small">Start at a pace where you can still speak comfortably. Increase only if it feels good.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+treadmill+walking+workout+gym" target="_blank" rel="noopener">▶ Watch treadmill walking demonstration</a></div>
-<div class="exercise"><strong>2. Marching in place</strong><p>3–5 minutes · Easy pace</p><p class="small">March gently, lifting your feet comfortably. Hold support if you need it.</p></div>
-<div class="exercise"><strong>3. Goblet squat</strong><p>2 sets × 8–10 reps · Rest 60–90 seconds</p><p class="small">Hold one light dumbbell close to your chest. Sit back to a comfortable depth and stand smoothly.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+goblet+squat+proper+form" target="_blank" rel="noopener">▶ Watch goblet squat demonstration</a><br><label>Dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-1" placeholder="kg"></label></div>
-<div class="exercise"><strong>4. Dumbbell shoulder press</strong><p>2 sets × 10 reps · Rest 60 seconds</p><p class="small">Use light weights and press overhead only through a comfortable range.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+shoulder+press+proper+form" target="_blank" rel="noopener">▶ Watch shoulder press demonstration</a><br><label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-2" placeholder="kg"></label></div>
-<div class="exercise"><strong>5. Dead bug</strong><p>2 sets × 8 reps per side · Rest 45 seconds</p><p class="small">Lie on your back and slowly lower opposite arm and leg while keeping your back comfortable.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dead+bug+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch dead bug demonstration</a></div>
-<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Marching in place, chair squats, wall push-ups and dead bugs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking followed by gentle bodyweight movements.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-thu"> I completed Thursday's workout</label></p>
-</div>
-
-<div class="workout-day" id="day-fri" data-day-panel="fri" hidden>
-<div class="day-heading"><h3>🦋 Friday – Active Recovery</h3><span class="workout-tag">Recovery day</span></div>
-<div class="recovery-note">A lighter day gives your muscles time to recover. Choose activities that leave you feeling refreshed.</div>
-<div class="exercise"><strong>1. Gentle walk</strong><p>10–20 minutes · Comfortable pace</p><p class="small">A relaxed walk outside or around your home is enough. You can split it into shorter walks.</p></div>
-<div class="exercise"><strong>2. Upper-body mobility</strong><p>3–5 minutes</p><p class="small">Try slow shoulder circles, gentle arm movements and relaxed neck turns within a comfortable range.</p></div>
-<div class="exercise"><strong>3. Gentle stretching</strong><p>5 minutes</p><p class="small">Stretch your calves, thighs and chest gently. Stop if anything hurts.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=gentle+beginner+recovery+stretching+routine" target="_blank" rel="noopener">▶ Watch a gentle recovery routine</a></div>
-<div class="workout-alternative"><strong>🌷 Everyday movement counts:</strong> Walking to the shops, taking the stairs if comfortable, doing light housework or playing with family can all be ways to move.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-fri"> I did some gentle movement today</label></p>
-</div>
-
-<div class="workout-day" id="day-sat" data-day-panel="sat" hidden>
-<div class="day-heading"><h3>🌸 Saturday – Legs, Glutes & Strength</h3><span class="workout-tag">Gym · Strength</span></div>
-<p class="small">Warm up: 5–10 minutes of easy walking.</p>
-<div class="exercise"><strong>1. Leg extension machine</strong><p>2 sets × 10–12 reps · Rest 60 seconds</p><p class="small">Extend your legs smoothly without snapping your knees straight.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+extension+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg extension demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-1" placeholder="kg"></label></div>
-<div class="exercise"><strong>2. Dumbbell Romanian deadlift</strong><p>2 sets × 10 reps · Rest 90 seconds</p><p class="small">Keep a soft bend in your knees, push your hips back and keep weights close to your legs. Ask a trainer to check your technique.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+Romanian+deadlift+proper+form" target="_blank" rel="noopener">▶ Watch Romanian deadlift demonstration</a><br><label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-sat-2" placeholder="kg"></label></div>
-<div class="exercise"><strong>3. Supported step-ups</strong><p>2 sets × 8 reps per leg · Rest 60 seconds</p><p class="small">Use a low, stable step and hold support if needed.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+supported+step+ups+exercise+proper+form" target="_blank" rel="noopener">▶ Watch step-up demonstration</a><br><label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-sat-3" placeholder="kg"></label></div>
-<div class="exercise"><strong>4. Hip abduction machine</strong><p>2 sets × 12 reps · Rest 60 seconds</p><p class="small">Use a comfortable resistance and control each repetition.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-4" placeholder="kg"></label></div>
-<div class="exercise"><strong>5. Gentle stretching</strong><p>5 minutes · Relaxed breathing</p><p class="small">Stretch gently without bouncing or forcing a position.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+gentle+full+body+stretching+cool+down" target="_blank" rel="noopener">▶ Watch gentle stretching</a></div>
-<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Chair squats, hip hinges, supported step-ups and glute bridges.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking and gentle hill walking.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-sat"> I completed Saturday's workout</label></p>
-</div>
-
-<div class="workout-day" id="day-sun" data-day-panel="sun" hidden>
-<div class="day-heading"><h3>💗 Sunday – Rest & Reset</h3><span class="workout-tag">Recovery day</span></div>
-<div class="recovery-note">Today is for rest, recharging and getting ready for a new week. A full rest day is a healthy choice too.</div>
-<div class="exercise"><strong>1. Optional relaxed walk</strong><p>10–20 minutes if you feel like it</p><p class="small">Enjoy a comfortable walk. There is no need to chase a step target today.</p></div>
-<div class="exercise"><strong>2. Gentle stretching</strong><p>5 minutes if comfortable</p><p class="small">Try easy calf, thigh and shoulder stretches. Keep everything relaxed.</p></div>
-<div class="exercise"><strong>3. Prepare for the week</strong><p>5–10 minutes</p><p class="small">Plan a few nourishing meals, fill your water bottle and choose a realistic movement goal for the week ahead.</p></div>
-<div class="workout-alternative"><strong>🦋 Edha says:</strong> You do not need to earn your rest. Recovery is part of your wellness journey.</div>
-<p><label><input class="workout-complete" type="checkbox" id="done-sun"> I took time to rest or move gently</label></p>
-</div>
-
-<div class="workout-day">
-<h3>📊 Your workout history</h3>
-<p class="small">Your latest exercise weights and completed days are saved in this browser.</p>
-<div id="workoutHistory"><p class="small">Your workout records will appear here.</p></div>
-<button onclick="saveWorkoutWeights()">Save exercise weights</button>
-<p id="workoutMessage" class="small" aria-live="polite"></p>
-</div>
-
-<div class="workout-alternative">
-<strong>💗 A little reminder from Edha</strong>
-<p>Start with light or no weights until you are comfortable with each movement. Increase resistance only when you can complete all repetitions with good technique and no pain. Ask a qualified gym trainer to demonstrate unfamiliar machines. Stop if you feel pain, dizziness or unwell. Rest whenever you need it.</p>
-</div>
-</div>
-</section>
-
-<section id="weight">
-<h2>⚖️ My Weight Journey</h2>
-<div class="tracker">
-<p class="small">Your journey is personal. Choose your own starting weight and goal.</p>
-<div class="field"><label for="startWeight">Starting weight (kg)</label><input id="startWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></div>
-<div class="field"><label for="goalWeight">Goal weight (kg)</label><input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 58"></div>
-<button onclick="saveWeightProfile()">Save my goals</button>
-<p class="small" id="profileMessage" aria-live="polite"></p>
-<h3>🌷 Record today's weight</h3>
-<div class="field"><label for="currentWeight">Today's weight (kg)</label><input id="currentWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 67.5"></div>
-<button onclick="saveWeight()">Save today's weight</button>
-<p class="small" id="weightMessage" aria-live="polite"></p>
-<div class="stats">
-<div class="stat"><span class="small">Starting weight</span><strong id="statStart">—</strong></div>
-<div class="stat"><span class="small">Latest weight</span><strong id="statCurrent">—</strong></div>
-<div class="stat"><span class="small">Goal weight</span><strong id="statGoal">—</strong></div>
-<div class="stat"><span class="small">Change so far</span><strong id="statChange">—</strong></div>
-</div>
-<p id="weightEncouragement" class="small">Every entry is a little step in your journey. 💗</p>
-<h3>📈 Your recent progress</h3>
-<div id="weightChart" class="chart"><p class="small">Your chart will appear after you add weight entries.</p></div>
-<h3>🌸 Weight history</h3>
-<div id="weightHistory"><p class="small">No weight entries yet.</p></div>
-</div>
-</section>
-
-<section id="measurements">
-<h2>📏 Body Measurements</h2>
-<div class="tracker">
-<p class="small">Record measurements in centimetres. We recommend checking every 2–4 weeks under similar conditions.</p>
-<div class="field"><label for="waist">Waist (cm)</label><input id="waist" type="number" min="1" max="300" step="0.1" placeholder="e.g. 78"></div>
-<div class="field"><label for="hips">Hips (cm)</label><input id="hips" type="number" min="1" max="300" step="0.1" placeholder="e.g. 98"></div>
-<div class="field"><label for="thigh">Thigh (cm)</label><input id="thigh" type="number" min="1" max="200" step="0.1" placeholder="e.g. 55"></div>
-<div class="field"><label for="chest">Bust / chest (cm)</label><input id="chest" type="number" min="1" max="300" step="0.1" placeholder="e.g. 90"></div>
-<button onclick="saveMeasurements()">Save measurements</button>
-<p class="small" id="measurementMessage" aria-live="polite"></p>
-<h3>🌷 Your latest measurements</h3>
-<div id="latestMeasurements"><p class="small">Your measurements will appear here after your first entry.</p></div>
-<h3>💗 Your measurement history</h3>
-<div id="measurementHistory"><p class="small">No measurement entries yet.</p></div>
-</div>
-</section>
-
-<section id="habits">
-<h2>🌷 Today's habits</h2>
-<div class="habits">
-<div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my step goal</label></div>
-<div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink enough water</label></div>
-<div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div>
-<div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div>
-<div class="habit"><input type="checkbox" id="h5"><label for="h5">Get a good night's sleep</label></div>
-<p class="small" id="habitProgress">0 of 5 habits completed</p>
-</div>
-</section>
-
-<section id="progress">
-<h2>💗 Your journey</h2>
-<div class="tile pink"><h3>Every little step counts</h3><p>Keep showing up for yourself. You don't have to bloom overnight.</p></div>
-</section>
-</main>
-
-<nav class="nav">
-<a href="#"><span>🏠</span>Home</a>
-<a href="#workouts"><span>🏋️</span>Move</a>
-<a href="#habits"><span>🌷</span>Habits</a>
-<a href="#weight"><span>⚖️</span>Weight</a>
-<a href="#measurements"><span>📏</span>Measures</a>
-</nav>
 
 <script>
-function getTodayKey(){
-const now=new Date();
-return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-}
-function readSaved(key,fallback){
-try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}
-catch{return fallback}
-}
-const todayKey=getTodayKey();
+(function(){
+  const POINTS_KEY = "bloomzy-bloom-points";
+  const ITEMS_KEY = "bloomzy-garden-items";
+  const THEME_KEY = "bloomzy-garden-theme";
 
-const edhaMessages=[
-"You don't have to bloom overnight. Every little step helps you grow. 💗",
-"Be proud of yourself for showing up today. 🌸",
-"Your journey is yours. Take it one step at a time. 🦋",
-"Rest is productive too. Give yourself kindness today. 💕",
-"Small steps can lead to beautiful changes. 🌷",
-"You are stronger than you think. Keep blooming! ✨",
-"Today is another chance to care for yourself. 💗"
-];
-const dayNumber=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000);
-document.getElementById("dailyMessage").textContent=edhaMessages[dayNumber%edhaMessages.length];
+  function readNumber(key){
+    const value = Number(localStorage.getItem(key) || 0);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  }
 
-// WATER TRACKER
-const waterKey="bloomzy-water-"+todayKey;
-let glasses=Number(localStorage.getItem(waterKey)||0);
-function showWater(){document.getElementById("water").textContent=glasses+(glasses===1?" glass":" glasses")}
-function addWater(){glasses++;localStorage.setItem(waterKey,glasses);showWater()}
-showWater();
+  function readItems(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(ITEMS_KEY));
+      return {
+        flowers: Math.max(0,Number(saved?.flowers ?? 3)),
+        butterflies: Math.max(0,Number(saved?.butterflies ?? 1)),
+        fountains: Math.max(0,Number(saved?.fountains ?? 0))
+      };
+    }catch(error){
+      return {flowers:3,butterflies:1,fountains:0};
+    }
+  }
 
-// HABIT TRACKER
-function updateHabits(){
-const boxes=[...document.querySelectorAll(".habit input")];
-const done=boxes.filter(box=>box.checked).length;
-document.getElementById("habitProgress").textContent=done+" of 5 habits completed";
-localStorage.setItem("bloomzy-habits-"+todayKey,JSON.stringify(boxes.map(box=>box.checked)));
-}
-const habitBoxes=[...document.querySelectorAll(".habit input")];
-const savedHabits=readSaved("bloomzy-habits-"+todayKey,null);
-if(savedHabits)habitBoxes.forEach((box,index)=>box.checked=savedHabits[index]===true);
-updateHabits();
-habitBoxes.forEach(box=>box.addEventListener("change",updateHabits));
+  let gardenItems = readItems();
 
-// WEIGHT TRACKER
-let weightProfile=readSaved("bloomzy-weight-profile",{start:"",goal:""});
-let weightEntries=readSaved("bloomzy-weight-entries",[]);
-document.getElementById("startWeight").value=weightProfile.start||"";
-document.getElementById("goalWeight").value=weightProfile.goal||"";
+  function saveItems(){
+    localStorage.setItem(ITEMS_KEY,JSON.stringify(gardenItems));
+  }
 
-function saveWeightProfile(){
-const start=Number(document.getElementById("startWeight").value);
-const goal=Number(document.getElementById("goalWeight").value);
-if(!start||!goal||start<=0||goal<=0||start>500||goal>500){
-document.getElementById("profileMessage").textContent="Please enter a valid starting weight and goal in kg.";return;
-}
-weightProfile={start,goal};
-localStorage.setItem("bloomzy-weight-profile",JSON.stringify(weightProfile));
-document.getElementById("profileMessage").textContent="Your personal goals have been saved! 💗";
-renderWeight();
-}
-function saveWeight(){
-const value=Number(document.getElementById("currentWeight").value);
-if(!value||value<=0||value>500){
-document.getElementById("weightMessage").textContent="Please enter a valid weight in kg.";return;
-}
-const index=weightEntries.findIndex(entry=>entry.date===todayKey);
-const entry={date:todayKey,weight:value};
-if(index>=0)weightEntries[index]=entry;else weightEntries.push(entry);
-weightEntries.sort((a,b)=>a.date.localeCompare(b.date));
-localStorage.setItem("bloomzy-weight-entries",JSON.stringify(weightEntries));
-document.getElementById("weightMessage").textContent="Today's weight has been saved! 🌷";
-document.getElementById("currentWeight").value="";
-renderWeight();
-}
-function renderWeight(){
-const latest=weightEntries.length?weightEntries[weightEntries.length-1].weight:null;
-document.getElementById("statStart").textContent=weightProfile.start?weightProfile.start+" kg":"—";
-document.getElementById("statGoal").textContent=weightProfile.goal?weightProfile.goal+" kg":"—";
-document.getElementById("statCurrent").textContent=latest!==null?latest+" kg":"—";
-let changeText="—";
-let encouragement="Every entry is a little step in your journey. 💗";
-if(weightProfile.start&&latest!==null){
-const change=weightProfile.start-latest;
-changeText=(change>0?"+":"")+change.toFixed(1)+" kg";
-encouragement=change>0?"Your recorded weight is lower than your starting weight. Celebrate your consistency! 🌸":change<0?"Bodies naturally fluctuate. Be kind to yourself and keep caring for your wellbeing. 💗":"You're showing up for yourself. That matters! 🦋";
-}
-document.getElementById("statChange").textContent=changeText;
-document.getElementById("weightEncouragement").textContent=encouragement;
-const chart=document.getElementById("weightChart");
-chart.innerHTML="";
-const recent=weightEntries.slice(-7);
-if(!recent.length){chart.innerHTML='<p class="small">Your chart will appear after you add weight entries.</p>'}
-else{
-const values=recent.map(entry=>entry.weight);
-const min=Math.min(...values);
-const range=Math.max(Math.max(...values)-min,1);
-recent.forEach(entry=>{
-const wrap=document.createElement("div");wrap.className="bar-wrap";
-const value=document.createElement("span");value.className="bar-label";value.textContent=entry.weight;
-const bar=document.createElement("div");bar.className="bar";bar.style.height=(25+((entry.weight-min)/range)*65)+"%";
-const date=document.createElement("span");date.className="bar-label";date.textContent=entry.date.slice(5);
-wrap.append(value,bar,date);chart.appendChild(wrap);
-});
-}
-const history=document.getElementById("weightHistory");history.innerHTML="";
-if(!weightEntries.length){history.innerHTML='<p class="small">No weight entries yet.</p>'}
-else weightEntries.slice().reverse().forEach(entry=>{
-const item=document.createElement("div");item.className="history-item";
-const date=document.createElement("span");date.textContent=entry.date;
-const weight=document.createElement("strong");weight.textContent=entry.weight+" kg";
-item.append(date,weight);history.appendChild(item);
-});
-}
-renderWeight();
+  function renderGarden(){
+    const points = readNumber(POINTS_KEY);
+    document.getElementById("bloomPointBalance").textContent = points;
+    document.getElementById("gardenFlowerCount").textContent = gardenItems.flowers;
+    document.getElementById("gardenButterflyCount").textContent = gardenItems.butterflies;
+    document.getElementById("gardenFountainCount").textContent = gardenItems.fountains;
 
-// BODY MEASUREMENTS TRACKER
-const measurementFields=["waist","hips","thigh","chest"];
-let measurementEntries=readSaved("bloomzy-measurement-entries",[]);
-function saveMeasurements(){
-const measurements={};let hasValue=false;let invalid=false;
-measurementFields.forEach(field=>{
-const raw=document.getElementById(field).value.trim();
-if(raw===""){measurements[field]=null;return}
-const value=Number(raw);
-if(!Number.isFinite(value)||value<=0||value>300)invalid=true;
-else{measurements[field]=value;hasValue=true}
-});
-const message=document.getElementById("measurementMessage");
-if(invalid){message.textContent="Please check your measurements. Enter valid centimetres.";return}
-if(!hasValue){message.textContent="Please enter at least one measurement.";return}
-const existingIndex=measurementEntries.findIndex(entry=>entry.date===todayKey);
-const entry={date:todayKey,...measurements};
-if(existingIndex>=0)measurementEntries[existingIndex]=entry;else measurementEntries.push(entry);
-measurementEntries.sort((a,b)=>a.date.localeCompare(b.date));
-localStorage.setItem("bloomzy-measurement-entries",JSON.stringify(measurementEntries));
-message.textContent="Your measurements have been saved! 💗";
-measurementFields.forEach(field=>document.getElementById(field).value="");
-renderMeasurements();
-}
-function renderMeasurements(){
-const latestContainer=document.getElementById("latestMeasurements");
-const historyContainer=document.getElementById("measurementHistory");
-latestContainer.innerHTML="";historyContainer.innerHTML="";
-if(!measurementEntries.length){
-latestContainer.innerHTML='<p class="small">Your measurements will appear here after your first entry.</p>';
-historyContainer.innerHTML='<p class="small">No measurement entries yet.</p>';return;
-}
-const latest=measurementEntries[measurementEntries.length-1];
-const previous=measurementEntries.length>1?measurementEntries[measurementEntries.length-2]:null;
-const names={waist:"Waist",hips:"Hips",thigh:"Thigh",chest:"Bust / chest"};
-measurementFields.forEach(field=>{
-if(latest[field]===null||latest[field]===undefined)return;
-const card=document.createElement("div");card.className="measurement-card";
-const title=document.createElement("strong");title.textContent=names[field]+": "+latest[field]+" cm";
-const detail=document.createElement("p");detail.className="small";
-if(previous&&previous[field]!==null&&previous[field]!==undefined){
-const difference=latest[field]-previous[field];
-detail.textContent="Change since previous entry: "+(difference>0?"+":"")+difference.toFixed(1)+" cm";
-}else detail.textContent="Your first recorded measurement.";
-card.append(title,detail);latestContainer.appendChild(card);
-});
-measurementEntries.slice().reverse().forEach(entry=>{
-const card=document.createElement("div");card.className="measurement-card";
-const date=document.createElement("strong");date.textContent=entry.date;card.appendChild(date);
-measurementFields.forEach(field=>{
-if(entry[field]===null||entry[field]===undefined)return;
-const line=document.createElement("p");line.className="small";
-line.textContent=names[field]+": "+entry[field]+" cm";card.appendChild(line);
-});
-historyContainer.appendChild(card);
-});
-}
-renderMeasurements();
+    const canvas = document.getElementById("gardenCanvas");
+    const theme = localStorage.getItem(THEME_KEY) || "mixed";
+    const selector = document.getElementById("gardenTheme");
+    selector.value = theme;
+    canvas.dataset.theme = theme === "mixed" ? "mixed" : theme;
 
-// WORKOUT TRACKER
-const workoutDays=["mon","tue","thu","sat"];
-const recoveryDays=["wed","fri","sun"];
-const allDays=[...workoutDays,...recoveryDays];
-const exerciseIds=[
-"weight-mon-1","weight-mon-2","weight-mon-3","weight-mon-4","weight-mon-5",
-"weight-tue-1","weight-tue-2","weight-tue-3","weight-tue-4","weight-tue-5",
-"weight-thu-1","weight-thu-2",
-"weight-sat-1","weight-sat-2","weight-sat-3","weight-sat-4"
-];
+    const flowerIcons = ["🌷","🌸","🌼","🌺","🌻"];
+    const decorations = ["🌱"];
 
-function getWeekKey(){
-const date=new Date();const day=date.getDay();
-date.setDate(date.getDate()-((day+6)%7));
-return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
-}
-const workoutWeekKey="bloomzy-workouts-"+getWeekKey();
-const workoutWeightKey="bloomzy-exercise-weights";
-let workoutRecords=readSaved(workoutWeekKey,{});
-let exerciseWeights=readSaved(workoutWeightKey,{});
+    for(let i=0;i<Math.min(gardenItems.flowers,15);i++){
+      decorations.push(flowerIcons[i % flowerIcons.length]);
+    }
+    for(let i=0;i<Math.min(gardenItems.butterflies,8);i++){
+      decorations.push("🦋");
+    }
+    for(let i=0;i<Math.min(gardenItems.fountains,3);i++){
+      decorations.push("⛲");
+    }
 
-function showWorkoutDay(day){
-document.querySelectorAll("[data-day-panel]").forEach(panel=>{
-panel.hidden=panel.dataset.dayPanel!==day;
-});
-document.querySelectorAll(".day-card").forEach(button=>{
-const active=button.dataset.day===day;
-button.classList.toggle("active",active);
-button.setAttribute("aria-pressed",String(active));
-});
-const names={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"};
-document.getElementById("dayPrompt").textContent=names[day]+" plan selected. Your full plan is shown below.";
-}
-document.querySelectorAll(".day-card").forEach(button=>{
-button.addEventListener("click",()=>showWorkoutDay(button.dataset.day));
-});
+    canvas.textContent = decorations.join(" ");
+  }
 
-function renderWorkout(){
-let gymCount=0;
-let recoveryCount=0;
-allDays.forEach(day=>{
-const checkbox=document.getElementById("done-"+day);
-if(!checkbox)return;
-checkbox.checked=workoutRecords[day]===true;
-if(workoutDays.includes(day)&&checkbox.checked)gymCount++;
-if(recoveryDays.includes(day)&&checkbox.checked)recoveryCount++;
-checkbox.onchange=()=>{
-workoutRecords[day]=checkbox.checked;
-localStorage.setItem(workoutWeekKey,JSON.stringify(workoutRecords));
-renderWorkout();
-};
-});
-document.getElementById("workoutCount").textContent=gymCount+" / 4";
-document.getElementById("recoveryCount").textContent=recoveryCount+" / 3";
-document.getElementById("workoutProgress").textContent=
-gymCount===4&&recoveryCount===3?
-"Wonderful! You've checked off all your planned workouts and recovery days. 🌸":
-gymCount+" of 4 gym days and "+recoveryCount+" of 3 recovery days checked. Every little step counts! 💗";
+  window.bloomzyAwardPoints = function(action,amount,message){
+    const today = new Date().toLocaleDateString("en-CA");
+    const awardKey = "bloomzy-awarded-" + today + "-" + action;
 
-document.querySelectorAll(".day-card").forEach(button=>{
-const day=button.dataset.day;
-button.classList.toggle("completed",workoutRecords[day]===true);
-});
+    if(localStorage.getItem(awardKey)) return;
 
-exerciseIds.forEach(id=>{
-const input=document.getElementById(id);
-if(input&&exerciseWeights[id]!==undefined)input.value=exerciseWeights[id];
-});
-renderWorkoutHistory();
-}
+    localStorage.setItem(awardKey,"yes");
+    localStorage.setItem(POINTS_KEY,readNumber(POINTS_KEY) + amount);
 
-function saveWorkoutWeights(){
-const updatedWeights={};let invalid=false;
-exerciseIds.forEach(id=>{
-const input=document.getElementById(id);const value=input.value.trim();
-if(value!==""){
-const number=Number(value);
-if(!Number.isFinite(number)||number<0||number>1000)invalid=true;
-else updatedWeights[id]=number;
-}
-});
-if(invalid){
-document.getElementById("workoutMessage").textContent="Please enter valid exercise weights in kg.";return;
-}
-exerciseIds.forEach(id=>{
-if(updatedWeights[id]!==undefined)exerciseWeights[id]=updatedWeights[id];
-});
-localStorage.setItem(workoutWeightKey,JSON.stringify(exerciseWeights));
-document.getElementById("workoutMessage").textContent="Your exercise weights have been saved! 💗";
-renderWorkoutHistory();
-}
+    document.getElementById("gardenMessage").textContent =
+      message + " You earned " + amount + " Bloom Points! 🌸";
 
-function renderWorkoutHistory(){
-const container=document.getElementById("workoutHistory");
-container.innerHTML="";
-const names={
-"weight-mon-1":"Monday – Leg press",
-"weight-mon-2":"Monday – Leg curl",
-"weight-mon-3":"Monday – Glute bridge",
-"weight-mon-4":"Monday – Hip abduction",
-"weight-mon-5":"Monday – Calf raises",
-"weight-tue-1":"Tuesday – Lat pulldown",
-"weight-tue-2":"Tuesday – Seated row",
-"weight-tue-3":"Tuesday – Chest press",
-"weight-tue-4":"Tuesday – Bicep curl",
-"weight-tue-5":"Tuesday – Bird dog",
-"weight-thu-1":"Thursday – Goblet squat",
-"weight-thu-2":"Thursday – Shoulder press",
-"weight-sat-1":"Saturday – Leg extension",
-"weight-sat-2":"Saturday – Romanian deadlift",
-"weight-sat-3":"Saturday – Step-ups",
-"weight-sat-4":"Saturday – Hip abduction"
-};
-let found=false;
-exerciseIds.forEach(id=>{
-if(exerciseWeights[id]===undefined)return;
-found=true;
-const item=document.createElement("div");item.className="history-item";
-const name=document.createElement("span");name.textContent=names[id];
-const weight=document.createElement("strong");weight.textContent=exerciseWeights[id]+" kg";
-item.append(name,weight);container.appendChild(item);
-});
-if(!found)container.innerHTML='<p class="small">No exercise weights saved yet.</p>';
-}
-renderWorkout();
+    renderGarden();
+  };
 
-// Mark today's card and open today's plan automatically
-const weekdayMap={0:"sun",1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat"};
-const todayDay=weekdayMap[new Date().getDay()];
-const todayCard=document.querySelector('.day-card[data-day="'+todayDay+'"]');
-if(todayCard)todayCard.classList.add("today");
-showWorkoutDay(todayDay);
+  window.buyGardenItem = function(item,cost){
+    const balance = readNumber(POINTS_KEY);
 
-// SERVICE WORKER
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./service-worker.js")
-.catch(error=>console.error("Bloomzy offline setup:",error));
-});
-}
+    if(balance < cost){
+      document.getElementById("gardenMessage").textContent =
+        "You need " + (cost-balance) + " more Bloom Points for this decoration. Keep blooming! 💗";
+      return;
+    }
+
+    if(!Object.prototype.hasOwnProperty.call(gardenItems,item)) return;
+
+    localStorage.setItem(POINTS_KEY,balance-cost);
+    gardenItems[item]++;
+    saveItems();
+    renderGarden();
+
+    const names = {
+      flowers:"a beautiful flower",
+      butterflies:"a new butterfly",
+      fountains:"a garden fountain"
+    };
+
+    document.getElementById("gardenMessage").textContent =
+      "You collected " + names[item] + "! Your garden is growing! 🦋";
+  };
+
+  document.getElementById("gardenTheme").addEventListener("change",function(){
+    localStorage.setItem(THEME_KEY,this.value);
+    renderGarden();
+    document.getElementById("gardenMessage").textContent =
+      "Your garden style has been updated. Make it your own! 🌷";
+  });
+
+  // Reward users once when they complete a workout or recovery activity.
+  document.addEventListener("change",function(event){
+    const target = event.target;
+    if(target.matches(".workout-complete") && target.checked){
+      const recovery = ["done-wed","done-fri","done-sun"].includes(target.id);
+      window.bloomzyAwardPoints(
+        target.id,
+        recovery ? 10 : 20,
+        recovery ? "Lovely job taking care of yourself!" : "Wonderful work completing your workout!"
+      );
+    }
+
+    // Award 10 points once all five daily habits are complete.
+    if(target.matches(".habit input")){
+      setTimeout(function(){
+        const habits = [...document.querySelectorAll(".habit input")];
+        if(habits.length && habits.every(box=>box.checked)){
+          window.bloomzyAwardPoints(
+            "all-habits",
+            10,
+            "You completed all your daily habits!"
+          );
+        }
+      },0);
+    }
+  },true);
+
+  // Award 10 points once the water tracker reaches five glasses.
+  document.addEventListener("click",function(event){
+    if(event.target.closest(".water button")){
+      setTimeout(function(){
+        const today = new Date().toLocaleDateString("en-CA");
+        const glasses = Number(localStorage.getItem("bloomzy-water-" + today) || 0);
+        if(glasses >= 5){
+          window.bloomzyAwardPoints(
+            "water-goal",
+            10,
+            "You've reached five glasses of water today!"
+          );
+        }
+      },0);
+    }
+  },true);
+
+  // Add Garden to the existing bottom navigation.
+  const navigation = document.querySelector(".nav");
+  if(navigation && !navigation.querySelector('a[href="#garden"]')){
+    const link = document.createElement("a");
+    link.href = "#garden";
+    link.innerHTML = "<span>🦋</span>Garden";
+    navigation.appendChild(link);
+  }
+
+  renderGarden();
+})();
 </script>
-</body>
-</html>
+<!-- END BLOOMZY GARDEN -->
