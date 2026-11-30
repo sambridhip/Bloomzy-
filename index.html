@@ -67,6 +67,8 @@
 
 
 textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;background:#fffafd;color:var(--ink);font:inherit;font-size:15px;resize:vertical}
+.custom-photo-preview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:none;margin-top:8px;background:#f4eaf5}
+.custom-recipe-hint{background:#f0e8fa;border-radius:12px;padding:10px;font-size:12px;color:var(--muted);line-height:1.5}
 .recipe-placeholder{height:126px;width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f9ddec,#eee3fc);font-size:42px}
 .recipe-detail-placeholder{height:190px;border-radius:14px}
 
@@ -143,7 +145,7 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
   </div>
   <div class="nourish-toolbar">
     <div class="field"><label for="mealTypeFilter">Meal</label><select id="mealTypeFilter"><option value="all">All meals</option><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snack">Snacks</option></select></div>
-    <div class="field"><label for="cuisineFilter">Cuisine</label><select id="cuisineFilter"><option value="all">Indian & Nepali</option><option value="Indian">Indian</option><option value="Nepali">Nepali</option></select></div>
+    <div class="field"><label for="cuisineFilter">Cuisine</label><select id="cuisineFilter"><option value="all">Indian & Nepali</option><option value="Indian">Indian</option><option value="Nepali">Nepali</option><option value="My own">My own recipes</option></select></div>
     <div class="field"><label for="foodFilter">Food choice</label><select id="foodFilter"><option value="all">Vegetarian & non-vegetarian</option><option value="Vegetarian">Vegetarian</option><option value="Non-vegetarian">Non-vegetarian</option></select></div>
     <div class="field"><label for="styleFilter">Meal style</label><select id="styleFilter"><option value="all">All styles</option><option value="balanced">Balanced everyday</option><option value="high-protein">High-protein</option></select></div>
   </div>
@@ -153,19 +155,39 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
   <div id="recipeDetail" class="recipe-detail" hidden></div>
 
   <div class="panel" style="margin:14px 0;box-shadow:none;background:#fff7fb">
-    <h3>🍽️ Build your own meal</h3>
-    <p class="small">Add any food you want, even if it is not in Bloomzy's recipe collection.</p>
-    <div class="field"><label for="customMeal">Meal name</label><input id="customMeal" type="text" placeholder="e.g. homemade chicken momo"></div>
+    <h3>🍽️ Build your own recipe</h3>
+    <p class="small">Add any dish you love, upload your own food photo, write the ingredients and cooking steps, then save it to your personal recipe collection.</p>
+    <div class="field"><label for="customMeal">Recipe name</label><input id="customMeal" type="text" maxlength="80" placeholder="e.g. homemade chicken momo"></div>
+    <div class="field">
+      <label for="customRecipePhoto">Add your food photo (optional)</label>
+      <input id="customRecipePhoto" type="file" accept="image/*">
+      <img id="customRecipePhotoPreview" class="custom-photo-preview" alt="Preview of your recipe photo">
+      <p class="small">Choose a photo from your computer or phone. Bloomzy resizes it before saving it in this browser.</p>
+    </div>
     <div class="nourish-toolbar">
+      <div class="field"><label for="customMealCuisine">Cuisine</label><select id="customMealCuisine"><option>My own</option><option>Indian</option><option>Nepali</option><option>Other</option></select></div>
       <div class="field"><label for="customMealType">Meal type</label><select id="customMealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div>
-      <div class="field"><label for="customMealDate">Day</label><select id="customMealDate"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
-    </div>
-    <div class="field"><label for="customMealIngredients">Ingredients (optional, separate with commas)</label><textarea id="customMealIngredients" rows="2" placeholder="e.g. onion, tomatoes, rice, chicken"></textarea></div>
-    <div class="nourish-toolbar">
+      <div class="field"><label for="customMealDate">Add to day</label><select id="customMealDate"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
       <div class="field"><label for="customMealPreference">Food choice</label><select id="customMealPreference"><option>Vegetarian</option><option>Non-vegetarian</option><option>Not specified</option></select></div>
+      <div class="field"><label for="customMealStyle">Meal style</label><select id="customMealStyle"><option value="balanced">Balanced everyday</option><option value="high-protein">High-protein</option></select></div>
       <div class="field"><label for="customMealSpice">Spice level</label><select id="customMealSpice"><option>Mild</option><option selected>Medium</option><option>Spicy</option></select></div>
+      <div class="field"><label for="customMealPrep">Preparation time (minutes)</label><input id="customMealPrep" type="number" min="0" max="600" value="10"></div>
+      <div class="field"><label for="customMealCook">Cooking time (minutes)</label><input id="customMealCook" type="number" min="0" max="600" value="20"></div>
+      <div class="field"><label for="customMealServings">Servings</label><input id="customMealServings" type="number" min="1" max="30" value="2"></div>
     </div>
-    <button type="button" onclick="addCustomMeal()">Add my meal 💗</button>
+    <div class="field"><label for="customMealIngredients">Ingredients and quantities</label><textarea id="customMealIngredients" rows="4" placeholder="Write one ingredient per line, for example:
+250 g chicken
+1 onion
+2 tomatoes
+1 tsp cumin"></textarea><p class="small">Add quantities when you know them. Ingredients without quantities will still be saved.</p></div>
+    <div class="field"><label for="customMealSteps">Cooking instructions</label><textarea id="customMealSteps" rows="5" placeholder="Write one step per line:
+1. Prepare and chop the ingredients.
+2. Heat oil and cook the onion.
+3. Add spices and the main ingredients.
+4. Cook thoroughly and serve."></textarea></div>
+    <div class="field"><label for="customMealNotes">Your notes or substitutions (optional)</label><textarea id="customMealNotes" rows="2" placeholder="e.g. Use tofu instead of chicken, or reduce the chilli."></textarea></div>
+    <div class="custom-recipe-hint">💗 Your own recipes and photos are stored in this browser on this device for now. They are not uploaded to an online account or shared with other users.</div>
+    <button type="button" id="saveCustomRecipeBtn">Save my recipe & add to meal plan 💗</button>
     <p class="small" id="customMealMessage" aria-live="polite"></p>
   </div>
 
@@ -258,7 +280,7 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
     <div class="garden-shop-item"><div class="emoji">⛲</div><strong>Fountain</strong><p>120 points</p><button type="button" onclick="buyGardenItem('fountains',120)">Collect</button></div>
   </div></div>
 </section>
-<p class="footer-note">Bloomzy currently stores personal entries in this browser on this device. It does not yet have private online accounts, cross-device syncing, automatic Apple Health connection, or server backups. Do not enter sensitive information on a shared device.</p>
+<p class="footer-note">Bloomzy currently stores personal entries, custom recipes and uploaded recipe photos in this browser on this device. It does not yet have private online accounts, cross-device syncing, automatic Apple Health connection, or server backups. Do not enter sensitive information on a shared device.</p>
 </main>
 <nav class="nav"><a href="#home"><span>🏠</span>Home</a><a href="#move"><span>🏋️</span>Move</a><a href="#nourish"><span>🥗</span>Nourish</a><a href="#progress"><span>💗</span>Progress</a><a href="#garden"><span>🦋</span>Garden</a></nav>
 
@@ -357,6 +379,9 @@ const pantryKey="bloomzy-nourish-pantry";
 const shoppingManualKey="bloomzy-nourish-shopping-manual";
 const shoppingChecksKey="bloomzy-nourish-shopping-checks";
 const favoritesKey="bloomzy-nourish-favorites";
+const customRecipesKey="bloomzy-nourish-custom-recipes";
+let customRecipes=readSaved(customRecipesKey,[]);if(!Array.isArray(customRecipes))customRecipes=[];
+let selectedCustomPhoto="";
 let pantryItems=readSaved(pantryKey,[]);if(!Array.isArray(pantryItems))pantryItems=[];
 let manualShopping=readSaved(shoppingManualKey,[]);if(!Array.isArray(manualShopping))manualShopping=[];
 let shoppingChecks=readSaved(shoppingChecksKey,{});if(!shoppingChecks||typeof shoppingChecks!=="object")shoppingChecks={};
@@ -401,7 +426,7 @@ const recipes=[
  {id:"chana-salad",name:"Chickpea & Cucumber Salad",cuisine:"Indian",meal:"Snack",kind:"Vegetarian",style:"high-protein",emoji:"🥗",prep:10,cook:0,kcal:270,protein:14,desc:"A bright, crunchy chickpea salad with lemon and herbs.",ingredients:[I("Cooked chickpeas",220,"g","Pantry"),I("Cucumber",120,"g","Produce"),I("Tomato",100,"g","Produce"),I("Red onion",40,"g","Produce"),I("Lemon",1,"piece","Produce"),I("Coriander leaves",10,"g","Produce"),I("Cumin",0.5,"tsp","Pantry")],steps:["Rinse and drain cooked chickpeas.","Dice cucumber, tomato and onion.","Combine vegetables and chickpeas in a bowl.","Add lemon juice, cumin and coriander; toss and serve."],budget:"Use canned chickpeas rinsed well or cook dried chickpeas in a batch."}
 ];
 
-const recipeById=id=>recipes.find(r=>r.id===id);
+const recipeById=id=>recipes.find(r=>r.id===id)||customRecipes.find(r=>r.id===id);
 const mealTypeFilter=document.getElementById("mealTypeFilter");
 let activeRecipeId=null;
 let detailServings=2;
@@ -414,7 +439,7 @@ function renderRecipes(){
   const cuisine=document.getElementById("cuisineFilter").value;
   const food=document.getElementById("foodFilter").value;
   const style=document.getElementById("styleFilter").value;
-  const filtered=recipes.filter(r=>(meal==="all"||r.meal===meal)&&(cuisine==="all"||r.cuisine===cuisine)&&(food==="all"||r.kind===food)&&(style==="all"||r.style===style)&&(!query||(r.name+" "+r.cuisine+" "+r.desc+" "+r.meal).toLowerCase().includes(query)));
+  const filtered=[...recipes,...customRecipes].filter(r=>(meal==="all"||r.meal===meal)&&(cuisine==="all"||r.cuisine===cuisine)&&(food==="all"||r.kind===food)&&(style==="all"||r.style===style)&&(!query||(r.name+" "+r.cuisine+" "+r.desc+" "+r.meal).toLowerCase().includes(query)));
   document.getElementById("recipeResultCount").textContent=filtered.length+" recipe option"+(filtered.length===1?"":"s")+" found.";
   const grid=document.getElementById("recipeGrid");grid.innerHTML="";
   if(!filtered.length){grid.innerHTML='<div class="recipe-empty">No recipes match those filters. Try changing a filter or search for another dish. 💗</div>';return;}
@@ -424,7 +449,7 @@ function renderRecipes(){
     const body=document.createElement("div");body.className="recipe-card-body";
     const title=document.createElement("h4");title.textContent=r.name;
     const meta=document.createElement("p");meta.textContent=r.cuisine+" · "+r.kind+" · "+r.meal;
-    const nutrition=document.createElement("p");nutrition.textContent="~"+r.kcal+" kcal · ~"+r.protein+" g protein · "+(r.prep+r.cook)+" min";
+    const nutrition=document.createElement("p");nutrition.textContent=(r.kcal!==null&&r.kcal!==undefined&&r.protein!==null&&r.protein!==undefined?("~"+r.kcal+" kcal · ~"+r.protein+" g protein · "):(r.custom?"Your recipe · ":""))+(r.prep+r.cook)+" min";
     const actions=document.createElement("div");actions.className="recipe-card-actions";
     const view=document.createElement("button");view.type="button";view.textContent="View recipe";view.addEventListener("click",()=>openRecipe(r.id));
     const fav=document.createElement("button");fav.type="button";fav.className="favorite-button";fav.textContent=favoriteIds.includes(r.id)?"♥ Saved":"♡ Save";fav.setAttribute("aria-label",favoriteIds.includes(r.id)?"Remove favorite":"Save favorite");fav.addEventListener("click",()=>toggleFavorite(r.id));
@@ -438,7 +463,8 @@ function renderRecipeDetail(){
   const imageHTML=r.image?'<img src="'+r.image+'" alt="'+escapeHTML(r.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="recipe-placeholder recipe-detail-placeholder">'+r.emoji+'</div>';
   let ingredientHTML="";r.ingredients.forEach(ing=>{const factor=detailServings/(r.serves||2);const amount=ing.unit==="to taste"?"to taste":formatQty(ing.qty*factor,ing.unit);ingredientHTML+='<li><span>'+escapeHTML(ing.name)+(ing.swap?'<br><small>Swap: '+escapeHTML(ing.swap)+'</small>':'')+'</span><span>'+escapeHTML(amount)+'</span></li>';});
   const stepsHTML=r.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join("");
-  panel.innerHTML=imageHTML+'<div class="row"><span class="badge">'+escapeHTML(r.cuisine)+' cuisine</span><button type="button" class="ghost" id="closeRecipeBtn">Close ×</button></div><h3>'+escapeHTML(r.name)+'</h3><p class="small">'+escapeHTML(r.desc)+'</p><div class="pill-row"><span class="pill">'+escapeHTML(r.kind)+'</span><span class="pill">'+(r.style==="high-protein"?"High-protein idea":"Balanced everyday")+'</span><span class="pill">'+escapeHTML(r.meal)+'</span></div><div class="recipe-meta"><div><strong>'+r.prep+' min</strong>Prep</div><div><strong>'+r.cook+' min</strong>Cook</div><div><strong>~'+r.kcal+'</strong>kcal / serving</div><div><strong>~'+r.protein+' g</strong>protein / serving</div></div><div class="field"><label for="recipeServings">Servings</label><input id="recipeServings" type="number" min="1" max="12" step="1" value="'+detailServings+'"></div><h3>🧺 Ingredients</h3><ul class="recipe-ingredients">'+ingredientHTML+'</ul><h3>👩‍🍳 Cooking steps</h3><ol class="recipe-steps">'+stepsHTML+'</ol><div class="workout-note"><strong>💡 Budget-friendly idea:</strong> '+escapeHTML(r.budget)+'</div><div class="recipe-detail-actions"><button type="button" id="addRecipePlanBtn">Add to weekly plan</button><button type="button" class="secondary" id="addRecipeShoppingBtn">Add ingredients to shopping list</button></div><p class="small" id="recipeActionMessage" aria-live="polite"></p>';
+  const nutritionHTML=(r.kcal!==null&&r.kcal!==undefined&&r.protein!==null&&r.protein!==undefined)?'<div><strong>~'+r.kcal+'</strong>kcal / serving</div><div><strong>~'+r.protein+' g</strong>protein / serving</div>':'<div style="grid-column:1/-1"><strong>Not estimated</strong>Nutrition not entered for this personal recipe</div>';
+  panel.innerHTML=imageHTML+'<div class="row"><span class="badge">'+escapeHTML(r.cuisine)+' cuisine</span><button type="button" class="ghost" id="closeRecipeBtn">Close ×</button></div><h3>'+escapeHTML(r.name)+'</h3><p class="small">'+escapeHTML(r.desc)+'</p><div class="pill-row"><span class="pill">'+escapeHTML(r.kind)+'</span><span class="pill">'+(r.style==="high-protein"?"High-protein idea":"Balanced everyday")+'</span><span class="pill">'+escapeHTML(r.meal)+'</span>'+(r.custom?'<span class="pill">Your recipe</span>':'')+'</div><div class="recipe-meta"><div><strong>'+r.prep+' min</strong>Prep</div><div><strong>'+r.cook+' min</strong>Cook</div>'+nutritionHTML+'</div><div class="field"><label for="recipeServings">Servings</label><input id="recipeServings" type="number" min="1" max="30" step="1" value="'+detailServings+'"></div><h3>🧺 Ingredients</h3><ul class="recipe-ingredients">'+(ingredientHTML||'<li><span>No ingredients added yet.</span></li>')+'</ul><h3>👩‍🍳 Cooking steps</h3>'+(stepsHTML?'<ol class="recipe-steps">'+stepsHTML+'</ol>':'<p class="small">No cooking instructions added yet.</p>')+'<div class="workout-note"><strong>💡 Notes:</strong> '+escapeHTML(r.budget)+'</div><div class="recipe-detail-actions"><button type="button" id="addRecipePlanBtn">Add to weekly plan</button><button type="button" class="secondary" id="addRecipeShoppingBtn">Add ingredients to shopping list</button></div><p class="small" id="recipeActionMessage" aria-live="polite"></p>';
   document.getElementById("closeRecipeBtn").addEventListener("click",()=>{panel.hidden=true;activeRecipeId=null;});
   document.getElementById("recipeServings").addEventListener("change",function(){const n=Number(this.value);if(!Number.isInteger(n)||n<1||n>12){this.value=detailServings;return;}detailServings=n;renderRecipeDetail();});
   document.getElementById("addRecipePlanBtn").addEventListener("click",addCurrentRecipeToPlan);
@@ -446,13 +472,90 @@ function renderRecipeDetail(){
 }
 function persistMealPlan(){localStorage.setItem(mealPlanKey,JSON.stringify(mealPlan));renderMealPlan();renderTodayMeals();renderShoppingList();renderKitchenSuggestions();}
 function addCurrentRecipeToPlan(){const r=recipeById(activeRecipeId);if(!r)return;const day=document.getElementById("mealDate").value;const type=r.meal;const spice=document.getElementById("mealSpice").value;mealPlan.push({day,type,name:r.name,spice,recipeId:r.id,servings:detailServings});persistMealPlan();document.getElementById("recipeActionMessage").textContent=r.name+" has been added to "+day+"'s "+type.toLowerCase()+" plan. 🌷";}
-function addCustomMeal(){const name=document.getElementById("customMeal").value.trim();if(!name){document.getElementById("customMealMessage").textContent="Please enter a meal name.";return;}const raw=document.getElementById("customMealIngredients").value;const customIngredients=raw.split(",").map(x=>x.trim()).filter(Boolean);mealPlan.push({day:document.getElementById("customMealDate").value,type:document.getElementById("customMealType").value,name,spice:document.getElementById("customMealSpice").value,preference:document.getElementById("customMealPreference").value,custom:true,customIngredients});persistMealPlan();document.getElementById("customMeal").value="";document.getElementById("customMealIngredients").value="";document.getElementById("customMealMessage").textContent="Your meal has been added to the weekly plan. 💗";}
+function parseCustomIngredients(raw){
+  return String(raw||"").split(/\n|;|,/).map(line=>line.trim()).filter(Boolean).map(line=>{
+    const match=line.match(/^(\d+(?:\.\d+)?)\s*(kg|g|ml|l|tbsp|tsp|pieces?|cloves?|leaves?|slices?|cups?)\s+(.+)$/i);
+    if(match){return {name:match[3].trim(),qty:Number(match[1]),unit:match[2].toLowerCase(),category:"Other"};}
+    return {name:line,qty:1,unit:"item",category:"Other"};
+  });
+}
+function resizeRecipePhoto(file){
+  return new Promise((resolve,reject)=>{
+    if(!file)return resolve("");
+    if(!file.type.startsWith("image/")){reject(new Error("Please choose an image file."));return;}
+    if(file.size>8*1024*1024){reject(new Error("Please choose a photo smaller than 8 MB."));return;}
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("The photo could not be read. Please try another image."));
+    reader.onload=()=>{
+      const image=new Image();
+      image.onerror=()=>reject(new Error("This photo could not be opened. Please try another image."));
+      image.onload=()=>{
+        const maxSide=900,scale=Math.min(1,maxSide/Math.max(image.width,image.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(image.width*scale));
+        canvas.height=Math.max(1,Math.round(image.height*scale));
+        const ctx=canvas.getContext("2d");
+        if(!ctx){reject(new Error("Photo processing is not available in this browser."));return;}
+        ctx.drawImage(image,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.74));
+      };
+      image.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function addCustomMeal(){
+  const message=document.getElementById("customMealMessage");
+  const name=document.getElementById("customMeal").value.trim();
+  if(!name){message.textContent="Please enter a recipe name first.";return;}
+  const ingredientList=parseCustomIngredients(document.getElementById("customMealIngredients").value);
+  const stepList=document.getElementById("customMealSteps").value.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/^\d+[.)]\s*/,""));
+  const prep=Number(document.getElementById("customMealPrep").value||0);
+  const cook=Number(document.getElementById("customMealCook").value||0);
+  const servings=Number(document.getElementById("customMealServings").value||2);
+  if(!Number.isInteger(prep)||prep<0||prep>600||!Number.isInteger(cook)||cook<0||cook>600||!Number.isInteger(servings)||servings<1||servings>30){message.textContent="Please check the preparation time, cooking time and servings.";return;}
+  const photoFile=document.getElementById("customRecipePhoto").files[0];
+  message.textContent="Preparing your recipe…";
+  let photo=selectedCustomPhoto;
+  try{if(photoFile)photo=await resizeRecipePhoto(photoFile);}catch(error){message.textContent=error.message;return;}
+  const id="my-recipe-"+Date.now();
+  const pref=document.getElementById("customMealPreference").value;
+  const recipe={
+    id,name,cuisine:document.getElementById("customMealCuisine").value,
+    meal:document.getElementById("customMealType").value,
+    kind:pref==="Not specified"?"Not specified":pref,
+    style:document.getElementById("customMealStyle").value,
+    emoji:"🍽️",image:photo,prep,cook,kcal:null,protein:null,serves,
+    desc:"A recipe added by you to your personal Bloomzy collection.",
+    ingredients:ingredientList,
+    steps:stepList.length?stepList:["No cooking instructions have been added yet. You can edit this recipe later."],
+    budget:document.getElementById("customMealNotes").value.trim()||"A personal recipe saved by you.",
+    custom:true,spice:document.getElementById("customMealSpice").value
+  };
+  customRecipes.push(recipe);
+  try{localStorage.setItem(customRecipesKey,JSON.stringify(customRecipes));}
+  catch(error){customRecipes.pop();message.textContent="This photo or recipe is too large for this browser's local storage. Try a smaller photo.";return;}
+  mealPlan.push({day:document.getElementById("customMealDate").value,type:recipe.meal,name:recipe.name,spice:recipe.spice,recipeId:id,servings,custom:true});
+  try{persistMealPlan();}
+  catch(error){message.textContent="Your recipe was saved, but the meal plan could not be updated. Please try again.";}
+  renderRecipes();renderFavorites();
+  document.getElementById("customMeal").value="";
+  document.getElementById("customMealIngredients").value="";
+  document.getElementById("customMealSteps").value="";
+  document.getElementById("customMealNotes").value="";
+  document.getElementById("customRecipePhoto").value="";
+  document.getElementById("customRecipePhotoPreview").style.display="none";
+  selectedCustomPhoto="";
+  message.textContent="Your recipe has been saved to My Recipes and added to your weekly meal plan! 💗";
+  openRecipe(id);
+}
+
 function removeMeal(index){mealPlan.splice(index,1);persistMealPlan();}
 function renderMealPlan(){const el=document.getElementById("mealPlanList");el.innerHTML="";if(!mealPlan.length){el.innerHTML='<p class="small">No meals planned yet. Choose a recipe or add your own meal.</p>';return;}mealPlan.forEach((m,i)=>{const card=document.createElement("div");card.className="meal-card";const top=document.createElement("div");top.className="meal-card-top";const title=document.createElement("strong");title.textContent=(m.day||"Day")+" · "+(m.type||"Meal");const remove=document.createElement("button");remove.type="button";remove.className="ghost";remove.textContent="Remove";remove.addEventListener("click",()=>removeMeal(i));top.append(title,remove);const detail=document.createElement("p");detail.textContent=m.name+(m.spice?" · "+m.spice+" spice":"")+(m.servings?" · "+m.servings+" servings":"");detail.className="meal-card-meta";card.append(top,detail);if(m.recipeId&&recipeById(m.recipeId)){const view=document.createElement("button");view.type="button";view.className="secondary";view.textContent="View recipe";view.addEventListener("click",()=>openRecipe(m.recipeId));card.append(view);}el.append(card);});}
 function renderTodayMeals(){const el=document.getElementById("todayMeals");el.innerHTML="";const todayName=new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(new Date());const todays=mealPlan.filter(m=>m.day===todayName);if(!todays.length){el.innerHTML='<p class="small">No meals planned for '+todayName+' yet. Add a breakfast, lunch, dinner or snack below.</p>';return;}todays.forEach(m=>{const row=document.createElement("div");row.className="history-item";const left=document.createElement("span");left.textContent=m.type+": "+m.name;const right=document.createElement("strong");right.textContent=m.spice||"Planned";row.append(left,right);el.append(row);});}
 function toggleFavorite(id){if(favoriteIds.includes(id))favoriteIds=favoriteIds.filter(x=>x!==id);else favoriteIds.push(id);localStorage.setItem(favoritesKey,JSON.stringify(favoriteIds));renderRecipes();renderFavorites();}
 function renderFavorites(){const el=document.getElementById("favoriteRecipes");el.innerHTML="";const saved=favoriteIds.map(recipeById).filter(Boolean);if(!saved.length){el.innerHTML='<p class="small">Tap the heart on any recipe to save it here.</p>';return;}saved.forEach(r=>{const row=document.createElement("div");row.className="history-item";const name=document.createElement("span");name.textContent=r.name;const button=document.createElement("button");button.type="button";button.className="ghost";button.textContent="Open";button.addEventListener("click",()=>openRecipe(r.id));row.append(name,button);el.append(row);});}
-function surpriseMeal(){const visible=recipes.filter(r=>{const q=document.getElementById("recipeSearch").value.trim().toLowerCase(),meal=document.getElementById("mealTypeFilter").value,cuisine=document.getElementById("cuisineFilter").value,food=document.getElementById("foodFilter").value,style=document.getElementById("styleFilter").value;return (meal==="all"||r.meal===meal)&&(cuisine==="all"||r.cuisine===cuisine)&&(food==="all"||r.kind===food)&&(style==="all"||r.style===style)&&(!q||(r.name+" "+r.cuisine+" "+r.desc).toLowerCase().includes(q));});if(!visible.length){alert("No recipes match the current filters. Try clearing one filter.");return;}openRecipe(visible[Math.floor(Math.random()*visible.length)].id);}
+function surpriseMeal(){const visible=[...recipes,...customRecipes].filter(r=>{const q=document.getElementById("recipeSearch").value.trim().toLowerCase(),meal=document.getElementById("mealTypeFilter").value,cuisine=document.getElementById("cuisineFilter").value,food=document.getElementById("foodFilter").value,style=document.getElementById("styleFilter").value;return (meal==="all"||r.meal===meal)&&(cuisine==="all"||r.cuisine===cuisine)&&(food==="all"||r.kind===food)&&(style==="all"||r.style===style)&&(!q||(r.name+" "+r.cuisine+" "+r.desc).toLowerCase().includes(q));});if(!visible.length){alert("No recipes match the current filters. Try clearing one filter.");return;}openRecipe(visible[Math.floor(Math.random()*visible.length)].id);}
 
 // Shopping list: ingredients from all planned recipes are recalculated and merged.
 function collectShoppingItems(){
@@ -499,13 +602,20 @@ function addManualShoppingItem(){const input=document.getElementById("shoppingIt
 function addPantryIngredient(){const input=document.getElementById("pantryIngredient"),name=input.value.trim(),expiry=document.getElementById("pantryExpiry").value;if(!name){alert("Enter an ingredient first.");return;}if(pantryItems.some(x=>normalizeIngredient(x.name)===normalizeIngredient(name))){alert("That ingredient is already in your kitchen list.");return;}pantryItems.push({id:"pantry-"+Date.now(),name,expiry});localStorage.setItem(pantryKey,JSON.stringify(pantryItems));input.value="";document.getElementById("pantryExpiry").value="";renderPantry();renderKitchenSuggestions();}
 function removePantryIngredient(id){pantryItems=pantryItems.filter(x=>x.id!==id);localStorage.setItem(pantryKey,JSON.stringify(pantryItems));renderPantry();renderKitchenSuggestions();}
 function renderPantry(){const el=document.getElementById("pantryList");el.innerHTML="";if(!pantryItems.length){el.innerHTML='<p class="small">No ingredients added yet.</p>';return;}pantryItems.forEach(item=>{const chip=document.createElement("span");chip.className="pantry-chip";chip.textContent=item.name+(item.expiry?" · use by "+item.expiry:"");const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Remove "+item.name);del.addEventListener("click",()=>removePantryIngredient(item.id));chip.append(del);el.append(chip);});}
-function renderKitchenSuggestions(){const el=document.getElementById("kitchenSuggestions");el.innerHTML="";if(!pantryItems.length){el.innerHTML='<p class="small">Add a few ingredients to see recipes you can make or nearly make.</p>';return;}const have=new Set(pantryItems.map(x=>normalizeIngredient(x.name)));const suggestions=recipes.map(r=>{const missing=r.ingredients.filter(i=>!have.has(normalizeIngredient(i.name)));return {recipe:r,missing};}).filter(x=>x.missing.length<=3).sort((a,b)=>a.missing.length-b.missing.length).slice(0,8);if(!suggestions.length){el.innerHTML='<p class="small">No close matches yet. Add more ingredients or try a different recipe search.</p>';return;}suggestions.forEach(s=>{const row=document.createElement("div");row.className="kitchen-suggestion";const text=document.createElement("span");text.textContent=s.recipe.emoji+" "+s.recipe.name+" · "+(s.missing.length===0?"You have the listed ingredients":s.missing.length+" missing ingredient"+(s.missing.length===1?"":"s"));const actions=document.createElement("span");const view=document.createElement("button");view.type="button";view.className="secondary";view.textContent="View";view.addEventListener("click",()=>openRecipe(s.recipe.id));actions.append(view);if(s.missing.length){const add=document.createElement("button");add.type="button";add.className="ghost";add.textContent="Add missing";add.addEventListener("click",()=>addMissingIngredients(s.recipe,s.missing));actions.append(add);}row.append(text,actions);el.append(row);});}
+function renderKitchenSuggestions(){const el=document.getElementById("kitchenSuggestions");el.innerHTML="";if(!pantryItems.length){el.innerHTML='<p class="small">Add a few ingredients to see recipes you can make or nearly make.</p>';return;}const have=new Set(pantryItems.map(x=>normalizeIngredient(x.name)));const suggestions=[...recipes,...customRecipes].map(r=>{const missing=r.ingredients.filter(i=>!have.has(normalizeIngredient(i.name)));return {recipe:r,missing};}).filter(x=>x.missing.length<=3).sort((a,b)=>a.missing.length-b.missing.length).slice(0,8);if(!suggestions.length){el.innerHTML='<p class="small">No close matches yet. Add more ingredients or try a different recipe search.</p>';return;}suggestions.forEach(s=>{const row=document.createElement("div");row.className="kitchen-suggestion";const text=document.createElement("span");text.textContent=s.recipe.emoji+" "+s.recipe.name+" · "+(s.missing.length===0?"You have the listed ingredients":s.missing.length+" missing ingredient"+(s.missing.length===1?"":"s"));const actions=document.createElement("span");const view=document.createElement("button");view.type="button";view.className="secondary";view.textContent="View";view.addEventListener("click",()=>openRecipe(s.recipe.id));actions.append(view);if(s.missing.length){const add=document.createElement("button");add.type="button";add.className="ghost";add.textContent="Add missing";add.addEventListener("click",()=>addMissingIngredients(s.recipe,s.missing));actions.append(add);}row.append(text,actions);el.append(row);});}
 function addMissingIngredients(recipe,missing){missing.forEach(ing=>manualShopping.push({id:"manual-"+Date.now()+"-"+Math.floor(Math.random()*100000)+"-"+normalizeIngredient(ing.name),name:ing.name,qty:ing.qty,unit:ing.unit,category:ing.category||"Other"}));localStorage.setItem(shoppingManualKey,JSON.stringify(manualShopping));renderShoppingList();document.getElementById("kitchenSuggestions").insertAdjacentHTML("beforeend", '<p class="small">Missing ingredients were added to your shopping list. 💗</p>');}
 
 // Keep the weekly plan, pantry, favourites and shopping list local to this browser.
 document.getElementById("recipeSearch").addEventListener("input",renderRecipes);
 ["mealTypeFilter","cuisineFilter","foodFilter","styleFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderRecipes));
 document.getElementById("surpriseMealBtn").addEventListener("click",surpriseMeal);
+document.getElementById("saveCustomRecipeBtn").addEventListener("click",addCustomMeal);
+document.getElementById("customRecipePhoto").addEventListener("change",function(){
+  const file=this.files[0],preview=document.getElementById("customRecipePhotoPreview");
+  if(!file){selectedCustomPhoto="";preview.style.display="none";return;}
+  if(!file.type.startsWith("image/")){this.value="";document.getElementById("customMealMessage").textContent="Please choose an image file.";return;}
+  const tempURL=URL.createObjectURL(file);preview.src=tempURL;preview.style.display="block";
+});
 window.addCustomMeal=addCustomMeal;window.addManualShoppingItem=addManualShoppingItem;window.addPantryIngredient=addPantryIngredient;
 renderRecipes();renderMealPlan();renderTodayMeals();renderShoppingList();renderPantry();renderKitchenSuggestions();renderFavorites();
 
