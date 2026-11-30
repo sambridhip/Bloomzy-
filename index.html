@@ -386,12 +386,21 @@
     }
 
     function updateHabits() {
-      const boxes = [...document.querySelectorAll(".habit input")];
-      const done = boxes.filter(box => box.checked).length;
+  const boxes = [...document.querySelectorAll(".habit input")];
+  const done = boxes.filter(box => box.checked).length;
 
-      document.getElementById("progress").textContent =
-        done + " of 5 habits completed";
-    }
+  document.getElementById("progress").textContent =
+    done + " of 5 habits completed";
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const savedHabits = boxes.map(box => box.checked);
+
+  localStorage.setItem(
+    "bloomzy-habits-" + todayKey,
+    JSON.stringify(savedHabits)
+  );
+}
+
 
     document.querySelectorAll(".habit input").forEach(box => {
       box.addEventListener("change", updateHabits);
