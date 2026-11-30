@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#F6A8D0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bloomzy">
+  <link rel="apple-touch-icon" href="./icons/bloomzy-192.png">
 
   <style>
     * {
@@ -190,6 +191,7 @@
       color: white;
       font-size: 14px;
       font-weight: 600;
+      cursor: pointer;
     }
 
     .water {
@@ -312,6 +314,7 @@
       <h2>🌷 Today's habits</h2>
 
       <div class="habits">
+
         <div class="habit">
           <input type="checkbox" id="h1">
           <label for="h1">Reach my step goal</label>
@@ -338,6 +341,7 @@
         </div>
 
         <p class="small" id="progress">0 of 5 habits completed</p>
+
       </div>
     </section>
 
@@ -386,23 +390,38 @@
     }
 
     function updateHabits() {
-  const boxes = [...document.querySelectorAll(".habit input")];
-  const done = boxes.filter(box => box.checked).length;
+      const boxes = [...document.querySelectorAll(".habit input")];
+      const done = boxes.filter(box => box.checked).length;
 
-  document.getElementById("progress").textContent =
-    done + " of 5 habits completed";
+      document.getElementById("progress").textContent =
+        done + " of 5 habits completed";
 
-  const todayKey = new Date().toISOString().slice(0, 10);
-  const savedHabits = boxes.map(box => box.checked);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const savedHabits = boxes.map(box => box.checked);
 
-  localStorage.setItem(
-    "bloomzy-habits-" + todayKey,
-    JSON.stringify(savedHabits)
-  );
-}
+      localStorage.setItem(
+        "bloomzy-habits-" + todayKey,
+        JSON.stringify(savedHabits)
+      );
+    }
 
+    const habitBoxes = [...document.querySelectorAll(".habit input")];
 
-    document.querySelectorAll(".habit input").forEach(box => {
+    const todayKey = new Date().toISOString().slice(0, 10);
+
+    const savedHabits = JSON.parse(
+      localStorage.getItem("bloomzy-habits-" + todayKey) || "null"
+    );
+
+    if (savedHabits) {
+      habitBoxes.forEach((box, index) => {
+        box.checked = savedHabits[index] === true;
+      });
+    }
+
+    updateHabits();
+
+    habitBoxes.forEach(box => {
       box.addEventListener("change", updateHabits);
     });
   </script>
