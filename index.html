@@ -1,314 +1,411 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
 
-<head><link rel="manifest" href="./manifest.json">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta charset="UTF-8"><meta name="theme-color" content="#F6A8D0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bloomzy">
+  <title>Bloomzy — Grow happy. Glow strong.</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#F6A8D0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bloomzy">
 
-<meta name="theme-color" content="#fff8fc">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<title>Bloomzy — Grow happy. Glow strong.</title>
+    body {
+      margin: 0;
+      background: #fff8fc;
+      color: #60476f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
-<style>
+    header {
+      padding: 24px 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-*{box-sizing:border-box}
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #8956b5;
+    }
 
-body{margin:0;background:#fff8fc;color:#60476f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .tag {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #a27cb5;
+    }
 
-header{padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+    .mascot {
+      font-size: 40px;
+    }
 
-.logo{font-size:28px;font-weight:800;color:#8956b5}
+    main {
+      padding: 12px 18px 100px;
+      max-width: 600px;
+      margin: auto;
+    }
 
-.tag{font-size:10px;letter-spacing:1.5px;color:#a27cb5}
+    .welcome {
+      background: linear-gradient(135deg, #f9ddec, #eee3fc);
+      padding: 22px;
+      border-radius: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
 
-.mascot{font-size:40px}
+    .welcome h1 {
+      font-size: 23px;
+      margin: 0 0 8px;
+      color: #8956b5;
+    }
 
-main{padding:12px 18px 100px;max-width:600px;margin:auto}
+    .welcome p {
+      margin: 0;
+      line-height: 1.5;
+    }
 
-.welcome{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:22px;border-radius:24px;display:flex;gap:12px;align-items:center}
+    .edha-message {
+      background: linear-gradient(135deg, #fff0f7, #f1eaff);
+      padding: 18px;
+      border-radius: 22px;
+      margin-top: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 4px 15px #8956b510;
+    }
 
-.welcome h1{font-size:23px;margin:0 0 8px;color:#8956b5}
+    .edha-message h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      color: #8956b5;
+    }
 
-.welcome p{margin:0;line-height:1.5}
-.edha-message{
-  background:linear-gradient(135deg,#fff0f7,#f1eaff);
-  padding:18px;
-  border-radius:22px;
-  margin-top:16px;
-  display:flex;
-  gap:14px;
-  align-items:center;
-  box-shadow:0 4px 15px #8956b510;
-}
+    .edha-message p {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 14px;
+    }
 
-.edha-message h2{
-  font-size:17px;
-  margin:0 0 8px;
-  color:#8956b5;
-}
+    .message-icon {
+      font-size: 38px;
+    }
 
-.edha-message p{
-  margin:0;
-  line-height:1.6;
-  font-size:14px;
-}
+    .edha {
+      font-size: 65px;
+    }
 
-.message-icon{
-  font-size:38px;
-}
-.edha{font-size:65px}
+    h2 {
+      font-size: 19px;
+      color: #8956b5;
+      margin: 25px 0 13px;
+    }
 
-h2{font-size:19px;color:#8956b5;margin:25px 0 13px}
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tile {
+      padding: 17px;
+      border-radius: 19px;
+      min-height: 125px;
+    }
 
-.tile{padding:17px;border-radius:19px;min-height:125px}
+    .tile .emoji {
+      font-size: 27px;
+    }
 
-.tile .emoji{font-size:27px}
+    .tile h3 {
+      margin: 8px 0 5px;
+      font-size: 15px;
+    }
 
-.tile h3{margin:8px 0 5px;font-size:15px}
+    .tile p {
+      margin: 0;
+      font-size: 14px;
+    }
 
-.tile p{margin:0;font-size:14px}
+    .pink {
+      background: #fce8f2;
+    }
 
-.pink{background:#fce8f2}
+    .lav {
+      background: #f0e8fa;
+    }
 
-.lav{background:#f0e8fa}
+    .mint {
+      background: #e8f6f0;
+    }
 
-.mint{background:#e8f6f0}
+    .yellow {
+      background: #fff2d9;
+    }
 
-.yellow{background:#fff2d9}
+    .habits {
+      background: white;
+      border-radius: 20px;
+      padding: 17px;
+      box-shadow: 0 4px 18px #8956b510;
+    }
 
-.habits{background:white;border-radius:20px;padding:17px;box-shadow:0 4px 18px #8956b510}
+    .habit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3eaf5;
+    }
 
-.habit{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3eaf5}
+    .habit:last-of-type {
+      border: 0;
+    }
 
-.habit:last-child{border:0}
+    input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: #b77bd0;
+    }
 
-input[type=checkbox]{width:21px;height:21px;accent-color:#b77bd0}
+    .habit label {
+      flex: 1;
+    }
 
-.habit label{flex:1}
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 15px;
+      background: #8956b5;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-button{border:0;border-radius:14px;padding:11px 15px;background:#8956b5;color:white;font-size:14px;font-weight:600}
+    .water {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
 
-.water{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .water button {
+      padding: 9px 13px;
+    }
 
-.water button{padding:9px 13px}
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      box-shadow: 0 -3px 16px #8956b510;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 3px calc(12px + env(safe-area-inset-bottom));
+    }
 
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 16px #8956b510;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));}
+    .nav a {
+      text-decoration: none;
+      color: #8956b5;
+      font-size: 11px;
+      text-align: center;
+    }
 
-.nav a{text-decoration:none;color:#8956b5;font-size:11px;text-align:center}
+    .nav span {
+      display: block;
+      font-size: 21px;
+      margin-bottom: 3px;
+    }
 
-.nav span{display:block;font-size:21px;margin-bottom:3px}
+    section {
+      scroll-margin-top: 15px;
+    }
 
-section{scroll-margin-top:15px}
-
-.small{font-size:12px;color:#987fa5}
-
-</style>
-
+    .small {
+      font-size: 12px;
+      color: #987fa5;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-
- <div>
-
-  <div class="logo">Bloomzy 🌸</div>
-
-  <div class="tag">GROW HAPPY. GLOW STRONG.</div>
-
- </div>
-
- <div class="mascot">🦋</div>
-
-</header>
-
-<main>
-
- <section class="welcome">
-
-  <div class="edha">🦋</div>
-
-  <div>
-
-  <h1>Welcome to Bloomzy! 🌸</h1>
-<p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p>
-
-  </div>
-
- <section class="edha-message">
-  <div class="message-icon">🦋</div>
-  <div>
-    <h2>Edha's little reminder 💗</h2>
-    <p id="dailyMessage">You don't have to bloom overnight. Every little step helps you grow.</p>
-  </div>
-</section>
-
- <h2>🌸 Today's Bloom</h2>
-
- <div class="grid">
-
-  <div class="tile lav">
-
-   <div class="emoji">👟</div>
-
-   <h3>Steps</h3>
-
-   <p id="steps">0 / 10,000 steps</p>
-<p class="small">Every step is a little victory! 💗</p>
-
-  </div>
-
-  <div class="tile mint">
-
-   <div class="emoji">💧</div>
-
-   <h3>Water</h3>
-
-   <div class="water">
-
-    <p id="water">0 glasses</p>
-<p class="small">Little sips add up! 💗</p>
-
-    <button onclick="addWater()">+ Add</button>
-
-   </div>
-
-  </div>
-
-  <div class="tile pink">
-
-   <div class="emoji">🥗</div>
-
-   <h3>Nourish</h3>
-
-   <p>Discover today's meals</p>
-<p class="small">Nourish your body with kindness. 💗</p>
-
-  </div>
-
-  <div class="tile yellow">
-
-   <div class="emoji">🏋️</div>
-
-   <h3>Move</h3>
-
-   <p>Explore today's workout</p>
-<p class="small">Strong, happy and blooming! 💗</p>
-
-  </div>
-
- </div>
-
- <section id="habits">
-
-  <h2>🌷 Today's habits</h2>
-
-  <div class="habits">
-
-   <div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my step goal</label></div>
-
-   <div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink enough water</label></div>
-
-   <div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div>
-
-   <div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div>
-
-   <div class="habit"><input type="checkbox" id="h5"><label for="h5">Get a good night's sleep</label></div>
-
-   <p class="small" id="progress">0 of 5 habits completed</p>
-
-  </div>
-
- </section>
-
- <section id="progress">
-
-  <h2>💗 Your journey</h2>
-
-  <div class="tile pink">
-
-   <h3>Every little step counts</h3>
-
-   <p>Keep showing up for yourself. You don't have to bloom overnight.</p>
-
-  </div>
-
- </section>
-
-</main>
-
-<nav class="nav">
-
- <a href="#"><span>🏠</span>Home</a>
-
- <a href="#habits"><span>🌷</span>Habits</a>
-
- <a href="#progress"><span>💗</span>Progress</a>
-
- <a href="#habits"><span>✨</span>Rewards</a>
-
-</nav>
-
-<script>
-
-let glasses=0;const edhaMessages = [
-  "You don't have to bloom overnight. Every little step helps you grow. 💗",
-  "Be proud of yourself for showing up today. 🌸",
-  "Your journey is yours. Take it one step at a time. 🦋",
-  "Rest is productive too. Give yourself kindness today. 💕",
-  "Small steps can lead to beautiful changes. 🌷",
-  "You are stronger than you think. Keep blooming! ✨",
-  "Today is another chance to care for yourself. 💗"
-const today = new Date();
-const dayNumber = Math.floor(
-  (today - new Date(today.getFullYear(), 0, 0)) / 86400000
-);
-
-document.getElementById("dailyMessage").textContent =
-  edhaMessages[dayNumber % edhaMessages.length];
-
-function addWater(){
-
- glasses++;
-
- document.getElementById("water").textContent=glasses+" glasses";
-
-}
-
-function updateHabits(){
-
- const boxes=[...document.querySelectorAll('.habit input')];
-
- const done=boxes.filter(b=>b.checked).length;
-
- document.getElementById("progress").textContent=done+" of 5 habits completed";
-
-}
-
-document.querySelectorAll('.habit input').forEach(box=>{
-
- box.addEventListener('change',updateHabits);
-
-});
-
-</script>
-
-</body><script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Bloomzy offline setup:", error));
-  });
-}
-</script>
-
+  <header>
+    <div>
+      <div class="logo">Bloomzy 🌸</div>
+      <div class="tag">GROW HAPPY. GLOW STRONG.</div>
+    </div>
+    <div class="mascot">🦋</div>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <div class="edha">🦋</div>
+      <div>
+        <h1>Welcome to Bloomzy! 🌸</h1>
+        <p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p>
+      </div>
+    </section>
+
+    <section class="edha-message">
+      <div class="message-icon">🦋</div>
+      <div>
+        <h2>Edha's little reminder 💗</h2>
+        <p id="dailyMessage">You don't have to bloom overnight. Every little step helps you grow.</p>
+      </div>
+    </section>
+
+    <h2>🌸 Today's Bloom</h2>
+
+    <div class="grid">
+
+      <div class="tile lav">
+        <div class="emoji">👟</div>
+        <h3>Steps</h3>
+        <p id="steps">0 / 10,000 steps</p>
+        <p class="small">Every step is a little victory! 💗</p>
+      </div>
+
+      <div class="tile mint">
+        <div class="emoji">💧</div>
+        <h3>Water</h3>
+        <div class="water">
+          <div>
+            <p id="water">0 glasses</p>
+            <p class="small">Little sips add up! 💗</p>
+          </div>
+          <button onclick="addWater()">+ Add</button>
+        </div>
+      </div>
+
+      <div class="tile pink">
+        <div class="emoji">🥗</div>
+        <h3>Nourish</h3>
+        <p>Discover today's meals</p>
+        <p class="small">Nourish your body with kindness. 💗</p>
+      </div>
+
+      <div class="tile yellow">
+        <div class="emoji">🏋️</div>
+        <h3>Move</h3>
+        <p>Explore today's workout</p>
+        <p class="small">Strong, happy and blooming! 💗</p>
+      </div>
+
+    </div>
+
+    <section id="habits">
+      <h2>🌷 Today's habits</h2>
+
+      <div class="habits">
+        <div class="habit">
+          <input type="checkbox" id="h1">
+          <label for="h1">Reach my step goal</label>
+        </div>
+
+        <div class="habit">
+          <input type="checkbox" id="h2">
+          <label for="h2">Drink enough water</label>
+        </div>
+
+        <div class="habit">
+          <input type="checkbox" id="h3">
+          <label for="h3">Eat nourishing meals</label>
+        </div>
+
+        <div class="habit">
+          <input type="checkbox" id="h4">
+          <label for="h4">Move or recover</label>
+        </div>
+
+        <div class="habit">
+          <input type="checkbox" id="h5">
+          <label for="h5">Get a good night's sleep</label>
+        </div>
+
+        <p class="small" id="progress">0 of 5 habits completed</p>
+      </div>
+    </section>
+
+    <section id="progress">
+      <h2>💗 Your journey</h2>
+
+      <div class="tile pink">
+        <h3>Every little step counts</h3>
+        <p>Keep showing up for yourself. You don't have to bloom overnight.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="nav">
+    <a href="#"><span>🏠</span>Home</a>
+    <a href="#habits"><span>🌷</span>Habits</a>
+    <a href="#progress"><span>💗</span>Progress</a>
+    <a href="#habits"><span>✨</span>Rewards</a>
+  </nav>
+
+  <script>
+    let glasses = 0;
+
+    const edhaMessages = [
+      "You don't have to bloom overnight. Every little step helps you grow. 💗",
+      "Be proud of yourself for showing up today. 🌸",
+      "Your journey is yours. Take it one step at a time. 🦋",
+      "Rest is productive too. Give yourself kindness today. 💕",
+      "Small steps can lead to beautiful changes. 🌷",
+      "You are stronger than you think. Keep blooming! ✨",
+      "Today is another chance to care for yourself. 💗"
+    ];
+
+    const today = new Date();
+    const dayNumber = Math.floor(
+      (today - new Date(today.getFullYear(), 0, 0)) / 86400000
+    );
+
+    document.getElementById("dailyMessage").textContent =
+      edhaMessages[dayNumber % edhaMessages.length];
+
+    function addWater() {
+      glasses++;
+      document.getElementById("water").textContent = glasses + " glasses";
+    }
+
+    function updateHabits() {
+      const boxes = [...document.querySelectorAll(".habit input")];
+      const done = boxes.filter(box => box.checked).length;
+
+      document.getElementById("progress").textContent =
+        done + " of 5 habits completed";
+    }
+
+    document.querySelectorAll(".habit input").forEach(box => {
+      box.addEventListener("change", updateHabits);
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Bloomzy offline setup:", error));
+      });
+    }
+  </script>
+
+</body>
 </html>
