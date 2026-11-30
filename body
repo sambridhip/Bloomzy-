@@ -901,5 +901,39 @@ if("serviceWorker" in navigator){
   });
 }
 </script>
-</body>
+<script>
+(function(){
+  const selector = document.getElementById("gardenTheme");
+  const garden = document.getElementById("gardenCanvas");
+
+  const themes = {
+    mixed: {
+      background: "linear-gradient(135deg,#dff1ff,#dff5d8)",
+      border: "#a6c58e"
+    },
+    pink: {
+      background: "linear-gradient(135deg,#ffc6e0,#f6d5ff)",
+      border: "#e58abb"
+    },
+    natural: {
+      background: "linear-gradient(135deg,#c8edc5,#91d49b)",
+      border: "#69a96d"
+    },
+    magical: {
+      background: "linear-gradient(135deg,#cbb6ff,#b9d8ff)",
+      border: "#9b82d4"
+    }
+  };
+
+  function updateGarden(){
+    const theme = themes[selector.value] ? selector.value : "mixed";
+    garden.style.background = themes[theme].background;
+    garden.style.borderBottomColor = themes[theme].border;
+    garden.style.transition = "background 0.3s ease";
+  }
+
+  selector.addEventListener("change",updateGarden);
+  updateGarden();
+})();
+</script></body>
 </html>
