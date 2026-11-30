@@ -162,7 +162,8 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
       <label for="customRecipePhoto">Add your food photo (optional)</label>
       <input id="customRecipePhoto" type="file" accept="image/*">
       <img id="customRecipePhotoPreview" class="custom-photo-preview" alt="Preview of your recipe photo">
-      <p class="small">Choose a photo from your computer or phone. Bloomzy resizes it before saving it in this browser.</p>
+      <button type="button" class="ghost" id="removeCustomRecipePhoto" style="display:none;margin-top:8px">Remove photo ×</button>
+      <p class="small">Choose a photo from your computer or phone. Use Remove photo to clear it before saving, or choose another photo to replace it.</p>
     </div>
     <div class="nourish-toolbar">
       <div class="field"><label for="customMealCuisine">Cuisine</label><select id="customMealCuisine"><option>My own</option><option>Indian</option><option>Nepali</option><option>Other</option></select></div>
@@ -382,6 +383,19 @@ const favoritesKey="bloomzy-nourish-favorites";
 const customRecipesKey="bloomzy-nourish-custom-recipes";
 let customRecipes=readSaved(customRecipesKey,[]);if(!Array.isArray(customRecipes))customRecipes=[];
 let selectedCustomPhoto="";
+let customPhotoPreviewUrl="";
+function clearCustomRecipePhoto(showMessage=true){
+  const input=document.getElementById("customRecipePhoto");
+  const preview=document.getElementById("customRecipePhotoPreview");
+  const removeButton=document.getElementById("removeCustomRecipePhoto");
+  input.value="";
+  selectedCustomPhoto="";
+  preview.removeAttribute("src");
+  preview.style.display="none";
+  removeButton.style.display="none";
+  if(customPhotoPreviewUrl){URL.revokeObjectURL(customPhotoPreviewUrl);customPhotoPreviewUrl="";}
+  if(showMessage){document.getElementById("customMealMessage").textContent="Photo removed. You can choose another one or save without a photo. 🌷";}
+}
 let pantryItems=readSaved(pantryKey,[]);if(!Array.isArray(pantryItems))pantryItems=[];
 let manualShopping=readSaved(shoppingManualKey,[]);if(!Array.isArray(manualShopping))manualShopping=[];
 let shoppingChecks=readSaved(shoppingChecksKey,{});if(!shoppingChecks||typeof shoppingChecks!=="object")shoppingChecks={};
@@ -543,9 +557,7 @@ async function addCustomMeal(){
   document.getElementById("customMealIngredients").value="";
   document.getElementById("customMealSteps").value="";
   document.getElementById("customMealNotes").value="";
-  document.getElementById("customRecipePhoto").value="";
-  document.getElementById("customRecipePhotoPreview").style.display="none";
-  selectedCustomPhoto="";
+  clearCustomRecipePhoto(false);
   message.textContent="Your recipe has been saved to My Recipes and added to your weekly meal plan! 💗";
   openRecipe(id);
 }
@@ -611,10 +623,33 @@ document.getElementById("recipeSearch").addEventListener("input",renderRecipes);
 document.getElementById("surpriseMealBtn").addEventListener("click",surpriseMeal);
 document.getElementById("saveCustomRecipeBtn").addEventListener("click",addCustomMeal);
 document.getElementById("customRecipePhoto").addEventListener("change",function(){
-  const file=this.files[0],preview=document.getElementById("customRecipePhotoPreview");
-  if(!file){selectedCustomPhoto="";preview.style.display="none";return;}
-  if(!file.type.startsWith("image/")){this.value="";document.getElementById("customMealMessage").textContent="Please choose an image file.";return;}
-  const tempURL=URL.createObjectURL(file);preview.src=tempURL;preview.style.display="block";
+  const file=this.files[0];
+  const preview=document.getElementById("customRecipePhotoPreview");
+  const removeButton=document.getElementById("removeCustomRecipePhoto");
+  if(customPhotoPreviewUrl){URL.revokeObjectURL(customPhotoPreviewUrl);customPhotoPreviewUrl="";}
+  selectedCustomPhoto="";
+  if(!file){
+    preview.removeAttribute("src");
+    preview.style.display="none";
+    removeButton.style.display="none";
+    return;
+  }
+  if(!file.type.startsWith("image/")){
+    this.value="";
+    preview.removeAttribute("src");
+    preview.style.display="none";
+    removeButton.style.display="none";
+    document.getElementById("customMealMessage").textContent="Please choose an image file.";
+    return;
+  }
+  customPhotoPreviewUrl=URL.createObjectURL(file);
+  preview.src=customPhotoPreviewUrl;
+  preview.style.display="block";
+  removeButton.style.display="inline-block";
+  document.getElementById("customMealMessage").textContent="Photo selected. You can change or remove it before saving. 💗";
+});
+document.getElementById("removeCustomRecipePhoto").addEventListener("click",function(){
+  clearCustomRecipePhoto(true);
 });
 window.addCustomMeal=addCustomMeal;window.addManualShoppingItem=addManualShoppingItem;window.addPantryIngredient=addPantryIngredient;
 renderRecipes();renderMealPlan();renderTodayMeals();renderShoppingList();renderPantry();renderKitchenSuggestions();renderFavorites();
