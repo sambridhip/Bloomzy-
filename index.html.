@@ -4,9 +4,11 @@
 
 <html lang="en">
 
-<head>
+<head><link rel="manifest" href="./manifest.json">
 
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="theme-color" content="#F6A8D0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloomzy">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -252,6 +254,13 @@ document.querySelectorAll('.habit input').forEach(box=>{
 
 </script>
 
-</body>
+</body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Bloomzy offline setup:", error));
+  });
+}
+</script>
 
 </html>
