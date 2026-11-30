@@ -13,12 +13,13 @@
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:#fff8fc;color:#60476f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{padding:24px 20px 12px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:28px;font-weight:800;color:#8956b5}
 .tag{font-size:10px;letter-spacing:1.5px;color:#a27cb5}
 .mascot{font-size:40px}
-main{padding:12px 18px 100px;max-width:650px;margin:auto}
+main{padding:12px 18px 110px;max-width:680px;margin:auto}
 .welcome{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:22px;border-radius:24px;display:flex;gap:12px;align-items:center}
 .welcome h1{font-size:23px;margin:0 0 8px;color:#8956b5}
 .welcome p{margin:0;line-height:1.5}
@@ -43,13 +44,13 @@ h3{margin:8px 0 5px;font-size:15px}
 input[type=checkbox]{width:21px;height:21px;accent-color:#b77bd0}
 .habit label{flex:1}
 button{border:0;border-radius:14px;padding:11px 15px;background:#8956b5;color:white;font-size:14px;font-weight:600;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d5b5ed;outline-offset:3px}
 .water{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
 .water button{padding:9px 13px}
 .small{font-size:12px;color:#987fa5;line-height:1.5}
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .field input{width:100%;padding:12px;border:1px solid #eadcf0;border-radius:12px;background:#fffafd;color:#60476f;font-size:16px}
-.button-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
 .stat{background:#fff0f7;border-radius:15px;padding:13px}
 .stat strong{display:block;font-size:21px;color:#8956b5;margin-top:5px}
@@ -67,6 +68,7 @@ button{border:0;border-radius:14px;padding:11px 15px;background:#8956b5;color:wh
 section{scroll-margin-top:15px}
 .workout-day{background:white;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 15px #8956b510}
 .workout-day h3{color:#8956b5}
+.workout-day[hidden]{display:none!important}
 .workout-tag{display:inline-block;background:#f0e8fa;color:#8956b5;padding:5px 9px;border-radius:10px;font-size:11px;margin:3px 3px 3px 0}
 .exercise{padding:13px 0;border-bottom:1px solid #f3eaf5}
 .exercise:last-child{border-bottom:0}
@@ -77,6 +79,18 @@ section{scroll-margin-top:15px}
 .exercise-video:hover{background:#fce8f2}
 .workout-complete{width:20px;height:20px;accent-color:#8956b5}
 .workout-alternative{background:#fff7fb;padding:12px;border-radius:12px;margin-top:10px;font-size:13px;line-height:1.6}
+.day-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.day-card{background:#f8effb;color:#8956b5;border:2px solid transparent;padding:12px 5px;border-radius:15px;min-width:0}
+.day-card .day-name{display:block;font-size:13px;font-weight:800}
+.day-card .day-type{display:block;font-size:10px;margin-top:5px;color:#987fa5}
+.day-card.active{background:#fce8f2;border-color:#d6a8e8}
+.day-card.today:after{content:"TODAY";display:block;font-size:9px;color:#8956b5;margin-top:5px;font-weight:800}
+.day-card.completed{background:#e8f6f0}
+.day-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.day-heading h3{font-size:18px}
+.back-button{background:#f0e8fa;color:#8956b5;padding:8px 12px}
+.recovery-note{background:#e8f6f0;padding:13px;border-radius:13px;margin:12px 0;font-size:13px;line-height:1.6}
+@media(max-width:420px){.day-grid{grid-template-columns:repeat(4,1fr);gap:6px}.day-card{padding:10px 3px}.day-card .day-name{font-size:12px}.day-card .day-type{font-size:9px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.welcome h1{font-size:20px}}
 </style>
 </head>
@@ -133,219 +147,111 @@ section{scroll-margin-top:15px}
 </div>
 </div>
 
-<!-- WORKOUT PLANNER -->
 <section id="workouts">
-<h2>🏋️ My Workout Planner</h2>
+<h2>🏋️ My Weekly Workout Planner</h2>
 <div class="tracker">
-<p class="small">Four planned gym days: Monday, Tuesday, Thursday and Saturday. Beginner-friendly options are included. Choose comfortable resistance, take breaks and focus on good technique.</p>
+<p class="small">Choose any day to open its full plan. Four days are planned strength or fitness sessions. Wednesday, Friday and Sunday are recovery days. You can move gently or rest completely.</p>
 
 <div class="stats">
-<div class="stat"><span class="small">Weekly gym days</span><strong>4 days</strong></div>
-<div class="stat"><span class="small">Completed this week</span><strong id="workoutCount">0 / 4</strong></div>
+<div class="stat"><span class="small">Completed gym days</span><strong id="workoutCount">0 / 4</strong></div>
+<div class="stat"><span class="small">Recovery days checked</span><strong id="recoveryCount">0 / 3</strong></div>
 </div>
-<p class="small" id="workoutProgress">Every workout is progress, even when you take things slowly.</p>
+<p class="small" id="workoutProgress">Every workout and every recovery day counts. 💗</p>
 
-<div class="workout-day">
-<h3>🌷 Monday – Legs & Glutes</h3>
-<span class="workout-tag">Gym</span><span class="workout-tag">Lower body</span>
+<h3>🌷 Choose your day</h3>
+<div class="day-grid" aria-label="Choose a workout day">
+<button type="button" class="day-card" data-day="mon" aria-pressed="false"><span class="day-name">Monday</span><span class="day-type">Legs</span></button>
+<button type="button" class="day-card" data-day="tue" aria-pressed="false"><span class="day-name">Tuesday</span><span class="day-type">Upper</span></button>
+<button type="button" class="day-card" data-day="wed" aria-pressed="false"><span class="day-name">Wednesday</span><span class="day-type">Recovery</span></button>
+<button type="button" class="day-card" data-day="thu" aria-pressed="false"><span class="day-name">Thursday</span><span class="day-type">Full body</span></button>
+<button type="button" class="day-card" data-day="fri" aria-pressed="false"><span class="day-name">Friday</span><span class="day-type">Recovery</span></button>
+<button type="button" class="day-card" data-day="sat" aria-pressed="false"><span class="day-name">Saturday</span><span class="day-type">Strength</span></button>
+<button type="button" class="day-card" data-day="sun" aria-pressed="false"><span class="day-name">Sunday</span><span class="day-type">Recovery</span></button>
+</div>
+
+<p class="small" id="dayPrompt">Choose a day above to see your exercises and instructions.</p>
+
+<div class="workout-day" id="day-mon" data-day-panel="mon" hidden>
+<div class="day-heading"><h3>🌷 Monday – Legs & Glutes</h3><span class="workout-tag">Gym · Lower body</span></div>
 <p class="small">Warm up: 5–10 minutes of easy treadmill walking.</p>
-
-<div class="exercise">
-<strong>1. Leg press</strong>
-<p>2 sets × 10–12 reps · Rest 90 seconds</p>
-<p class="small">Push through your feet. Keep your knees in line with your toes and avoid locking your knees.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg press demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-1" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>2. Seated leg curl</strong>
-<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
-<p class="small">Curl the pad towards you slowly. Control the movement on the way back.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+leg+curl+machine+how+to" target="_blank" rel="noopener">▶ Watch leg curl demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-2" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>3. Glute bridge</strong>
-<p>2 sets × 12 reps · Rest 60 seconds</p>
-<p class="small">Lift your hips gently, squeeze your glutes and avoid arching your lower back.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+glute+bridge+exercise+proper+form" target="_blank" rel="noopener">▶ Watch glute bridge demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-3" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>4. Hip abduction machine</strong>
-<p>2 sets × 12–15 reps · Rest 60 seconds</p>
-<p class="small">Move your knees outward slowly and return with control.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-4" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>5. Calf raises</strong>
-<p>2 sets × 12 reps · Rest 45–60 seconds</p>
-<p class="small">Rise onto your toes, pause briefly and lower slowly.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+standing+calf+raises+proper+form" target="_blank" rel="noopener">▶ Watch calf raises demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-5" placeholder="kg"></label>
-</div>
-
+<div class="exercise"><strong>1. Leg press</strong><p>2 sets × 10–12 reps · Rest 90 seconds</p><p class="small">Push through your feet. Keep your knees in line with your toes and avoid locking your knees.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg press demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-1" placeholder="kg"></label></div>
+<div class="exercise"><strong>2. Seated leg curl</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Curl the pad towards you slowly. Control the movement on the way back.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+leg+curl+machine+how+to" target="_blank" rel="noopener">▶ Watch leg curl demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-2" placeholder="kg"></label></div>
+<div class="exercise"><strong>3. Glute bridge</strong><p>2 sets × 12 reps · Rest 60 seconds</p><p class="small">Lift your hips gently, squeeze your glutes and avoid arching your lower back.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+glute+bridge+exercise+proper+form" target="_blank" rel="noopener">▶ Watch glute bridge demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-3" placeholder="kg"></label></div>
+<div class="exercise"><strong>4. Hip abduction machine</strong><p>2 sets × 12–15 reps · Rest 60 seconds</p><p class="small">Move your knees outward slowly and return with control.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-4" placeholder="kg"></label></div>
+<div class="exercise"><strong>5. Calf raises</strong><p>2 sets × 12 reps · Rest 45–60 seconds</p><p class="small">Rise onto your toes, pause briefly and lower slowly.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+standing+calf+raises+proper+form" target="_blank" rel="noopener">▶ Watch calf raises demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-mon-5" placeholder="kg"></label></div>
 <div class="workout-alternative"><strong>🏡 Home alternative:</strong> Chair squats, glute bridges, supported reverse lunges and calf raises.<br><strong>🌳 Outdoor alternative:</strong> Brisk walking and gentle hill walking.</div>
 <p><label><input class="workout-complete" type="checkbox" id="done-mon"> I completed Monday's workout</label></p>
 </div>
 
-<div class="workout-day">
-<h3>💜 Tuesday – Back, Arms & Core</h3>
-<span class="workout-tag">Gym</span><span class="workout-tag">Upper body</span>
-<p class="small">Warm up: 5 minutes of easy walking or cycling.</p>
-
-<div class="exercise">
-<strong>1. Lat pulldown</strong>
-<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
-<p class="small">Pull the bar towards your upper chest. Keep your shoulders relaxed.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+lat+pulldown+proper+form" target="_blank" rel="noopener">▶ Watch lat pulldown demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-1" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>2. Seated cable row</strong>
-<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
-<p class="small">Pull towards your waist while keeping your back comfortable and steady.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+cable+row+proper+form" target="_blank" rel="noopener">▶ Watch seated row demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-2" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>3. Chest press machine</strong>
-<p>2 sets × 10–12 reps · Rest 60–90 seconds</p>
-<p class="small">Push forward smoothly. Keep your shoulders down and wrists comfortable.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+chest+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch chest press demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-3" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>4. Dumbbell bicep curl</strong>
-<p>2 sets × 10 reps · Rest 60 seconds</p>
-<p class="small">Keep your elbows near your sides. Record the weight of each dumbbell.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+bicep+curl+proper+form" target="_blank" rel="noopener">▶ Watch bicep curl demonstration</a><br>
-<label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-tue-4" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>5. Bird dog</strong>
-<p>2 sets × 8 reps per side · Rest 45 seconds</p>
-<p class="small">On hands and knees, extend opposite arm and leg without twisting your body.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+bird+dog+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch bird dog demonstration</a><br>
-<label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-tue-5" placeholder="kg"></label>
-</div>
-
+<div class="workout-day" id="day-tue" data-day-panel="tue" hidden>
+<div class="day-heading"><h3>💜 Tuesday – Back, Arms & Core</h3><span class="workout-tag">Gym · Upper body</span></div>
+<p class="small">Warm up: 5 minutes of easy walking.</p>
+<div class="exercise"><strong>1. Lat pulldown</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Pull the bar towards your upper chest. Keep your shoulders relaxed.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+lat+pulldown+proper+form" target="_blank" rel="noopener">▶ Watch lat pulldown demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-1" placeholder="kg"></label></div>
+<div class="exercise"><strong>2. Seated cable row</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Pull towards your waist while keeping your back comfortable and steady.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+seated+cable+row+proper+form" target="_blank" rel="noopener">▶ Watch seated row demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-2" placeholder="kg"></label></div>
+<div class="exercise"><strong>3. Chest press machine</strong><p>2 sets × 10–12 reps · Rest 60–90 seconds</p><p class="small">Push forward smoothly. Keep your shoulders down and wrists comfortable.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+chest+press+machine+proper+form" target="_blank" rel="noopener">▶ Watch chest press demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-tue-3" placeholder="kg"></label></div>
+<div class="exercise"><strong>4. Dumbbell bicep curl</strong><p>2 sets × 10 reps · Rest 60 seconds</p><p class="small">Keep your elbows near your sides. Record the weight of each dumbbell.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+bicep+curl+proper+form" target="_blank" rel="noopener">▶ Watch bicep curl demonstration</a><br><label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-tue-4" placeholder="kg"></label></div>
+<div class="exercise"><strong>5. Bird dog</strong><p>2 sets × 8 reps per side · Rest 45 seconds</p><p class="small">On hands and knees, extend opposite arm and leg without twisting your body.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+bird+dog+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch bird dog demonstration</a><br><label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-tue-5" placeholder="kg"></label></div>
 <div class="workout-alternative"><strong>🏡 Home alternative:</strong> Resistance-band rows, wall push-ups, light dumbbell curls and bird dogs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable brisk walking and a short bodyweight routine.</div>
 <p><label><input class="workout-complete" type="checkbox" id="done-tue"> I completed Tuesday's workout</label></p>
 </div>
 
-<div class="workout-day">
-<h3>🌿 Thursday – Cardio & Full Body</h3>
-<span class="workout-tag">Gym</span><span class="workout-tag">Cardio</span>
-<p class="small">Warm up: 5 minutes of gentle movement.</p>
-
-<div class="exercise">
-<strong>1. Treadmill walking</strong>
-<p>10–15 minutes · Comfortable pace</p>
-<p class="small">Start with a pace where you can still speak comfortably. Increase only if it feels good.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+treadmill+walking+workout+gym" target="_blank" rel="noopener">▶ Watch treadmill walking demonstration</a>
+<div class="workout-day" id="day-wed" data-day-panel="wed" hidden>
+<div class="day-heading"><h3>🌿 Wednesday – Gentle Recovery</h3><span class="workout-tag">Recovery day</span></div>
+<div class="recovery-note">Rest is part of getting stronger. Today is about helping your body recover, not pushing harder.</div>
+<div class="exercise"><strong>1. Comfortable walk</strong><p>10–20 minutes · Easy pace</p><p class="small">Walk somewhere you enjoy. You should be able to talk comfortably. Short walks throughout the day count too.</p></div>
+<div class="exercise"><strong>2. Gentle full-body stretching</strong><p>5–8 minutes</p><p class="small">Try gentle shoulder rolls, calf stretches and comfortable thigh stretches. Never force a stretch.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+gentle+full+body+stretching" target="_blank" rel="noopener">▶ Watch gentle stretching</a></div>
+<div class="exercise"><strong>3. Mobility and breathing</strong><p>3–5 minutes</p><p class="small">Move your shoulders and ankles gently, then take slow, relaxed breaths.</p></div>
+<div class="workout-alternative"><strong>💗 Remember:</strong> If you are tired, sore or simply need a full rest day, that is completely okay. You do not need to complete every activity.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-wed"> I did some gentle movement today</label></p>
 </div>
 
-<div class="exercise">
-<strong>2. Stationary cycling</strong>
-<p>5–10 minutes · Easy to moderate pace</p>
-<p class="small">Adjust the seat so your knee stays slightly bent at the bottom of the pedal stroke. Begin with low resistance.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+stationary+exercise+bike+setup+workout" target="_blank" rel="noopener">▶ Watch stationary cycling demonstration</a>
-</div>
-
-<div class="exercise">
-<strong>3. Goblet squat</strong>
-<p>2 sets × 8–10 reps · Rest 60–90 seconds</p>
-<p class="small">Hold one light dumbbell close to your chest. Sit back to a comfortable depth and stand smoothly.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+goblet+squat+proper+form" target="_blank" rel="noopener">▶ Watch goblet squat demonstration</a><br>
-<label>Dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-1" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>4. Dumbbell shoulder press</strong>
-<p>2 sets × 10 reps · Rest 60 seconds</p>
-<p class="small">Use light weights and press overhead only through a comfortable range.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+shoulder+press+proper+form" target="_blank" rel="noopener">▶ Watch shoulder press demonstration</a><br>
-<label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-2" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>5. Dead bug</strong>
-<p>2 sets × 8 reps per side · Rest 45 seconds</p>
-<p class="small">Lie on your back and slowly lower opposite arm and leg while keeping your back comfortable.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dead+bug+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch dead bug demonstration</a>
-</div>
-
-<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Marching in place, chair squats, wall push-ups and dead bugs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking with short brisk intervals, followed by gentle bodyweight movements.</div>
+<div class="workout-day" id="day-thu" data-day-panel="thu" hidden>
+<div class="day-heading"><h3>🌸 Thursday – Cardio & Full Body</h3><span class="workout-tag">Gym · Fitness</span></div>
+<p class="small">Warm up: 5 minutes of gentle treadmill walking.</p>
+<div class="exercise"><strong>1. Treadmill walking</strong><p>10–15 minutes · Comfortable pace</p><p class="small">Start at a pace where you can still speak comfortably. Increase only if it feels good.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+treadmill+walking+workout+gym" target="_blank" rel="noopener">▶ Watch treadmill walking demonstration</a></div>
+<div class="exercise"><strong>2. Marching in place</strong><p>3–5 minutes · Easy pace</p><p class="small">March gently, lifting your feet comfortably. Hold support if you need it.</p></div>
+<div class="exercise"><strong>3. Goblet squat</strong><p>2 sets × 8–10 reps · Rest 60–90 seconds</p><p class="small">Hold one light dumbbell close to your chest. Sit back to a comfortable depth and stand smoothly.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+goblet+squat+proper+form" target="_blank" rel="noopener">▶ Watch goblet squat demonstration</a><br><label>Dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-1" placeholder="kg"></label></div>
+<div class="exercise"><strong>4. Dumbbell shoulder press</strong><p>2 sets × 10 reps · Rest 60 seconds</p><p class="small">Use light weights and press overhead only through a comfortable range.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+shoulder+press+proper+form" target="_blank" rel="noopener">▶ Watch shoulder press demonstration</a><br><label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-thu-2" placeholder="kg"></label></div>
+<div class="exercise"><strong>5. Dead bug</strong><p>2 sets × 8 reps per side · Rest 45 seconds</p><p class="small">Lie on your back and slowly lower opposite arm and leg while keeping your back comfortable.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dead+bug+core+exercise+proper+form" target="_blank" rel="noopener">▶ Watch dead bug demonstration</a></div>
+<div class="workout-alternative"><strong>🏡 Home alternative:</strong> Marching in place, chair squats, wall push-ups and dead bugs.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking followed by gentle bodyweight movements.</div>
 <p><label><input class="workout-complete" type="checkbox" id="done-thu"> I completed Thursday's workout</label></p>
 </div>
 
-<div class="workout-day">
-<h3>🌸 Saturday – Legs, Glutes & Strength</h3>
-<span class="workout-tag">Gym</span><span class="workout-tag">Strength</span>
+<div class="workout-day" id="day-fri" data-day-panel="fri" hidden>
+<div class="day-heading"><h3>🦋 Friday – Active Recovery</h3><span class="workout-tag">Recovery day</span></div>
+<div class="recovery-note">A lighter day gives your muscles time to recover. Choose activities that leave you feeling refreshed.</div>
+<div class="exercise"><strong>1. Gentle walk</strong><p>10–20 minutes · Comfortable pace</p><p class="small">A relaxed walk outside or around your home is enough. You can split it into shorter walks.</p></div>
+<div class="exercise"><strong>2. Upper-body mobility</strong><p>3–5 minutes</p><p class="small">Try slow shoulder circles, gentle arm movements and relaxed neck turns within a comfortable range.</p></div>
+<div class="exercise"><strong>3. Gentle stretching</strong><p>5 minutes</p><p class="small">Stretch your calves, thighs and chest gently. Stop if anything hurts.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=gentle+beginner+recovery+stretching+routine" target="_blank" rel="noopener">▶ Watch a gentle recovery routine</a></div>
+<div class="workout-alternative"><strong>🌷 Everyday movement counts:</strong> Walking to the shops, taking the stairs if comfortable, doing light housework or playing with family can all be ways to move.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-fri"> I did some gentle movement today</label></p>
+</div>
+
+<div class="workout-day" id="day-sat" data-day-panel="sat" hidden>
+<div class="day-heading"><h3>🌸 Saturday – Legs, Glutes & Strength</h3><span class="workout-tag">Gym · Strength</span></div>
 <p class="small">Warm up: 5–10 minutes of easy walking.</p>
-
-<div class="exercise">
-<strong>1. Leg extension machine</strong>
-<p>2 sets × 10–12 reps · Rest 60 seconds</p>
-<p class="small">Extend your legs smoothly without snapping your knees straight.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+extension+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg extension demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-1" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>2. Dumbbell Romanian deadlift</strong>
-<p>2 sets × 10 reps · Rest 90 seconds</p>
-<p class="small">Keep a soft bend in your knees, push your hips back and keep weights close to your legs. Ask a trainer to check your technique.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+Romanian+deadlift+proper+form" target="_blank" rel="noopener">▶ Watch Romanian deadlift demonstration</a><br>
-<label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-sat-2" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>3. Supported step-ups</strong>
-<p>2 sets × 8 reps per leg · Rest 60 seconds</p>
-<p class="small">Use a low, stable step and hold support if needed.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+supported+step+ups+exercise+proper+form" target="_blank" rel="noopener">▶ Watch step-up demonstration</a><br>
-<label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-sat-3" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>4. Hip abduction machine</strong>
-<p>2 sets × 12 reps · Rest 60 seconds</p>
-<p class="small">Use a comfortable resistance and control each repetition.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br>
-<label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-4" placeholder="kg"></label>
-</div>
-
-<div class="exercise">
-<strong>5. Gentle stretching</strong>
-<p>5 minutes · Relaxed breathing</p>
-<p class="small">Stretch gently without bouncing or forcing a position.</p>
-<a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+gentle+full+body+stretching+cool+down" target="_blank" rel="noopener">▶ Watch gentle stretching</a>
-</div>
-
+<div class="exercise"><strong>1. Leg extension machine</strong><p>2 sets × 10–12 reps · Rest 60 seconds</p><p class="small">Extend your legs smoothly without snapping your knees straight.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+leg+extension+machine+proper+form" target="_blank" rel="noopener">▶ Watch leg extension demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-1" placeholder="kg"></label></div>
+<div class="exercise"><strong>2. Dumbbell Romanian deadlift</strong><p>2 sets × 10 reps · Rest 90 seconds</p><p class="small">Keep a soft bend in your knees, push your hips back and keep weights close to your legs. Ask a trainer to check your technique.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+dumbbell+Romanian+deadlift+proper+form" target="_blank" rel="noopener">▶ Watch Romanian deadlift demonstration</a><br><label>Each dumbbell (kg): <input type="number" min="0" step="0.5" id="weight-sat-2" placeholder="kg"></label></div>
+<div class="exercise"><strong>3. Supported step-ups</strong><p>2 sets × 8 reps per leg · Rest 60 seconds</p><p class="small">Use a low, stable step and hold support if needed.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+supported+step+ups+exercise+proper+form" target="_blank" rel="noopener">▶ Watch step-up demonstration</a><br><label>Weight (kg): <input type="number" min="0" step="0.5" id="weight-sat-3" placeholder="kg"></label></div>
+<div class="exercise"><strong>4. Hip abduction machine</strong><p>2 sets × 12 reps · Rest 60 seconds</p><p class="small">Use a comfortable resistance and control each repetition.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+hip+abduction+machine+proper+form" target="_blank" rel="noopener">▶ Watch hip abduction demonstration</a><br><label>Weight used (kg): <input type="number" min="0" step="0.5" id="weight-sat-4" placeholder="kg"></label></div>
+<div class="exercise"><strong>5. Gentle stretching</strong><p>5 minutes · Relaxed breathing</p><p class="small">Stretch gently without bouncing or forcing a position.</p><a class="exercise-video" href="https://www.youtube.com/results?search_query=beginner+gentle+full+body+stretching+cool+down" target="_blank" rel="noopener">▶ Watch gentle stretching</a></div>
 <div class="workout-alternative"><strong>🏡 Home alternative:</strong> Chair squats, hip hinges, supported step-ups and glute bridges.<br><strong>🌳 Outdoor alternative:</strong> Comfortable walking and gentle hill walking.</div>
 <p><label><input class="workout-complete" type="checkbox" id="done-sat"> I completed Saturday's workout</label></p>
 </div>
 
-<div class="workout-day">
-<h3>🦋 Recovery days</h3>
-<p><strong>Wednesday, Friday and Sunday</strong></p>
-<p class="small">Rest is part of getting stronger. Choose gentle walking, stretching, mobility or complete rest. You do not need to exercise every day.</p>
+<div class="workout-day" id="day-sun" data-day-panel="sun" hidden>
+<div class="day-heading"><h3>💗 Sunday – Rest & Reset</h3><span class="workout-tag">Recovery day</span></div>
+<div class="recovery-note">Today is for rest, recharging and getting ready for a new week. A full rest day is a healthy choice too.</div>
+<div class="exercise"><strong>1. Optional relaxed walk</strong><p>10–20 minutes if you feel like it</p><p class="small">Enjoy a comfortable walk. There is no need to chase a step target today.</p></div>
+<div class="exercise"><strong>2. Gentle stretching</strong><p>5 minutes if comfortable</p><p class="small">Try easy calf, thigh and shoulder stretches. Keep everything relaxed.</p></div>
+<div class="exercise"><strong>3. Prepare for the week</strong><p>5–10 minutes</p><p class="small">Plan a few nourishing meals, fill your water bottle and choose a realistic movement goal for the week ahead.</p></div>
+<div class="workout-alternative"><strong>🦋 Edha says:</strong> You do not need to earn your rest. Recovery is part of your wellness journey.</div>
+<p><label><input class="workout-complete" type="checkbox" id="done-sun"> I took time to rest or move gently</label></p>
 </div>
 
 <div class="workout-day">
 <h3>📊 Your workout history</h3>
-<p class="small">Your latest exercise weights and completed workout days are saved in this browser.</p>
+<p class="small">Your latest exercise weights and completed days are saved in this browser.</p>
 <div id="workoutHistory"><p class="small">Your workout records will appear here.</p></div>
 <button onclick="saveWorkoutWeights()">Save exercise weights</button>
 <p id="workoutMessage" class="small" aria-live="polite"></p>
@@ -353,7 +259,7 @@ section{scroll-margin-top:15px}
 
 <div class="workout-alternative">
 <strong>💗 A little reminder from Edha</strong>
-<p>Start with light or no weights until you are comfortable with each movement. Increase resistance only when you can complete all repetitions with good technique and no pain. Ask a qualified gym trainer to demonstrate unfamiliar machines. Stop if you feel pain, dizziness or unwell.</p>
+<p>Start with light or no weights until you are comfortable with each movement. Increase resistance only when you can complete all repetitions with good technique and no pain. Ask a qualified gym trainer to demonstrate unfamiliar machines. Stop if you feel pain, dizziness or unwell. Rest whenever you need it.</p>
 </div>
 </div>
 </section>
@@ -603,12 +509,15 @@ renderMeasurements();
 
 // WORKOUT TRACKER
 const workoutDays=["mon","tue","thu","sat"];
+const recoveryDays=["wed","fri","sun"];
+const allDays=[...workoutDays,...recoveryDays];
 const exerciseIds=[
 "weight-mon-1","weight-mon-2","weight-mon-3","weight-mon-4","weight-mon-5",
 "weight-tue-1","weight-tue-2","weight-tue-3","weight-tue-4","weight-tue-5",
 "weight-thu-1","weight-thu-2",
 "weight-sat-1","weight-sat-2","weight-sat-3","weight-sat-4"
 ];
+
 function getWeekKey(){
 const date=new Date();const day=date.getDay();
 date.setDate(date.getDate()-((day+6)%7));
@@ -619,28 +528,56 @@ const workoutWeightKey="bloomzy-exercise-weights";
 let workoutRecords=readSaved(workoutWeekKey,{});
 let exerciseWeights=readSaved(workoutWeightKey,{});
 
+function showWorkoutDay(day){
+document.querySelectorAll("[data-day-panel]").forEach(panel=>{
+panel.hidden=panel.dataset.dayPanel!==day;
+});
+document.querySelectorAll(".day-card").forEach(button=>{
+const active=button.dataset.day===day;
+button.classList.toggle("active",active);
+button.setAttribute("aria-pressed",String(active));
+});
+const names={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"};
+document.getElementById("dayPrompt").textContent=names[day]+" plan selected. Your full plan is shown below.";
+}
+document.querySelectorAll(".day-card").forEach(button=>{
+button.addEventListener("click",()=>showWorkoutDay(button.dataset.day));
+});
+
 function renderWorkout(){
-let count=0;
-workoutDays.forEach(day=>{
+let gymCount=0;
+let recoveryCount=0;
+allDays.forEach(day=>{
 const checkbox=document.getElementById("done-"+day);
+if(!checkbox)return;
 checkbox.checked=workoutRecords[day]===true;
-if(checkbox.checked)count++;
+if(workoutDays.includes(day)&&checkbox.checked)gymCount++;
+if(recoveryDays.includes(day)&&checkbox.checked)recoveryCount++;
 checkbox.onchange=()=>{
 workoutRecords[day]=checkbox.checked;
 localStorage.setItem(workoutWeekKey,JSON.stringify(workoutRecords));
 renderWorkout();
 };
 });
-document.getElementById("workoutCount").textContent=count+" / 4";
-document.getElementById("workoutProgress").textContent=count===4?
-"Amazing! You've completed all four planned workouts this week! 🌸":
-count+" of 4 planned gym days completed. Every little step counts! 💗";
+document.getElementById("workoutCount").textContent=gymCount+" / 4";
+document.getElementById("recoveryCount").textContent=recoveryCount+" / 3";
+document.getElementById("workoutProgress").textContent=
+gymCount===4&&recoveryCount===3?
+"Wonderful! You've checked off all your planned workouts and recovery days. 🌸":
+gymCount+" of 4 gym days and "+recoveryCount+" of 3 recovery days checked. Every little step counts! 💗";
+
+document.querySelectorAll(".day-card").forEach(button=>{
+const day=button.dataset.day;
+button.classList.toggle("completed",workoutRecords[day]===true);
+});
+
 exerciseIds.forEach(id=>{
 const input=document.getElementById(id);
 if(input&&exerciseWeights[id]!==undefined)input.value=exerciseWeights[id];
 });
 renderWorkoutHistory();
 }
+
 function saveWorkoutWeights(){
 const updatedWeights={};let invalid=false;
 exerciseIds.forEach(id=>{
@@ -661,8 +598,10 @@ localStorage.setItem(workoutWeightKey,JSON.stringify(exerciseWeights));
 document.getElementById("workoutMessage").textContent="Your exercise weights have been saved! 💗";
 renderWorkoutHistory();
 }
+
 function renderWorkoutHistory(){
-const container=document.getElementById("workoutHistory");container.innerHTML="";
+const container=document.getElementById("workoutHistory");
+container.innerHTML="";
 const names={
 "weight-mon-1":"Monday – Leg press",
 "weight-mon-2":"Monday – Leg curl",
@@ -693,6 +632,13 @@ item.append(name,weight);container.appendChild(item);
 if(!found)container.innerHTML='<p class="small">No exercise weights saved yet.</p>';
 }
 renderWorkout();
+
+// Mark today's card and open today's plan automatically
+const weekdayMap={0:"sun",1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat"};
+const todayDay=weekdayMap[new Date().getDay()];
+const todayCard=document.querySelector('.day-card[data-day="'+todayDay+'"]');
+if(todayCard)todayCard.classList.add("today");
+showWorkoutDay(todayDay);
 
 // SERVICE WORKER
 if("serviceWorker" in navigator){
