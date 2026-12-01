@@ -73,7 +73,16 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
 .recipe-detail-placeholder{height:190px;border-radius:14px}
 
 </style>
-</head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://yaisuwuiilyibwgbadoc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_HaS3dKfp75FkgXQYTYloWA_HXKx_ZDh";
+
+  const bloomzySupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+</script></head>
 <body>
 <header><div><div class="logo">Bloomzy 🌸</div><div class="tag">GROW HAPPY. GLOW STRONG.</div></div><div class="mascot">🦋</div></header>
 <main>
