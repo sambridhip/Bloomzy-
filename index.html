@@ -79,31 +79,20 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
   font-size: 13px;
   font-weight: bold;
 }
-
-/* App-style screens and bottom navigation */
-#bloomzy-garden > section { display: none; }
-#bloomzy-garden > section#home { display: block; }
-.nav a { border-radius: 12px; padding: 5px 2px; }
-.nav a.active { background: #fff0f7; color: #8956b5; }
-@media(max-width:440px){.nav a{font-size:9px}.nav span{font-size:17px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://yaisuwuiilyibwgbadoc.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HaS3dKfp75FkgXQYTYloWA_HXKx_ZDh";
-
-  const bloomzySupabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-</script>
-</head>
+  const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script></head>
 <body>
 <header><div><div class="logo">Bloomzy 🌸</div><div class="tag">GROW HAPPY. GLOW STRONG.</div></div><div class="mascot">🦋</div></header>
-<main id="bloomzy-garden" style="display:none;">
+<main id="bloomzy-garden">
 <section id="home">
   <div class="welcome"><div class="edha">🦋</div><div><h1>Welcome to Bloomzy! 🌸</h1><p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p></div></div>
   <div class="edha-message"><div class="icon">🦋</div><div><h2>Edha's little reminder 💗</h2><p id="dailyMessage">Every little step helps you grow.</p></div></div>
+  <div class="edha-chat"><div class="edha-chat-head"><div class="edha-avatar">🌸</div><div><strong>Ask Edha 💬</strong><div class="small">Your gentle wellness companion</div></div></div><div id="edha-chat-reply" class="edha-chat-reply">Hi, lovely! How are you feeling today? You can tell me anything. 💗</div><form id="edha-chat-form" class="row"><input id="edha-chat-input" type="text" placeholder="Talk to Edha…" aria-label="Message Edha"><button type="submit">Send</button></form></div>
   <h2>🌸 Today's Bloom</h2>
   <div class="grid">
     <div class="tile lav"><div class="emoji">👟</div><h3>Steps</h3><p id="homeSteps">0 / 10,000 steps</p><p class="small">Every step is a little victory!</p></div>
@@ -303,18 +292,13 @@ textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;bac
     <div class="garden-shop-item"><div class="emoji">🦋</div><strong>Butterfly</strong><p>75 points</p><button type="button" onclick="buyGardenItem('butterflies',75)">Collect</button></div>
     <div class="garden-shop-item"><div class="emoji">⛲</div><strong>Fountain</strong><p>120 points</p><button type="button" onclick="buyGardenItem('fountains',120)">Collect</button></div>
   </div></div>
-<p class="footer-note">Bloomzy currently stores personal entries, custom recipes and uploaded recipe photos in this browser on this device. It does not yet have private online accounts, cross-device syncing, automatic Apple Health connection, or server backups. Do not enter sensitive information on a shared device.</p>
 </section>
-<nav class="nav" aria-label="Main navigation">
-  <a href="#home" class="active"><span>🏠</span>Home</a>
-  <a href="#move"><span>🏋️</span>Move</a>
-  <a href="#nourish"><span>🥗</span>Nourish</a>
-  <a href="#habits"><span>🌷</span>Habits</a>
-  <a href="#progress"><span>💗</span>Progress</a>
-  <a href="#garden"><span>🦋</span>Garden</a>
-</nav>
-</main>
+<p class="footer-note">Bloomzy currently stores personal entries, custom recipes and uploaded recipe photos in this browser on this device. It does not yet have private online accounts, cross-device syncing, automatic Apple Health connection, or server backups. Do not enter sensitive information on a shared device.</p>
 
+<nav class="nav" aria-label="Main navigation">
+<a href="#home" data-screen="home"><span>🏠</span>Home</a><a href="#move" data-screen="move"><span>🏋️</span>Move</a><a href="#nourish" data-screen="nourish"><span>🥗</span>Nourish</a><a href="#habits" data-screen="habits"><span>🌷</span>Habits</a><a href="#progress" data-screen="progress"><span>💗</span>Progress</a><a href="#garden" data-screen="garden"><span>🦋</span>Garden</a></nav>
+</main>
+<nav class="nav"><a href="#home"><span>🏠</span>Home</a><a href="#move"><span>🏋️</span>Move</a><a href="#nourish"><span>🥗</span>Nourish</a><a href="#progress"><span>💗</span>Progress</a><a href="#garden"><span>🦋</span>Garden</a></nav>
 
 <script>
 "use strict";
@@ -721,105 +705,63 @@ window.buyGardenItem=buyGardenItem;renderGarden();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Bloomzy offline setup:",err));});}
 </script>
 
+<div id="bloomzy-auth" class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-butterflies">🦋 ✨ 🦋</div>
+    <div class="auth-edha" aria-label="Edha, your wellness companion">🌸</div>
+    <div class="auth-brand">Bloomzy</div>
+    <div class="auth-tagline">GROW HAPPY. GLOW STRONG.</div>
+    <h1 id="auth-heading">Your little world of wellbeing 💗</h1>
+    <p class="auth-intro">Hi, lovely! I'm Edha. Let's make space for small steps, soft moments and beautiful growth.</p>
+    <div class="auth-tabs"><button type="button" id="show-signup" class="auth-tab active">Create account</button><button type="button" id="show-login" class="auth-tab">Sign in</button></div>
+    <form id="bloomzy-auth-form">
+      <div class="field" id="name-field"><label for="account-name">Your name</label><input id="account-name" type="text" autocomplete="name" placeholder="What should Edha call you?"></div>
+      <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="account-password">Password</label><input id="account-password" type="password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters"></div>
+      <button type="submit" class="auth-submit" id="auth-submit">Let's Bloom 🌷</button>
+    </form>
+    <button type="button" id="forgot-password" class="forgot-link">Forgot password?</button>
+    <p id="bloomzy-auth-message" class="auth-message" role="status" aria-live="polite"></p>
+    <p class="auth-footnote">A gentle place to care for yourself, one day at a time.</p>
+  </div>
+</div>
+<div id="bloomzy-account-bar" class="account-bar" hidden><span id="account-greeting"></span><button type="button" id="bloomzy-logout-button" class="secondary">Sign out</button></div>
+<style>
+/* Bloomzy app screens and account welcome */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#bloomzy-garden{display:none}
+#bloomzy-garden>section{display:none;min-height:65vh}
+#bloomzy-garden>section.active-screen{display:block;animation:screenIn .22s ease-out}
+@keyframes screenIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+.nav{display:none;padding:8px 2px calc(8px + env(safe-area-inset-bottom));gap:0}
+.nav.visible{display:flex}.nav a{font-weight:700;opacity:.62}.nav a.active{opacity:1;color:#c45d9c}.nav a.active span{transform:translateY(-2px)}
+.auth-shell{min-height:100svh;padding:24px 16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 15%,#fff 0 5%,transparent 28%),radial-gradient(circle at 85% 75%,#f2e7ff 0 5%,transparent 32%),linear-gradient(145deg,#ffe5f1,#f5eaff 58%,#fff5fb)}
+.auth-card{width:min(100%,430px);padding:28px 23px 24px;text-align:center;border:1px solid #fff;background:#ffffffdf;backdrop-filter:blur(12px);border-radius:30px;box-shadow:0 18px 55px #a76eaa25}
+.auth-butterflies{font-size:23px;letter-spacing:16px;color:#bd83c8}.auth-edha{width:88px;height:88px;margin:12px auto 8px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(135deg,#ffd6e9,#e9d9ff);font-size:53px;box-shadow:0 8px 22px #dca4d733}
+.auth-brand{font-size:36px;font-weight:900;letter-spacing:-1px;color:#8956b5}.auth-tagline{font-size:10px;letter-spacing:2px;color:#ad83bb;font-weight:800}.auth-card h1{font-size:22px;color:#8956b5;margin:20px 0 6px}.auth-intro{font-size:13px;color:#8f789a;line-height:1.55;margin:0 auto 17px;max-width:310px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f8effb;padding:5px;border-radius:15px;margin:15px 0;text-align:center}.auth-tab{background:transparent;color:#916ca2;padding:10px 6px}.auth-tab.active{background:white;color:#8956b5;box-shadow:0 2px 8px #8956b51a}
+.auth-card .field{text-align:left;margin:11px 0}.auth-card .field input{background:#fff;border-color:#ecddec}.auth-submit{width:100%;padding:14px;border-radius:14px;background:linear-gradient(100deg,#d987b6,#a77bd0);box-shadow:0 7px 16px #cb8ab833;font-size:15px;margin-top:5px}.forgot-link{background:transparent;color:#9c70ad;font-size:12px;padding:10px}.auth-message{font-size:12px;color:#8956b5;min-height:18px}.auth-footnote{font-size:10px;color:#ad9ab5;margin:12px 0 0}.account-bar{max-width:760px;margin:0 auto;padding:5px 16px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8956b5}.account-bar[hidden]{display:none}
+.edha-chat{background:linear-gradient(135deg,#fff0f7,#f1eaff);border-radius:20px;padding:15px;margin:14px 0}.edha-chat-head{display:flex;align-items:center;gap:10px}.edha-avatar{width:52px;height:52px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ffd6e9,#e9d9ff);font-size:31px}.edha-chat input{flex:1;min-width:0}.edha-chat-reply{background:#fff;border-radius:13px;padding:10px;margin:10px 0;font-size:13px;color:#755982}
+@media(max-width:440px){.auth-card{padding:24px 18px}.auth-shell{padding:15px 12px}.nav a{font-size:9px}.nav span{font-size:18px}}
+</style>
 <script>
-// Show one Bloomzy screen at a time, like a mobile app.
-(function () {
-  const app = document.getElementById("bloomzy-garden");
-  const pages = Array.from(app.querySelectorAll(":scope > section"));
-  const navLinks = Array.from(app.querySelectorAll(".nav a"));
-
-  function showScreen(id) {
-    const page = pages.find(section => section.id === id);
-    if (!page) return false;
-    pages.forEach(section => {
-      section.style.display = section === page ? "block" : "none";
-    });
-    navLinks.forEach(link => {
-      const active = link.getAttribute("href") === "#" + id;
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return true;
-  }
-
-  app.addEventListener("click", event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || !app.contains(link)) return;
-    const id = link.getAttribute("href").slice(1);
-    if (showScreen(id)) event.preventDefault();
-  });
-
-  showScreen("home");
+(function(){
+  const auth=document.getElementById('bloomzy-auth'), app=document.getElementById('bloomzy-garden'), nav=document.querySelector('.nav'), bar=document.getElementById('bloomzy-account-bar');
+  const form=document.getElementById('bloomzy-auth-form'), msg=document.getElementById('bloomzy-auth-message');
+  let mode='signup';
+  function setMode(next){mode=next;document.getElementById('name-field').style.display=mode==='signup'?'block':'none';document.getElementById('show-signup').classList.toggle('active',mode==='signup');document.getElementById('show-login').classList.toggle('active',mode==='login');document.getElementById('auth-heading').textContent=mode==='signup'?'Your little world of wellbeing 💗':'Welcome back, lovely! 🌸';document.getElementById('auth-submit').textContent=mode==='signup'?'Create my account 🌷':'Sign in 💗';document.getElementById('account-password').autocomplete=mode==='signup'?'new-password':'current-password';msg.textContent='';}
+  document.getElementById('show-signup').addEventListener('click',()=>setMode('signup'));
+  document.getElementById('show-login').addEventListener('click',()=>setMode('login'));
+  function showScreen(id){const valid=['home','move','nourish','habits','progress','garden'];if(!valid.includes(id))id='home';document.querySelectorAll('#bloomzy-garden>section').forEach(s=>s.classList.toggle('active-screen',s.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.screen===id));history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'instant'});}
+  document.querySelectorAll('.nav a,[href^="#"]').forEach(a=>{const target=(a.getAttribute('href')||'').slice(1);if(['home','move','nourish','habits','progress','garden'].includes(target))a.addEventListener('click',e=>{if(app.style.display!=='none'){e.preventDefault();showScreen(target);}});});
+  async function refresh(){const {data,error}=await bloomzySupabase.auth.getSession();if(error){msg.textContent=error.message;return;}const user=data.session&&data.session.user;auth.style.display=user?'none':'flex';app.style.display=user?'block':'none';nav.classList.toggle('visible',!!user);bar.hidden=!user;if(user){const display=user.user_metadata?.full_name||user.email||'lovely';document.getElementById('account-greeting').textContent='Hi, '+display+' 💗';showScreen('home');}}
+  form.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('account-email').value.trim();const password=document.getElementById('account-password').value;const name=document.getElementById('account-name').value.trim();msg.textContent=mode==='signup'?'Creating your account…':'Signing you in…';document.getElementById('auth-submit').disabled=true;try{let result;if(mode==='signup'){result=await bloomzySupabase.auth.signUp({email,password,options:{data:{full_name:name}}});}else{result=await bloomzySupabase.auth.signInWithPassword({email,password});}if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Almost there! Please check your email to confirm your account, then come back and sign in. 💌';}else{msg.textContent='Welcome to Bloomzy! 🌸';await refresh();}}catch(err){msg.textContent=err.message||'Something went wrong. Please try again.';}finally{document.getElementById('auth-submit').disabled=false;}});
+  document.getElementById('forgot-password').addEventListener('click',async()=>{const email=document.getElementById('account-email').value.trim();if(!email){msg.textContent='Enter your email address first, then tap Forgot password.';return;}msg.textContent='Sending password reset email…';const {error}=await bloomzySupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});msg.textContent=error?error.message:'Check your email for a password reset link. 💗';});
+  document.getElementById('bloomzy-logout-button').addEventListener('click',async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)msg.textContent=error.message;await refresh();});
+  bloomzySupabase.auth.onAuthStateChange(()=>{refresh();});
+  // Edha's friendly in-app encouragement. This is a scripted companion, not a live AI chat.
+  const edhaForm=document.getElementById('edha-chat-form');if(edhaForm){edhaForm.addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('edha-chat-input'),reply=document.getElementById('edha-chat-reply');const q=input.value.trim();if(!q)return;const lower=q.toLowerCase();let answer='I’m glad you shared that with me. Take one gentle step at a time — you don’t have to do everything today. 💗';if(/sad|stress|anxious|tired|bad/.test(lower))answer='Sending you a big gentle hug. It’s okay to slow down, rest and ask someone you trust for support. You matter. 🌷';else if(/water|drink/.test(lower))answer='A little sip of water can be a lovely place to start. No pressure — one small step! 💧';else if(/workout|move|exercise/.test(lower))answer='Choose movement that feels kind to your body today, even if it’s just a short stretch or walk. 🦋';else if(/food|eat|meal/.test(lower))answer='Let’s choose something nourishing that you enjoy. Food is care, not a test. 🥗';else if(/thank/.test(lower))answer='Always, lovely! I’m cheering you on. 🌸';reply.textContent=answer;input.value='';});}
+  refresh();
 })();
 </script>
-<div id="bloomzy-login" style="max-width:320px;margin:30px auto;padding:20px;text-align:center;border:1px solid #e8cfe0;border-radius:16px;background:#fff7fb;">
-  <h2>Welcome to Bloomzy 🌸</h2>
-  <p>Enter your email to receive a sign-in link.</p>
-  <input id="bloomzy-email" type="email" placeholder="Your email address" style="width:100%;padding:12px;box-sizing:border-box;margin-bottom:12px;">
-  <button id="bloomzy-login-button" style="padding:12px 20px;border:0;border-radius:10px;background:#e8a9cb;cursor:pointer;">
-    Send sign-in link
-  </button>
-  <p id="bloomzy-login-message"></p>
-  <p id="bloomzy-user-email"></p>
-  <button id="bloomzy-logout-button" style="display:none;padding:10px;border-radius:10px;">Sign out</button>
-</div>
-
-<script>
-  const loginMessage = document.getElementById("bloomzy-login-message");
-  const loginButton = document.getElementById("bloomzy-login-button");
-
-  loginButton.addEventListener("click", async () => {
-    const email = document.getElementById("bloomzy-email").value.trim();
-
-    if (!email) {
-      loginMessage.textContent = "Please enter your email.";
-      return;
-    }
-
-    loginMessage.textContent = "Sending sign-in link...";
-
-    const { error } = await bloomzySupabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: window.location.origin
-      }
-    });
-
-    loginMessage.textContent = error
-      ? error.message
-      : "Check your email for your Bloomzy sign-in link. 💗";
-  });
-
-  async function updateBloomzyLogin() {
-    const { data } = await bloomzySupabase.auth.getSession();
-    const user = data.session?.user;
-    document.getElementById("bloomzy-garden").style.display = user ? "block" : "none";
-
-    document.getElementById("bloomzy-user-email").textContent =
-      user ? "Signed in as " + user.email : "";
-
-    document.getElementById("bloomzy-login-button").style.display =
-      user ? "none" : "inline-block";
-
-    document.getElementById("bloomzy-email").style.display =
-      user ? "none" : "block";
-
-    document.getElementById("bloomzy-logout-button").style.display =
-      user ? "inline-block" : "none";
-  }
-
-  document.getElementById("bloomzy-logout-button").addEventListener("click", async () => {
-    await bloomzySupabase.auth.signOut();
-    loginMessage.textContent = "You've signed out.";
-    updateBloomzyLogin();
-  });
-
-  bloomzySupabase.auth.onAuthStateChange(() => {
-    updateBloomzyLogin();
-  });
-
-  updateBloomzyLogin();
-</script></body>
-</html>
+</body></html>
