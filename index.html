@@ -739,6 +739,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
   async function updateBloomzyLogin() {
     const { data } = await bloomzySupabase.auth.getSession();
     const user = data.session?.user;
+    document.getElementById("bloomzy-garden").style.display = user ? "block" : "none";
 
     document.getElementById("bloomzy-user-email").textContent =
       user ? "Signed in as " + user.email : "";
