@@ -698,6 +698,72 @@ window.buyGardenItem=buyGardenItem;renderGarden();
 // Register the existing service worker, if present.
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Bloomzy offline setup:",err));});}
 </script>
-</body>
+<div id="bloomzy-login" style="max-width:320px;margin:30px auto;padding:20px;text-align:center;border:1px solid #e8cfe0;border-radius:16px;background:#fff7fb;">
+  <h2>Welcome to Bloomzy 🌸</h2>
+  <p>Enter your email to receive a sign-in link.</p>
+  <input id="bloomzy-email" type="email" placeholder="Your email address" style="width:100%;padding:12px;box-sizing:border-box;margin-bottom:12px;">
+  <button id="bloomzy-login-button" style="padding:12px 20px;border:0;border-radius:10px;background:#e8a9cb;cursor:pointer;">
+    Send sign-in link
+  </button>
+  <p id="bloomzy-login-message"></p>
+  <p id="bloomzy-user-email"></p>
+  <button id="bloomzy-logout-button" style="display:none;padding:10px;border-radius:10px;">Sign out</button>
+</div>
+
+<script>
+  const loginMessage = document.getElementById("bloomzy-login-message");
+  const loginButton = document.getElementById("bloomzy-login-button");
+
+  loginButton.addEventListener("click", async () => {
+    const email = document.getElementById("bloomzy-email").value.trim();
+
+    if (!email) {
+      loginMessage.textContent = "Please enter your email.";
+      return;
+    }
+
+    loginMessage.textContent = "Sending sign-in link...";
+
+    const { error } = await bloomzySupabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: window.location.origin
+      }
+    });
+
+    loginMessage.textContent = error
+      ? error.message
+      : "Check your email for your Bloomzy sign-in link. 💗";
+  });
+
+  async function updateBloomzyLogin() {
+    const { data } = await bloomzySupabase.auth.getSession();
+    const user = data.session?.user;
+
+    document.getElementById("bloomzy-user-email").textContent =
+      user ? "Signed in as " + user.email : "";
+
+    document.getElementById("bloomzy-login-button").style.display =
+      user ? "none" : "inline-block";
+
+    document.getElementById("bloomzy-email").style.display =
+      user ? "none" : "block";
+
+    document.getElementById("bloomzy-logout-button").style.display =
+      user ? "inline-block" : "none";
+  }
+
+  document.getElementById("bloomzy-logout-button").addEventListener("click", async () => {
+    await bloomzySupabase.auth.signOut();
+    loginMessage.textContent = "You've signed out.";
+    updateBloomzyLogin();
+  });
+
+  bloomzySupabase.auth.onAuthStateChange(() => {
+    updateBloomzyLogin();
+  });
+
+  updateBloomzyLogin();
+</script></body>
 </html>
 
