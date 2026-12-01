@@ -1,47 +1,26 @@
 
-
 {
-
   "name": "Bloomzy - Grow happy. Glow strong.",
-
   "short_name": "Bloomzy",
-
   "description": "Your happy little wellness journey with Edha.",
-
   "start_url": "./",
-
   "scope": "./",
-
   "display": "standalone",
-
   "orientation": "portrait",
-
   "background_color": "#FFF8FC",
-
   "theme_color": "#F6A8D0",
-
   "icons": [
-
     {
-
-      "src": "/icons/bloomzy-192.png",
-
+      "src": "/bloomzy-192.png",
       "sizes": "192x192",
-
-      "type": "image/png"
-
+      "type": "image/png",
+      "purpose": "any"
     },
-
     {
-
-      "src": "/icons/bloomzy-512.png",
-
+      "src": "/bloomzy-512.png",
       "sizes": "512x512",
-
-      "type": "image/png"
-
+      "type": "image/png",
+      "purpose": "any"
     }
-
   ]
-
 }
