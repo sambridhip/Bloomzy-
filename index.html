@@ -758,7 +758,20 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   form.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('account-email').value.trim();const password=document.getElementById('account-password').value;const name=document.getElementById('account-name').value.trim();msg.textContent=mode==='signup'?'Creating your account…':'Signing you in…';document.getElementById('auth-submit').disabled=true;try{let result;if(mode==='signup'){result=await bloomzySupabase.auth.signUp({email,password,options:{data:{full_name:name}}});}else{result=await bloomzySupabase.auth.signInWithPassword({email,password});}if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Almost there! Please check your email to confirm your account, then come back and sign in. 💌';}else{msg.textContent='Welcome to Bloomzy! 🌸';await refresh();}}catch(err){msg.textContent=err.message||'Something went wrong. Please try again.';}finally{document.getElementById('auth-submit').disabled=false;}});
   document.getElementById('forgot-password').addEventListener('click',async()=>{const email=document.getElementById('account-email').value.trim();if(!email){msg.textContent='Enter your email address first, then tap Forgot password.';return;}msg.textContent='Sending password reset email…';const {error}=await bloomzySupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});msg.textContent=error?error.message:'Check your email for a password reset link. 💗';});
   document.getElementById('bloomzy-logout-button').addEventListener('click',async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)msg.textContent=error.message;await refresh();});
-  bloomzySupabase.auth.onAuthStateChange(()=>{refresh();});
+  bloomzySupabase.auth.onAuthStateChange((event, session)=>{
+  if(event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'INITIAL_SESSION'){
+    const user = session?.user;
+    auth.style.display = user ? 'none' : 'flex';
+    app.style.display = user ? 'block' : 'none';
+    nav.classList.toggle('visible', !!user);
+    bar.hidden = !user;
+    if(user){
+      const display = user.user_metadata?.full_name || user.email || 'lovely';
+      document.getElementById('account-greeting').textContent = 'Hi, ' + display + ' 💗';
+      showScreen('home');
+    }
+  }
+});
   // Edha's friendly in-app encouragement. This is a scripted companion, not a live AI chat.
   const edhaForm=document.getElementById('edha-chat-form');if(edhaForm){edhaForm.addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('edha-chat-input'),reply=document.getElementById('edha-chat-reply');const q=input.value.trim();if(!q)return;const lower=q.toLowerCase();let answer='I’m glad you shared that with me. Take one gentle step at a time — you don’t have to do everything today. 💗';if(/sad|stress|anxious|tired|bad/.test(lower))answer='Sending you a big gentle hug. It’s okay to slow down, rest and ask someone you trust for support. You matter. 🌷';else if(/water|drink/.test(lower))answer='A little sip of water can be a lovely place to start. No pressure — one small step! 💧';else if(/workout|move|exercise/.test(lower))answer='Choose movement that feels kind to your body today, even if it’s just a short stretch or walk. 🦋';else if(/food|eat|meal/.test(lower))answer='Let’s choose something nourishing that you enjoy. Food is care, not a test. 🥗';else if(/thank/.test(lower))answer='Always, lovely! I’m cheering you on. 🌸';reply.textContent=answer;input.value='';});}
   refresh();
