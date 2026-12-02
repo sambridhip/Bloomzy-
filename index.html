@@ -721,6 +721,24 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
       <button type="submit" class="auth-submit" id="auth-submit">Let's Bloom 🌷</button>
     </form>
     <button type="button" id="forgot-password" class="forgot-link">Forgot password?</button>
+    
+<div id="password-reset-panel" style="display:none">
+  <h2>Create a new password 💗</h2>
+  <p>Choose a new password for your Bloomzy account.</p>
+  <form id="password-reset-form">
+    <div class="field">
+      <label for="new-password">New password</label>
+      <input id="new-password" type="password" minlength="6" required placeholder="At least 6 characters" autocomplete="new-password">
+    </div>
+    <div class="field">
+      <label for="confirm-new-password">Confirm new password</label>
+      <input id="confirm-new-password" type="password" minlength="6" required placeholder="Enter it again" autocomplete="new-password">
+    </div>
+    <button type="submit" class="auth-submit">Save new password 🌷</button>
+  </form>
+  <p id="password-reset-message" role="status"></p>
+</div>
+
     <p id="bloomzy-auth-message" class="auth-message" role="status" aria-live="polite"></p>
     <p class="auth-footnote">A gentle place to care for yourself, one day at a time.</p>
   </div>
@@ -758,6 +776,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   form.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('account-email').value.trim();const password=document.getElementById('account-password').value;const name=document.getElementById('account-name').value.trim();msg.textContent=mode==='signup'?'Creating your account…':'Signing you in…';document.getElementById('auth-submit').disabled=true;try{let result;if(mode==='signup'){result=await bloomzySupabase.auth.signUp({email,password,options:{data:{full_name:name}}});}else{result=await bloomzySupabase.auth.signInWithPassword({email,password});}if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Almost there! Please check your email to confirm your account, then come back and sign in. 💌';}else{msg.textContent='Welcome to Bloomzy! 🌸';await refresh();}}catch(err){msg.textContent=err.message||'Something went wrong. Please try again.';}finally{document.getElementById('auth-submit').disabled=false;}});
   document.getElementById('forgot-password').addEventListener('click',async()=>{const email=document.getElementById('account-email').value.trim();if(!email){msg.textContent='Enter your email address first, then tap Forgot password.';return;}msg.textContent='Sending password reset email…';const {error}=await bloomzySupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});msg.textContent=error?error.message:'Check your email for a password reset link. 💗';});
   document.getElementById('bloomzy-logout-button').addEventListener('click',async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)msg.textContent=error.message;await refresh();});
+  
   bloomzySupabase.auth.onAuthStateChange((event, session)=>{
   if(event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'INITIAL_SESSION'){
     const user = session?.user;
