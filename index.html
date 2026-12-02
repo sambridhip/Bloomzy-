@@ -160,7 +160,17 @@ const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
   recoveryMode=false; $("password-reset-panel").classList.add("hidden");form.classList.remove("hidden");document.querySelector(".auth-tabs").classList.remove("hidden");$("forgot-password").classList.remove("hidden");
   await refreshSession();
  });
- $("bloomzy-logout-button").addEventListener("click",async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)authMsg.textContent=error.message;});
+ $("bloomzy-logout-button").addEventListener("click",async()=>{
+  const {error}=await bloomzySupabase.auth.signOut();
+  if(error){
+    authMsg.textContent=error.message;
+    return;
+  }
+  app.classList.add("hidden");
+  nav.classList.add("hidden");
+  auth.classList.remove("hidden");
+  authMsg.textContent="You have signed out successfully.";
+});
  // Daily encouragement and Ask Edha
  const sayings=["You don't have to bloom overnight. Every little step helps you grow. 💗","Be proud of yourself for showing up today. 🌸","Rest is productive too. Give yourself kindness today. 💕","Small steps can lead to beautiful changes. 🌷","Today is another chance to care for yourself. 💗"];
  $("dailyMessage").textContent=sayings[Math.floor(Date.now()/86400000)%sayings.length];
