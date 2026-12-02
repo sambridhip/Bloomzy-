@@ -2,839 +2,225 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bloomzy — Grow happy. Glow strong.</title>
-<meta name="theme-color" content="#F6A8D0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6a8d0">
 <meta name="description" content="Bloomzy — your happy little wellness journey with Edha.">
+<title>Bloomzy — Grow happy. Glow strong.</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./bloomzy-192.png">
-  
-  
-  <style>
+<style>
 :root{--plum:#8956b5;--ink:#60476f;--muted:#987fa5;--pink:#fce8f2;--lav:#f0e8fa;--mint:#e8f6f0;--cream:#fff8fc;--line:#f0e5f2;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}header{max-width:760px;margin:auto;padding:20px 18px 10px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:28px;font-weight:850;color:var(--plum)}.tag{font-size:10px;letter-spacing:1.5px;color:#a27cb5}.mascot{font-size:42px}main{max-width:760px;margin:auto;padding:12px 16px 110px}.welcome,.edha-message,.panel,.tracker,.garden-header{border-radius:22px}.welcome{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:22px;display:flex;gap:14px;align-items:center}.edha{font-size:58px}.welcome h1{font-size:23px;margin:0 0 7px;color:var(--plum)}.welcome p,.edha-message p{margin:0;line-height:1.55}.edha-message{background:linear-gradient(135deg,#fff0f7,#f1eaff);padding:17px;margin-top:14px;display:flex;gap:13px;align-items:center}.edha-message .icon{font-size:35px}.edha-message h2{font-size:16px;margin:0 0 5px;color:var(--plum)}h2{font-size:20px;color:var(--plum);margin:25px 0 12px}h3{font-size:16px;margin:8px 0 7px;color:var(--plum)}p{margin-top:5px}.small,small{font-size:12px;color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{padding:16px;border-radius:18px;min-height:120px}.tile .emoji{font-size:27px}.tile h3{margin:5px 0}.tile p{font-size:13px;margin:2px 0}.pink{background:var(--pink)}.lav{background:var(--lav)}.mint{background:var(--mint)}.yellow{background:#fff2d9}.panel,.tracker{background:white;padding:17px;margin:12px 0;box-shadow:0 4px 18px #8956b510}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#fff0f7;padding:12px;border-radius:14px}.stat strong{display:block;color:var(--plum);font-size:21px;margin-top:4px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}.field input,.field select,select,input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;background:#fffafd;color:var(--ink);font:inherit;font-size:15px}.field input[type=checkbox],input[type=checkbox]{width:20px;height:20px;accent-color:var(--plum)}button{border:0;border-radius:13px;padding:11px 15px;background:var(--plum);color:white;font-size:14px;font-weight:700;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button.secondary{background:var(--lav);color:var(--plum)}button.ghost{background:#fff0f7;color:var(--plum)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d5b5ed;outline-offset:3px}.habit{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.habit:last-of-type{border-bottom:0}.habit label{flex:1}.water-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.water-controls button{padding:8px 12px}.water-controls button:disabled{opacity:.4;cursor:not-allowed}.progress-track{height:10px;background:#f2e8f4;border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#c8a9ee,#f6a8d0);border-radius:20px;transition:width .25s}.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.day-card{background:#f8effb;color:var(--plum);border:2px solid transparent;padding:10px 4px;border-radius:13px;min-width:0}.day-card .day-name{display:block;font-size:12px;font-weight:800}.day-card .day-type{display:block;font-size:10px;color:var(--muted);margin-top:4px}.day-card.active{background:#fce8f2;border-color:#d6a8e8}.day-card.today:after{content:"TODAY";display:block;font-size:9px;color:var(--plum);margin-top:4px;font-weight:800}.day-card.completed{background:#e8f6f0}.workout-day{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0}.workout-tag{display:inline-block;background:var(--lav);color:var(--plum);padding:5px 9px;border-radius:10px;font-size:11px}.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border-bottom:0}.exercise p{font-size:13px;margin:4px 0}.exercise label{font-size:13px;display:flex;gap:8px;align-items:center;margin-top:8px}.exercise input[type=number]{max-width:100px;padding:7px}.exercise-video{display:inline-block;margin-top:6px;padding:7px 10px;background:var(--lav);color:var(--plum);border-radius:10px;text-decoration:none;font-size:12px;font-weight:700}.workout-note,.recovery-note,.message{background:#fff7fb;border-radius:12px;padding:12px;font-size:13px;line-height:1.55;margin:10px 0}.recovery-note{background:var(--mint)}.checkbox-line{display:flex;gap:9px;align-items:flex-start;font-size:13px;margin:10px 0}.history-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.history-item:last-child{border-bottom:0}.chart{display:flex;align-items:end;gap:9px;height:140px;padding:12px 4px 0;overflow-x:auto}.bar-wrap{min-width:32px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.bar{width:22px;min-height:5px;background:linear-gradient(#c9a9f2,#f6a8d0);border-radius:8px 8px 3px 3px}.bar-label{font-size:10px;color:var(--muted)}.measurement-card{background:#fff7fb;border-radius:12px;padding:11px;margin:8px 0;font-size:13px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 16px #8956b510;display:flex;justify-content:space-around;align-items:center;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:10}.nav a{text-decoration:none;color:var(--plum);font-size:10px;text-align:center;flex:1;min-width:0}.nav span{display:block;font-size:20px;margin-bottom:2px}section{scroll-margin-top:12px}.garden-section{margin-top:28px}.garden-header{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:20px}.garden-header h2{margin:8px 0}.garden-points{display:inline-block;background:white;padding:9px 14px;border-radius:14px;color:var(--plum);font-weight:800;margin-top:10px}.garden-canvas{min-height:180px;border-radius:18px;padding:24px 12px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-size:34px;background:linear-gradient(135deg,#dff1ff,#dff5d8);border-bottom:7px solid #a6c58e;transition:background .3s ease}.garden-canvas[data-theme="pink"]{background:linear-gradient(135deg,#ffb6da,#f5c9ff);border-color:#e58abb}.garden-canvas[data-theme="natural"]{background:linear-gradient(135deg,#bdebc1,#83cf91);border-color:#69a96d}.garden-canvas[data-theme="magical"]{background:linear-gradient(135deg,#bfa6ff,#a9d6ff);border-color:#9b82d4}.garden-select{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;background:#fffafd;color:var(--ink);font:inherit}.garden-inventory{display:flex;gap:8px;margin-top:12px;text-align:center}.garden-inventory>div{flex:1;background:#fff0f7;border-radius:12px;padding:10px 4px}.garden-inventory strong{display:block;color:var(--plum);font-size:20px}.garden-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.garden-shop-item{background:#f8effb;border-radius:14px;padding:12px 6px;text-align:center}.garden-shop-item .emoji{font-size:26px}.garden-shop-item p{font-size:12px;margin:5px 0}.garden-shop-item button{padding:8px 5px;font-size:11px;width:100%}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f6f0;color:#438b6c;font-size:11px;font-weight:700}.meal-card{background:#fff7fb;border:1px solid var(--line);padding:12px;border-radius:13px;margin:8px 0}.meal-card strong{color:var(--plum)}.pill-row{display:flex;gap:7px;flex-wrap:wrap}.pill{background:var(--lav);color:var(--plum);border-radius:20px;padding:6px 10px;font-size:11px}.hidden{display:none!important}.footer-note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0}
-@media(max-width:440px){.day-grid{gap:5px}.day-card{padding:9px 2px}.day-card .day-name{font-size:11px}.day-card .day-type{font-size:9px}.garden-shop-grid{grid-template-columns:1fr 1fr}.welcome h1{font-size:20px}.nav a{font-size:9px}.nav span{font-size:18px}}
-
-/* NOURISH RECIPE STUDIO */
-.nourish-intro{background:linear-gradient(135deg,#fff0f7,#f1eaff);border-radius:18px;padding:16px;margin:10px 0}
-.nourish-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
-.recipe-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #8956b50b;min-width:0}
-.recipe-card img{width:100%;height:126px;display:block;object-fit:cover;background:#f4eaf5}
-.recipe-card .recipe-card-body{padding:10px}
-.recipe-card h4{font-size:14px;color:var(--plum);margin:2px 0 5px}
-.recipe-card p{font-size:11px;color:var(--muted);margin:4px 0;line-height:1.4}
-.recipe-card-actions{display:flex;gap:6px;margin-top:8px}
-.recipe-card-actions button{flex:1;padding:8px 5px;font-size:11px}
-.recipe-detail{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 4px 18px #8956b510}
-.recipe-detail[hidden]{display:none}
-.recipe-detail img{width:100%;height:190px;object-fit:cover;border-radius:14px;background:#f4eaf5}
-.recipe-detail h3{font-size:19px;margin:10px 0 4px}
-.recipe-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
-.recipe-meta div{background:#fff0f7;border-radius:10px;padding:8px 4px;text-align:center;font-size:11px}
-.recipe-meta strong{display:block;color:var(--plum);font-size:13px}
-.recipe-steps{padding-left:20px;font-size:13px;line-height:1.6}
-.recipe-steps li{padding:4px 0}
-.recipe-ingredients{list-style:none;padding:0;margin:8px 0}
-.recipe-ingredients li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
-.recipe-ingredients li span:last-child{font-weight:700;color:var(--plum);text-align:right}
-.recipe-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.recipe-detail-actions button{flex:1}
-.nourish-two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nourish-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.nourish-filter-note{font-size:11px;color:var(--muted);margin:8px 0}
-.meal-card{background:#fff7fb;border:1px solid var(--line);padding:11px;border-radius:13px;margin:8px 0}
-.meal-card strong{color:var(--plum)}
-.meal-card .meal-card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.meal-card .meal-card-meta{font-size:11px;color:var(--muted);margin:4px 0}
-.meal-card button{padding:7px 10px;font-size:11px}
-.kitchen-suggestion{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
-.kitchen-suggestion:last-child{border-bottom:0}
-.kitchen-suggestion button{padding:7px 9px;font-size:11px;white-space:nowrap}
-.pantry-chip{display:inline-flex;align-items:center;gap:6px;background:#edf7ef;color:#477b5d;padding:6px 9px;border-radius:18px;font-size:11px;margin:4px}
-.pantry-chip button{background:transparent;color:#477b5d;padding:0 2px;font-size:14px}
-.shopping-group{margin:12px 0}
-.shopping-group h4{font-size:13px;color:var(--plum);margin:6px 0}
-.shopping-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
-.shopping-item input{flex:0 0 18px}
-.shopping-item .shopping-name{flex:1}
-.shopping-item .shopping-qty{color:var(--muted);font-size:12px;white-space:nowrap}
-.shopping-item button{background:transparent;color:#a477ad;padding:2px 5px;font-size:15px}
-.shopping-item.bought .shopping-name{text-decoration:line-through;color:#9e9e9e}
-.photo-credit{font-size:10px;color:var(--muted);line-height:1.45;margin-top:10px}
-.photo-credit a{color:var(--plum)}
-.recipe-empty{grid-column:1/-1;background:#fff7fb;border-radius:14px;padding:16px;color:var(--muted);font-size:13px}
-.favorite-button{background:#fff0f7;color:#9d5a91}
-@media(max-width:440px){.recipe-grid{gap:8px}.recipe-card img{height:105px}.recipe-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.nourish-toolbar,.nourish-two-col{grid-template-columns:1fr}}
-
-
-textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;background:#fffafd;color:var(--ink);font:inherit;font-size:15px;resize:vertical}
-.custom-photo-preview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:none;margin-top:8px;background:#f4eaf5}
-.custom-recipe-hint{background:#f0e8fa;border-radius:12px;padding:10px;font-size:12px;color:var(--muted);line-height:1.5}
-.recipe-placeholder{height:126px;width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f9ddec,#eee3fc);font-size:42px}
-.recipe-detail-placeholder{height:190px;border-radius:14px}
-.app-nav a {
-  color: #8956b5;
-  text-align: center;
-  font-size: 13px;
-  font-weight: bold;
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}button,input,select,textarea{font:inherit}button{border:0;border-radius:13px;padding:11px 15px;background:var(--plum);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not--allowed}button.secondary{background:var(--lav);color:var(--plum)}button.ghost{background:#fff0f7;color:var(--plum)}a{color:var(--plum)}header{max-width:760px;margin:auto;padding:18px 18px 8px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:28px;font-weight:850;color:var(--plum)}.tag{font-size:10px;letter-spacing:1.5px;color:#a27cb5}.mascot{font-size:42px}main{max-width:760px;margin:auto;padding:12px 16px 100px}.welcome,.edha-message,.panel,.tile,.tracker{border-radius:22px}.welcome{background:linear-gradient(135deg,#f9ddec,#eee3fc);padding:22px;display:flex;gap:14px;align-items:center}.edha{font-size:55px}.welcome h1{font-size:23px;margin:0 0 7px;color:var(--plum)}.edha-message{background:linear-gradient(135deg,#fff0f7,#f1eaff);padding:16px;margin-top:13px;display:flex;gap:12px}.edha-message .icon{font-size:32px}.panel,.tracker{background:white;padding:17px;margin:12px 0;box-shadow:0 4px 18px #8956b510}.tile{padding:16px;min-height:110px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.pink{background:var(--pink)}.lav{background:var(--lav)}.mint{background:var(--mint)}.yellow{background:#fff2d9}.tile .emoji{font-size:27px}.tile h3{margin:5px 0;color:var(--plum)}h2{font-size:20px;color:var(--plum);margin:24px 0 12px}h3{font-size:16px;color:var(--plum);margin:8px 0}p{margin:5px 0}.small,small{font-size:12px;color:var(--muted)}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}.field input,.field select,.field textarea,input[type=text],input[type=number],input[type=password],input[type=email],select,textarea{width:100%;padding:11px;border:1px solid #eadcf0;border-radius:11px;background:#fffafd;color:var(--ink);font:inherit}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#fff0f7;padding:12px;border-radius:14px}.stat strong{display:block;color:var(--plum);font-size:21px}.progress-track{height:10px;background:#f2e8f4;border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#c8a9ee,#f6a8d0);width:0}.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.habit input{width:20px;height:20px;accent-color:var(--plum)}.habit label{flex:1}.water-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.water-controls button{padding:8px 12px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 16px #8956b510;display:none;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:10}.nav.visible{display:flex}.nav a{text-decoration:none;color:var(--plum);font-size:10px;text-align:center;flex:1}.nav span{display:block;font-size:20px}.screen{display:none}.screen.active-screen{display:block}.message{background:#fff7fb;border-radius:12px;padding:12px;font-size:13px;margin:10px 0}.recipe{padding:12px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#fff}.recipe h3{margin:0 0 5px}.badge{display:inline-block;background:var(--mint);color:#438b6c;padding:4px 9px;border-radius:18px;font-size:11px;font-weight:700}.garden-canvas{min-height:150px;border-radius:18px;padding:22px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:34px;background:linear-gradient(135deg,#dff1ff,#dff5d8);border-bottom:7px solid #a6c58e}.footer-note{font-size:11px;color:var(--muted);margin:16px 0}.hidden{display:none!important}.auth-wrap{min-height:65vh;display:flex;align-items:center;justify-content:center}.auth-card{width:100%;max-width:440px;background:#fff;padding:22px;border-radius:24px;box-shadow:0 8px 28px #8956b51a}.auth-tabs{display:flex;gap:8px;margin:14px 0}.auth-tabs button{flex:1}.auth-tabs button.active{background:var(--plum);color:#fff}.auth-tabs button:not(.active){background:var(--lav);color:var(--plum)}.auth-submit{width:100%;margin-top:8px}.auth-link{background:none;color:var(--plum);padding:8px 0;text-decoration:underline}.chat{background:#fff7fb;padding:14px;border-radius:17px;margin-top:14px}.chat form{display:flex;gap:8px;margin-top:10px}.chat form input{flex:1;min-width:0}.chat form button{white-space:nowrap}.day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day-grid button{padding:9px 2px;background:var(--lav);color:var(--plum);font-size:11px}.day-grid button.active{background:var(--pink);outline:2px solid #d6a8e8}.day-grid button.done{background:var(--mint)}.list-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}@media(max-width:440px){.grid{gap:8px}.welcome h1{font-size:20px}.nav a{font-size:9px}.nav span{font-size:18px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = "https://yaisuwuiilyibwgbadoc.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_HaS3dKfp75FkgXQYTYloWA_HXKx_ZDh";
-  const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-</script></head>
+const SUPABASE_URL = "https://yaisuwuiilyibwgbadoc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_HaS3dKfp75FkgXQYTYloWA_HXKx_ZDh";
+const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+</script>
+</head>
 <body>
 <header><div><div class="logo">Bloomzy 🌸</div><div class="tag">GROW HAPPY. GLOW STRONG.</div></div><div class="mascot">🦋</div></header>
-<main id="bloomzy-garden">
-<section id="home">
-  <div class="welcome"><div class="edha">🦋</div><div><h1>Welcome to Bloomzy! 🌸</h1><p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on, celebrate your progress and help you bloom, one day at a time! 💗</p></div></div>
-  <div class="edha-message"><div class="icon">🦋</div><div><h2>Edha's little reminder 💗</h2><p id="dailyMessage">Every little step helps you grow.</p></div></div>
-  <div class="edha-chat"><div class="edha-chat-head"><div class="edha-avatar">🌸</div><div><strong>Ask Edha 💬</strong><div class="small">Your gentle wellness companion</div></div></div><div id="edha-chat-reply" class="edha-chat-reply">Hi, lovely! How are you feeling today? You can tell me anything. 💗</div><form id="edha-chat-form" class="row"><input id="edha-chat-input" type="text" placeholder="Talk to Edha…" aria-label="Message Edha"><button type="submit">Send</button></form></div>
-  <h2>🌸 Today's Bloom</h2>
-  <div class="grid">
-    <div class="tile lav"><div class="emoji">👟</div><h3>Steps</h3><p id="homeSteps">0 / 10,000 steps</p><p class="small">Every step is a little victory!</p></div>
-    <div class="tile mint"><div class="emoji">💧</div><h3>Water</h3><p id="water">0 glasses</p><p id="waterVolume" class="small">0 ml · 0 L</p><div class="water-controls"><button type="button" class="secondary" onclick="removeWater()" aria-label="Remove one glass">− Remove</button><button type="button" onclick="addWater()">+ Add glass</button><button type="button" class="ghost" id="undoWaterBtn" onclick="undoWater()" disabled>Undo</button></div></div>
-    <div class="tile pink"><div class="emoji">🥗</div><h3>Nourish</h3><p>Plan meals you enjoy.</p><p class="small"><a href="#nourish">Open Nourish</a></p></div>
-    <div class="tile yellow"><div class="emoji">🏋️</div><h3>Move</h3><p>Choose your workout days.</p><p class="small"><a href="#move">Open Move</a></p></div>
+<main>
+<section id="bloomzy-auth" class="auth-wrap">
+ <div class="auth-card">
+  <div style="text-align:center;font-size:42px">🦋🌸</div>
+  <h1 id="auth-heading" style="text-align:center;color:var(--plum);margin:5px 0">Your little world of wellbeing 💗</h1>
+  <p class="small" style="text-align:center">A gentle space to grow, one little step at a time.</p>
+  <div class="auth-tabs"><button type="button" id="show-signup" class="active">Create account</button><button type="button" id="show-login">Sign in</button></div>
+  <form id="bloomzy-auth-form">
+   <div class="field" id="name-field"><label for="account-name">Your name</label><input id="account-name" type="text" maxlength="60" autocomplete="name" placeholder="What should Edha call you?"></div>
+   <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+   <div class="field"><label for="account-password">Password</label><input id="account-password" type="password" minlength="6" required autocomplete="new-password" placeholder="At least 6 characters"></div>
+   <button id="auth-submit" class="auth-submit" type="submit">Create my account 🌷</button>
+  </form>
+  <button type="button" class="auth-link" id="forgot-password">Forgot password?</button>
+  <div id="password-reset-panel" class="hidden">
+   <h2>Create a new password 💗</h2><p class="small">Choose a new password for your Bloomzy account.</p>
+   <form id="password-reset-form">
+    <div class="field"><label for="new-password">New password</label><input id="new-password" type="password" minlength="6" required autocomplete="new-password"></div>
+    <div class="field"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" minlength="6" required autocomplete="new-password"></div>
+    <button class="auth-submit" type="submit">Save new password 🌷</button>
+   </form>
+   <p id="password-reset-message" class="message" role="status"></p>
   </div>
+  <p id="bloomzy-auth-message" class="message" role="status" aria-live="polite"></p>
+ </div>
 </section>
-
-<section id="move">
-<h2>🏋️ Bloomzy Move</h2>
-<div class="tracker">
-  <div class="row"><h3>🌷 My weekly workout planner</h3><span class="badge">4 days by default</span></div>
-  <p class="small">Your starting schedule is Monday, Tuesday, Thursday and Saturday. Choose any days that suit you. You can select more than four, or change them whenever you need.</p>
-  <div class="panel" style="box-shadow:none;background:#fff7fb;margin:10px 0">
-    <h3>Choose your workout days</h3><div id="scheduleChoices" class="grid"></div>
-    <button type="button" id="saveScheduleBtn">Save my workout days</button>
-    <p id="scheduleMessage" class="small" aria-live="polite"></p>
+<section id="bloomzy-app" class="hidden">
+ <div class="row"><p id="account-greeting" class="small"></p><button type="button" class="secondary" id="bloomzy-logout-button">Sign out</button></div>
+ <section id="home" class="screen active-screen">
+  <div class="welcome"><div class="edha">🦋</div><div><h1>Welcome to Bloomzy! 🌸</h1><p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on and help you bloom, one day at a time! 💗</p></div></div>
+  <div class="edha-message"><div class="icon">🦋</div><div><strong>Edha's little reminder 💗</strong><p id="dailyMessage">Every little step helps you grow.</p></div></div>
+  <div class="chat"><strong>Ask Edha 💬</strong><p id="edha-chat-reply" class="small">Hi, lovely! How are you feeling today?</p><form id="edha-chat-form"><input id="edha-chat-input" type="text" placeholder="Talk to Edha…" aria-label="Message Edha" required><button type="submit">Send</button></form></div>
+  <h2>🌸 Today's Bloom</h2><div class="grid">
+   <div class="tile lav"><div class="emoji">👟</div><h3>Steps</h3><p id="homeSteps">0 / 10,000 steps</p></div>
+   <div class="tile mint"><div class="emoji">💧</div><h3>Water</h3><p id="water">0 glasses</p><p id="waterVolume" class="small">0 ml</p><div class="water-controls"><button type="button" class="secondary" id="remove-water">−</button><button type="button" id="add-water">+ Add glass</button></div></div>
+   <div class="tile pink"><div class="emoji">🥗</div><h3>Nourish</h3><p>Plan meals you enjoy.</p></div>
+   <div class="tile yellow"><div class="emoji">🏋️</div><h3>Move</h3><p>Choose a workout.</p></div>
   </div>
-  <div class="stats">
-    <div class="stat"><span class="small">Workout days completed</span><strong id="workoutCount">0 / 4</strong></div>
-    <div class="stat"><span class="small">Recovery days checked</span><strong id="recoveryCount">0</strong></div>
-  </div>
-  <p class="small" id="workoutProgress">Choose a day to see the plan.</p>
-  <h3>📅 Your week</h3><div class="day-grid" id="dayGrid"></div>
-  <p id="dayPrompt" class="small">Choose a day above to see your plan.</p>
-  <div id="workoutPlan"></div>
-  <div class="workout-day"><h3>📊 Exercise weight history</h3><div id="workoutHistory"><p class="small">Your saved exercise weights will appear here.</p></div><button type="button" class="secondary" onclick="saveWorkoutWeights()">Save exercise weights</button><p class="small" id="workoutMessage" aria-live="polite"></p></div>
-  <p class="footer-note">Exercise videos open YouTube search results for demonstrations; they are not individually reviewed or hosted by Bloomzy. Start gently, use comfortable resistance and stop if you feel pain, dizziness or unwell.</p>
-</div>
-
-<div class="tracker">
-  <h3>👟 My Step Tracker</h3><p class="small">Enter the step count shown in your phone's Health or Fitness app. Automatic Apple Health syncing is not connected yet.</p>
-  <div class="field"><label for="stepGoal">My daily step goal</label><select id="stepGoal"><option value="3000">3,000 steps</option><option value="5000">5,000 steps</option><option value="8000">8,000 steps</option><option value="10000">10,000 steps (default)</option><option value="12000">12,000 steps</option><option value="custom">My own goal</option></select></div>
-  <div class="field hidden" id="customGoalWrap"><label for="customStepGoal">Custom step goal</label><input id="customStepGoal" type="number" min="1" max="100000" placeholder="Enter your goal"></div>
-  <div class="field"><label for="stepInput">Today's steps</label><input id="stepInput" type="number" min="0" max="200000" step="1" placeholder="e.g. 6250"></div>
-  <button type="button" onclick="saveSteps()">Save today's steps</button>
-  <div class="stats"><div class="stat"><span class="small">Today's steps</span><strong id="stepCount">0</strong></div><div class="stat"><span class="small">Daily goal</span><strong id="stepGoalText">10,000</strong></div></div>
-  <div class="progress-track"><div id="stepProgressBar" class="progress-fill"></div></div><p id="stepMessage" class="small" aria-live="polite">Every step counts. 🌷</p>
-</div>
+ </section>
+ <section id="move" class="screen">
+  <h2>🏋️ Bloomzy Move</h2>
+  <div class="tracker"><h3>👟 My Step Tracker</h3><div class="field"><label for="stepGoal">Daily step goal</label><select id="stepGoal"><option value="3000">3,000</option><option value="5000">5,000</option><option value="8000">8,000</option><option value="10000" selected>10,000</option><option value="12000">12,000</option></select></div><div class="field"><label for="stepInput">Today's steps</label><input id="stepInput" type="number" min="0" max="200000" placeholder="Enter your steps"></div><button type="button" id="save-steps">Save today's steps</button><div class="stats"><div class="stat">Today's steps<strong id="stepCount">0</strong></div><div class="stat">Daily goal<strong id="stepGoalText">10,000</strong></div></div><div class="progress-track"><div id="stepProgressBar" class="progress-fill"></div></div><p id="stepMessage" class="small">Every step counts. 🌷</p></div>
+  <div class="tracker"><h3>🌷 Weekly movement plan</h3><p class="small">Choose the days you would like to move. Rest days are important too.</p><div class="day-grid" id="dayGrid"></div><div id="workoutPlan" class="panel"><h3>Gentle movement</h3><p>Try a comfortable walk, chair squats, wall push-ups or stretching. Choose what feels right for your body.</p><label class="habit"><input id="workout-done" type="checkbox"> I completed today's movement</label><button type="button" id="save-workout">Save today's activity</button><p id="workoutMessage" class="small"></p></div></div>
+ </section>
+ <section id="nourish" class="screen">
+  <h2>🥗 Bloomzy Nourish</h2><div class="edha-message"><div class="icon">🍲</div><div><strong>Eat well. Feel good.</strong><p class="small">A flexible collection of simple everyday ideas. Choose what you enjoy.</p></div></div>
+  <div class="field"><label for="recipeSearch">Find a meal</label><input id="recipeSearch" type="text" placeholder="Search poha, dal, momo…"></div><div id="recipe-list"></div>
+  <div class="panel"><h3>📅 My meal notes</h3><div class="field"><label for="meal-note">What would you like to eat?</label><textarea id="meal-note" rows="3" placeholder="Write your meal plan…"></textarea></div><button type="button" id="save-meal-note">Save meal note</button><p id="meal-note-status" class="small"></p></div>
+ </section>
+ <section id="habits" class="screen">
+  <h2>🌷 Today's Habits</h2><div class="panel"><div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my personal step goal</label></div><div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink water regularly</label></div><div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div><div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div><div class="habit"><input type="checkbox" id="h5"><label for="h5">Make time for rest</label></div><p id="habitProgress" class="small">0 of 5 habits completed</p></div>
+ </section>
+ <section id="progress" class="screen">
+  <h2>💗 My Progress</h2><div class="tracker"><h3>My weight journey</h3><p class="small">Optional personal tracking. Daily changes are normal; focus on wellbeing, not just numbers.</p><div class="field"><label for="currentWeight">Today's weight (kg)</label><input id="currentWeight" type="number" min="1" max="500" step=".1"></div><button type="button" id="save-weight">Save entry</button><p id="weightMessage" class="small"></p><div id="weightHistory"></div></div>
+  <div class="tracker"><h3>🌷 My weekly reflection</h3><textarea id="reflection" rows="4" placeholder="What went well this week? What are you proud of?"></textarea><button type="button" id="save-reflection">Save reflection</button><p id="reflectionMessage" class="small"></p></div>
+ </section>
+ <section id="garden" class="screen">
+  <h2>🦋 My Happy Little Garden</h2><div class="panel"><p class="small">Your garden grows as you care for yourself.</p><div class="garden-canvas" id="gardenCanvas">🌱 🌷 🌼 🌸 🦋</div><p class="garden-points">🌷 <strong id="bloomPointBalance">0</strong> Bloom Points</p><div class="row"><button type="button" class="secondary" id="plant-flower">Plant a flower · 10 points</button><button type="button" id="garden-theme">Change garden</button></div><p id="gardenMessage" class="small"></p></div>
+ </section>
+ <p class="footer-note">Your wellness entries are stored in this browser on this device. Signing in protects access to Bloomzy, but trackers are not yet synced to Supabase or across devices. Do not use a shared device for private entries. Bloomzy is a general wellbeing companion, not medical advice.</p>
 </section>
-<section id="nourish">
-<h2>🥗 Bloomzy Nourish</h2>
-<div class="tracker">
-  <div class="nourish-intro">
-    <div style="font-size:30px">🍲 🇮🇳 🇳🇵</div>
-    <h3 style="margin:5px 0">Eat well. Feel good. Glow strong.</h3>
-    <p class="small" style="margin:0">Indian and Nepali home-style food, vegetarian and non-vegetarian choices, balanced everyday meals and high-protein favourites. Choose what you love — this is your kitchen.</p>
-  </div>
-
-  <div class="panel" style="margin:12px 0;box-shadow:none;background:#fff7fb">
-    <div class="nourish-section-title"><h3>🌷 Today's meals</h3><span class="badge">Your plan</span></div>
-    <div id="todayMeals"><p class="small">Your meals for today will appear here when you add them to your plan.</p></div>
-  </div>
-
-  <div class="nourish-section-title"><h3>✨ Discover something delicious</h3><button type="button" class="ghost" id="surpriseMealBtn">🎲 Surprise me!</button></div>
-  <p class="small">Find a meal by food, cuisine, meal time or preference.</p>
-  <div class="field"><label for="recipeSearch">Search recipes</label><input id="recipeSearch" type="text" placeholder="Try momo, dal, paneer, poha…"></div>
-  <div class="nourish-toolbar">
-    <div class="field"><label for="mealDate">Add the recipe to this day</label><select id="mealDate"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
-    <div class="field"><label for="mealSpice">Preferred spice level</label><select id="mealSpice"><option>Mild</option><option selected>Medium</option><option>Spicy</option></select></div>
-  </div>
-  <div class="nourish-toolbar">
-    <div class="field"><label for="mealTypeFilter">Meal</label><select id="mealTypeFilter"><option value="all">All meals</option><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snack">Snacks</option></select></div>
-    <div class="field"><label for="cuisineFilter">Cuisine</label><select id="cuisineFilter"><option value="all">Indian & Nepali</option><option value="Indian">Indian</option><option value="Nepali">Nepali</option><option value="My own">My own recipes</option></select></div>
-    <div class="field"><label for="foodFilter">Food choice</label><select id="foodFilter"><option value="all">Vegetarian & non-vegetarian</option><option value="Vegetarian">Vegetarian</option><option value="Non-vegetarian">Non-vegetarian</option></select></div>
-    <div class="field"><label for="styleFilter">Meal style</label><select id="styleFilter"><option value="all">All styles</option><option value="balanced">Balanced everyday</option><option value="high-protein">High-protein</option></select></div>
-  </div>
-  <p class="nourish-filter-note" id="recipeResultCount" aria-live="polite">Browse the recipe collection.</p>
-  <div id="recipeGrid" class="recipe-grid"></div>
-
-  <div id="recipeDetail" class="recipe-detail" hidden></div>
-
-  <div class="panel" style="margin:14px 0;box-shadow:none;background:#fff7fb">
-    <h3>🍽️ Build your own recipe</h3>
-    <p class="small">Add any dish you love, upload your own food photo, write the ingredients and cooking steps, then save it to your personal recipe collection.</p>
-    <div class="field"><label for="customMeal">Recipe name</label><input id="customMeal" type="text" maxlength="80" placeholder="e.g. homemade chicken momo"></div>
-    <div class="field">
-      <label for="customRecipePhoto">Add your food photo (optional)</label>
-      <input id="customRecipePhoto" type="file" accept="image/*">
-      <img id="customRecipePhotoPreview" class="custom-photo-preview" alt="Preview of your recipe photo">
-      <button type="button" class="ghost" id="removeCustomRecipePhoto" style="display:none;margin-top:8px">Remove photo ×</button>
-      <p class="small">Choose a photo from your computer or phone. Use Remove photo to clear it before saving, or choose another photo to replace it.</p>
-    </div>
-    <div class="nourish-toolbar">
-      <div class="field"><label for="customMealCuisine">Cuisine</label><select id="customMealCuisine"><option>My own</option><option>Indian</option><option>Nepali</option><option>Other</option></select></div>
-      <div class="field"><label for="customMealType">Meal type</label><select id="customMealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div>
-      <div class="field"><label for="customMealDate">Add to day</label><select id="customMealDate"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
-      <div class="field"><label for="customMealPreference">Food choice</label><select id="customMealPreference"><option>Vegetarian</option><option>Non-vegetarian</option><option>Not specified</option></select></div>
-      <div class="field"><label for="customMealStyle">Meal style</label><select id="customMealStyle"><option value="balanced">Balanced everyday</option><option value="high-protein">High-protein</option></select></div>
-      <div class="field"><label for="customMealSpice">Spice level</label><select id="customMealSpice"><option>Mild</option><option selected>Medium</option><option>Spicy</option></select></div>
-      <div class="field"><label for="customMealPrep">Preparation time (minutes)</label><input id="customMealPrep" type="number" min="0" max="600" value="10"></div>
-      <div class="field"><label for="customMealCook">Cooking time (minutes)</label><input id="customMealCook" type="number" min="0" max="600" value="20"></div>
-      <div class="field"><label for="customMealServings">Servings</label><input id="customMealServings" type="number" min="1" max="30" value="2"></div>
-    </div>
-    <div class="field"><label for="customMealIngredients">Ingredients and quantities</label><textarea id="customMealIngredients" rows="4" placeholder="Write one ingredient per line, for example:
-250 g chicken
-1 onion
-2 tomatoes
-1 tsp cumin"></textarea><p class="small">Add quantities when you know them. Ingredients without quantities will still be saved.</p></div>
-    <div class="field"><label for="customMealSteps">Cooking instructions</label><textarea id="customMealSteps" rows="5" placeholder="Write one step per line:
-1. Prepare and chop the ingredients.
-2. Heat oil and cook the onion.
-3. Add spices and the main ingredients.
-4. Cook thoroughly and serve."></textarea></div>
-    <div class="field"><label for="customMealNotes">Your notes or substitutions (optional)</label><textarea id="customMealNotes" rows="2" placeholder="e.g. Use tofu instead of chicken, or reduce the chilli."></textarea></div>
-    <div class="custom-recipe-hint">💗 Your own recipes and photos are stored in this browser on this device for now. They are not uploaded to an online account or shared with other users.</div>
-    <button type="button" id="saveCustomRecipeBtn">Save my recipe & add to meal plan 💗</button>
-    <p class="small" id="customMealMessage" aria-live="polite"></p>
-  </div>
-
-  <div class="panel" style="margin:14px 0;box-shadow:none">
-    <div class="nourish-section-title"><h3>📅 My weekly meal plan</h3><span class="badge">Flexible</span></div>
-    <p class="small">Add breakfast, lunch, dinner and snacks for any day. Swap or remove meals whenever you like.</p>
-    <div id="mealPlanList"><p class="small">Your chosen meals will appear here.</p></div>
-  </div>
-
-  <div class="panel" style="margin:14px 0;box-shadow:none;background:#fff7fb">
-    <h3>🛒 Smart weekly shopping list</h3>
-    <p class="small">Ingredients are collected from your planned recipes. Repeated ingredients are combined. You can tick off items while shopping or add your own.</p>
-    <div class="field"><label for="shoppingItemInput">Add an extra shopping item</label><input id="shoppingItemInput" type="text" placeholder="e.g. olive oil"></div>
-    <button type="button" class="secondary" onclick="addManualShoppingItem()">+ Add to shopping list</button>
-    <div id="shoppingList" style="margin-top:12px"><p class="small">Add recipes to your weekly plan to build your shopping list.</p></div>
-  </div>
-
-  <div class="panel" style="margin:14px 0;box-shadow:none">
-    <div class="nourish-section-title"><h3>🥕 What's in my kitchen?</h3><span class="badge">Reduce waste</span></div>
-    <p class="small">Add ingredients you already have. Bloomzy will suggest meals you can make now or with only a couple of extra ingredients.</p>
-    <div class="nourish-two-col">
-      <div class="field"><label for="pantryIngredient">Ingredient</label><input id="pantryIngredient" type="text" placeholder="e.g. tomatoes"></div>
-      <div class="field"><label for="pantryExpiry">Use-by date (optional)</label><input id="pantryExpiry" type="date"></div>
-    </div>
-    <button type="button" onclick="addPantryIngredient()">+ Add to my kitchen</button>
-    <div id="pantryList" style="margin:10px 0"><p class="small">Your kitchen ingredients will appear here.</p></div>
-    <h3>🌼 Meals from your kitchen</h3>
-    <div id="kitchenSuggestions"><p class="small">Add a few ingredients to see matching recipes.</p></div>
-  </div>
-
-  <div class="panel" style="margin:14px 0;box-shadow:none;background:#fff7fb">
-    <h3>💗 Your Nourish favourites</h3>
-    <div id="favoriteRecipes"><p class="small">Tap the heart on any recipe to save it here.</p></div>
-  </div>
-
-  <p class="footer-note">Nutrition values are approximate estimates per serving and will vary with ingredients, brands and portion sizes. Recipes are examples, not personalised medical or dietary advice. Adjust spices and ingredients to your needs. Recipe photos are credited to their creators below each image source; images are from Wikimedia Commons under CC BY-SA 4.0.</p>
-  <p class="photo-credit">Photo credits: Nepali dal-bhat-tarkari — Subhashish Panigrahi; momo — Gaurav Dhwaj Khadka; poha — Sushant.raj0; paneer curry — ৰুণুমী বৰ্মন কলিতা; chicken curry with rice — Gaurav Dhwaj Khadka; vegetable biryani — Rashid Jorvee. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. See each original photo: <a href="https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg" target="_blank" rel="noopener">dal bhat</a> · <a href="https://commons.wikimedia.org/wiki/File:Momo_2.jpg" target="_blank" rel="noopener">momo</a> · <a href="https://commons.wikimedia.org/wiki/File:Poha_and_toast.jpg" target="_blank" rel="noopener">poha</a> · <a href="https://commons.wikimedia.org/wiki/File:Paneer_Curry_Recipe.jpg" target="_blank" rel="noopener">paneer</a> · <a href="https://commons.wikimedia.org/wiki/File:Chicken_Curry_with_Rice.jpg" target="_blank" rel="noopener">chicken curry</a> · <a href="https://commons.wikimedia.org/wiki/File:Veg-Biryani.jpg" target="_blank" rel="noopener">vegetable biryani</a>.</p>
-</div>
-</section>
-
-<section id="habits">
-<h2>🌷 Today's Habits</h2>
-<div class="habits panel" style="margin:0">
-  <div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my personal step goal</label></div>
-  <div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink enough water for me</label></div>
-  <div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div>
-  <div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div>
-  <div class="habit"><input type="checkbox" id="h5"><label for="h5">Make time for rest</label></div>
-  <p class="small" id="habitProgress">0 of 5 habits completed</p>
-</div>
-</section>
-
-<section id="progress">
-<h2>💗 My Progress</h2>
-<div class="tracker">
-  <h3>⚖️ My Weight Journey</h3><p class="small">Record weight in kilograms. Daily changes are normal; look at longer-term patterns and how you feel too.</p>
-  <div class="field"><label for="startWeight">Starting weight (kg)</label><input id="startWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 68"></div>
-  <div class="field"><label for="goalWeight">Goal weight (kg)</label><input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 58"></div>
-  <button type="button" onclick="saveWeightProfile()">Save my goals</button><p class="small" id="profileMessage" aria-live="polite"></p>
-  <div class="field"><label for="currentWeight">Today's weight (kg)</label><input id="currentWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 67.5"></div>
-  <button type="button" onclick="saveWeight()">Save today's weight</button><p class="small" id="weightMessage" aria-live="polite"></p>
-  <div class="stats"><div class="stat"><span class="small">Starting</span><strong id="statStart">—</strong></div><div class="stat"><span class="small">Latest</span><strong id="statCurrent">—</strong></div><div class="stat"><span class="small">Goal</span><strong id="statGoal">—</strong></div><div class="stat"><span class="small">Change</span><strong id="statChange">—</strong></div></div>
-  <p id="weightEncouragement" class="small">Every entry is a little step in your journey. 💗</p>
-  <h3>📈 Recent weight entries</h3><div id="weightChart" class="chart"></div><div id="weightHistory"></div>
-</div>
-<div class="tracker">
-  <h3>📏 Body Measurements</h3><p class="small">Record measurements in centimetres every 2–4 weeks if you'd like.</p>
-  <div class="field"><label for="waist">Waist (cm)</label><input id="waist" type="number" min="1" max="300" step="0.1"></div>
-  <div class="field"><label for="hips">Hips (cm)</label><input id="hips" type="number" min="1" max="300" step="0.1"></div>
-  <div class="field"><label for="thigh">Thigh (cm)</label><input id="thigh" type="number" min="1" max="200" step="0.1"></div>
-  <div class="field"><label for="chest">Bust / chest (cm)</label><input id="chest" type="number" min="1" max="300" step="0.1"></div>
-  <button type="button" onclick="saveMeasurements()">Save measurements</button><p id="measurementMessage" class="small" aria-live="polite"></p>
-  <div id="latestMeasurements"></div><div id="measurementHistory"></div>
-</div>
-</section>
-
-<section id="garden" class="garden-section">
-  <div class="garden-header"><div style="font-size:38px">🦋🌸</div><h2>My Happy Little Garden</h2><p>Every little healthy habit helps your garden grow. Collect flowers, welcome butterflies and create your happy place!</p><div class="garden-points">🌷 <span id="bloomPointBalance">0</span> Bloom Points</div></div>
-  <div class="garden-panel panel">
-    <h3>🌼 Your garden</h3><p class="small">Choose a style and make this garden your own.</p>
-    <select id="gardenTheme" class="garden-select" aria-label="Choose garden style"><option value="mixed">🌷 Mixed garden</option><option value="pink">🌸 Pink fairy garden</option><option value="natural">🌿 Natural flower garden</option><option value="magical">✨ Magical garden</option></select>
-    <div id="gardenCanvas" class="garden-canvas" data-theme="mixed">🌱 🌷 🌼 🌸 🦋</div>
-    <div class="garden-inventory"><div>🌸<strong id="gardenFlowerCount">3</strong><span class="small">Flowers</span></div><div>🦋<strong id="gardenButterflyCount">1</strong><span class="small">Butterflies</span></div><div>⛲<strong id="gardenFountainCount">0</strong><span class="small">Fountains</span></div></div>
-    <div id="gardenMessage" class="message" aria-live="polite">Edha says: Your garden is a special place. Let it grow at your own pace! 💗</div>
-  </div>
-  <div class="garden-panel panel"><h3>🎁 Earn Bloom Points</h3><div class="history-item"><span>Confirmed workout</span><strong>+20</strong></div><div class="history-item"><span>Confirmed recovery activity</span><strong>+10</strong></div><div class="history-item"><span>All five daily habits</span><strong>+10</strong></div><div class="history-item"><span>Five glasses of water</span><strong>+10</strong></div><div class="history-item"><span>Reach personal step goal</span><strong>+15</strong></div><p class="small">Points are awarded once per activity per day. They are based on the user's confirmation and are not independently verified. Missed days never remove points.</p></div>
-  <div class="garden-panel panel"><h3>🛍️ Garden Shop</h3><p class="small">Spend Bloom Points to decorate your garden.</p><div class="garden-shop-grid">
-    <div class="garden-shop-item"><div class="emoji">🌷</div><strong>Flower</strong><p>30 points</p><button type="button" onclick="buyGardenItem('flowers',30)">Collect</button></div>
-    <div class="garden-shop-item"><div class="emoji">🦋</div><strong>Butterfly</strong><p>75 points</p><button type="button" onclick="buyGardenItem('butterflies',75)">Collect</button></div>
-    <div class="garden-shop-item"><div class="emoji">⛲</div><strong>Fountain</strong><p>120 points</p><button type="button" onclick="buyGardenItem('fountains',120)">Collect</button></div>
-  </div></div>
-</section>
-<p class="footer-note">Bloomzy currently stores personal entries, custom recipes and uploaded recipe photos in this browser on this device. It does not yet have private online accounts, cross-device syncing, automatic Apple Health connection, or server backups. Do not enter sensitive information on a shared device.</p>
-
-<nav class="nav" aria-label="Main navigation">
-<a href="#home" data-screen="home"><span>🏠</span>Home</a><a href="#move" data-screen="move"><span>🏋️</span>Move</a><a href="#nourish" data-screen="nourish"><span>🥗</span>Nourish</a><a href="#habits" data-screen="habits"><span>🌷</span>Habits</a><a href="#progress" data-screen="progress"><span>💗</span>Progress</a><a href="#garden" data-screen="garden"><span>🦋</span>Garden</a></nav>
 </main>
-<nav class="nav"><a href="#home"><span>🏠</span>Home</a><a href="#move"><span>🏋️</span>Move</a><a href="#nourish"><span>🥗</span>Nourish</a><a href="#progress"><span>💗</span>Progress</a><a href="#garden"><span>🦋</span>Garden</a></nav>
-
+<nav class="nav" id="bloomzy-nav" aria-label="Main navigation">
+ <a href="#home" data-screen="home"><span>🏠</span>Home</a><a href="#move" data-screen="move"><span>🏋️</span>Move</a><a href="#nourish" data-screen="nourish"><span>🥗</span>Nourish</a><a href="#habits" data-screen="habits"><span>🌷</span>Habits</a><a href="#progress" data-screen="progress"><span>💗</span>Progress</a><a href="#garden" data-screen="garden"><span>🦋</span>Garden</a>
+</nav>
 <script>
 "use strict";
-
-// Shared helpers and date keys
-function getTodayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function readSaved(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v);}catch(e){return fallback;}}
-const todayKey=getTodayKey();
-function getWeekKey(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-const weekKey=getWeekKey();
-
-// Edha messages
-const edhaMessages=["You don't have to bloom overnight. Every little step helps you grow. 💗","Be proud of yourself for showing up today. 🌸","Your journey is yours. Take it one step at a time. 🦋","Rest is productive too. Give yourself kindness today. 💕","Small steps can lead to beautiful changes. 🌷","You are stronger than you think. Keep blooming! ✨","Today is another chance to care for yourself. 💗"];
-document.getElementById("dailyMessage").textContent=edhaMessages[Math.floor(Date.now()/86400000)%edhaMessages.length];
-
-// Bloom Points: one reward per activity per day.
-const POINTS_KEY="bloomzy-bloom-points";
-function getPoints(){const n=Number(localStorage.getItem(POINTS_KEY)||0);return Number.isFinite(n)&&n>=0?n:0;}
-function renderPoints(){const el=document.getElementById("bloomPointBalance");if(el)el.textContent=getPoints();}
-function awardPoints(action,amount,message){const key="bloomzy-awarded-"+todayKey+"-"+action;if(localStorage.getItem(key))return false;localStorage.setItem(key,"yes");localStorage.setItem(POINTS_KEY,String(getPoints()+amount));const msg=document.getElementById("gardenMessage");if(msg)msg.textContent=message+" You earned "+amount+" Bloom Points! 🌸";renderPoints();return true;}
-window.bloomzyAwardPoints=awardPoints;
-
-// Water tracker; retain the existing Bloomzy key and use 250 ml per glass.
-const waterKey="bloomzy-water-"+todayKey;let glasses=Math.max(0,Number(localStorage.getItem(waterKey)||0));let previousGlasses=null;
-const WATER_GLASS_ML=250;
-function renderWater(){
-  const ml=glasses*WATER_GLASS_ML;
-  document.getElementById("water").textContent=glasses+(glasses===1?" glass":" glasses");
-  document.getElementById("waterVolume").textContent=ml.toLocaleString()+" ml · "+(ml/1000).toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+" L";
-  document.getElementById("undoWaterBtn").disabled=previousGlasses===null;
-}
-function saveWaterChange(){localStorage.setItem(waterKey,String(glasses));renderWater();if(glasses>=5)awardPoints("water-goal",10,"You've reached five glasses of water today!");}
-function addWater(){previousGlasses=glasses;glasses++;saveWaterChange();}
-function removeWater(){if(glasses<=0)return;previousGlasses=glasses;glasses--;saveWaterChange();}
-function undoWater(){if(previousGlasses===null)return;glasses=previousGlasses;previousGlasses=null;localStorage.setItem(waterKey,String(glasses));renderWater();}
-window.addWater=addWater;window.removeWater=removeWater;window.undoWater=undoWater;renderWater();
-
-// Habits; retain previous daily storage key.
-const habitBoxes=[...document.querySelectorAll(".habit input")];const savedHabits=readSaved("bloomzy-habits-"+todayKey,null);if(Array.isArray(savedHabits))habitBoxes.forEach((b,i)=>b.checked=savedHabits[i]===true);
-function updateHabits(){const count=habitBoxes.filter(b=>b.checked).length;document.getElementById("habitProgress").textContent=count+" of 5 habits completed";localStorage.setItem("bloomzy-habits-"+todayKey,JSON.stringify(habitBoxes.map(b=>b.checked)));if(count===5)awardPoints("all-habits",10,"You completed all your daily habits!");}
-habitBoxes.forEach(b=>b.addEventListener("change",updateHabits));updateHabits();
-
-// Step tracker (manual entry until a supported Health connection is added).
-const stepKey="bloomzy-steps-"+todayKey;const stepGoalKey="bloomzy-step-goal";let stepGoal=Number(localStorage.getItem(stepGoalKey)||10000);let steps=Number(localStorage.getItem(stepKey)||0);
-function renderSteps(){document.getElementById("stepGoal").value=[3000,5000,8000,10000,12000].includes(stepGoal)?String(stepGoal):"custom";document.getElementById("customGoalWrap").classList.toggle("hidden",[3000,5000,8000,10000,12000].includes(stepGoal));document.getElementById("customStepGoal").value=[3000,5000,8000,10000,12000].includes(stepGoal)?"":String(stepGoal);document.getElementById("stepCount").textContent=steps.toLocaleString();document.getElementById("stepGoalText").textContent=stepGoal.toLocaleString();document.getElementById("homeSteps").textContent=steps.toLocaleString()+" / "+stepGoal.toLocaleString()+" steps";document.getElementById("stepProgressBar").style.width=Math.min(100,steps/stepGoal*100)+"%";}
-document.getElementById("stepGoal").addEventListener("change",function(){const v=this.value;document.getElementById("customGoalWrap").classList.toggle("hidden",v!=="custom");if(v!=="custom"){stepGoal=Number(v);localStorage.setItem(stepGoalKey,String(stepGoal));renderSteps();}});
-function saveSteps(){let goal=stepGoal;if(document.getElementById("stepGoal").value==="custom")goal=Number(document.getElementById("customStepGoal").value);const newSteps=Number(document.getElementById("stepInput").value);if(!Number.isInteger(goal)||goal<1||goal>100000){document.getElementById("stepMessage").textContent="Please enter a valid daily step goal.";return;}if(!Number.isInteger(newSteps)||newSteps<0||newSteps>200000){document.getElementById("stepMessage").textContent="Please enter a valid step count.";return;}stepGoal=goal;steps=newSteps;localStorage.setItem(stepGoalKey,String(stepGoal));localStorage.setItem(stepKey,String(steps));document.getElementById("stepInput").value="";document.getElementById("stepMessage").textContent=steps>=stepGoal?"You reached your personal step goal. Wonderful! 🌷":"Your steps have been saved. Every step counts! 💗";renderSteps();if(steps>=stepGoal)awardPoints("steps-goal",15,"You reached your personal step goal!");}
-window.saveSteps=saveSteps;renderSteps();
-
-// Workout schedule: default four days, user may select any number of days.
-const days=[{id:"mon",name:"Monday"},{id:"tue",name:"Tuesday"},{id:"wed",name:"Wednesday"},{id:"thu",name:"Thursday"},{id:"fri",name:"Friday"},{id:"sat",name:"Saturday"},{id:"sun",name:"Sunday"}];
-const scheduleKey="bloomzy-selected-workout-days";let selectedDays=readSaved(scheduleKey,["mon","tue","thu","sat"]);if(!Array.isArray(selectedDays))selectedDays=["mon","tue","thu","sat"];
-const workoutWeekKey="bloomzy-workouts-"+weekKey;let workoutRecords=readSaved(workoutWeekKey,{});if(!workoutRecords||typeof workoutRecords!=="object")workoutRecords={};
-const exerciseCheckKey="bloomzy-exercise-checks-"+weekKey;let exerciseChecks=readSaved(exerciseCheckKey,{});if(!exerciseChecks||typeof exerciseChecks!=="object")exerciseChecks={};
-const workoutWeightKey="bloomzy-exercise-weights";let exerciseWeights=readSaved(workoutWeightKey,{});if(!exerciseWeights||typeof exerciseWeights!=="object")exerciseWeights={};
-let activeDay=({0:"sun",1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat"})[new Date().getDay()];
-const templates=[
- {name:"Legs & Glutes",tag:"Strength · Lower body",warmup:"Warm up with 5–10 minutes of easy walking.",alternative:"Home option: chair squats, glute bridges and supported calf raises.",exercises:[
-  {name:"Leg press",sets:"2 sets × 10–12 reps · Rest 90 seconds",desc:"Push through your feet. Keep knees in line with toes and do not lock them.",weight:true,video:"beginner leg press machine proper form"},
-  {name:"Seated leg curl",sets:"2 sets × 10–12 reps · Rest 60–90 seconds",desc:"Curl the pad towards you slowly. Control the return.",weight:true,video:"beginner seated leg curl machine how to"},
-  {name:"Glute bridge",sets:"2 sets × 12 reps · Rest 60 seconds",desc:"Lift your hips gently and avoid arching your lower back.",video:"beginner glute bridge exercise proper form"},
-  {name:"Calf raises",sets:"2 sets × 12 reps · Rest 45–60 seconds",desc:"Rise onto your toes, pause and lower slowly.",video:"beginner standing calf raises proper form"}]},
- {name:"Back, Arms & Core",tag:"Strength · Upper body",warmup:"Warm up with 5 minutes of easy walking.",alternative:"Home option: resistance-band rows, wall push-ups and bird dogs.",exercises:[
-  {name:"Lat pulldown",sets:"2 sets × 10–12 reps · Rest 60–90 seconds",desc:"Pull towards your upper chest and keep shoulders relaxed.",weight:true,video:"beginner lat pulldown proper form"},
-  {name:"Seated cable row",sets:"2 sets × 10–12 reps · Rest 60–90 seconds",desc:"Pull towards your waist with your back steady.",weight:true,video:"beginner seated cable row proper form"},
-  {name:"Dumbbell bicep curl",sets:"2 sets × 10 reps · Rest 60 seconds",desc:"Keep elbows near your sides. Record the weight of each dumbbell.",weight:true,video:"beginner dumbbell bicep curl proper form"},
-  {name:"Bird dog",sets:"2 sets × 8 reps per side · Rest 45 seconds",desc:"Extend opposite arm and leg without twisting your body.",video:"beginner bird dog core exercise proper form"}]},
- {name:"Cardio & Full Body",tag:"Fitness · Full body",warmup:"Warm up with 5 minutes of comfortable walking.",alternative:"Home option: marching in place, chair squats, wall push-ups and dead bugs.",exercises:[
-  {name:"Treadmill or outdoor walk",sets:"10–15 minutes · Comfortable pace",desc:"Choose a pace where you can still speak comfortably.",video:"beginner treadmill walking workout"},
-  {name:"Goblet squat",sets:"2 sets × 8–10 reps · Rest 60–90 seconds",desc:"Hold a light weight close to your chest. Use a comfortable depth.",weight:true,video:"beginner goblet squat proper form"},
-  {name:"Dumbbell shoulder press",sets:"2 sets × 10 reps · Rest 60 seconds",desc:"Use light weights and a comfortable range of motion.",weight:true,video:"beginner dumbbell shoulder press proper form"},
-  {name:"Dead bug",sets:"2 sets × 8 reps per side · Rest 45 seconds",desc:"Move opposite arm and leg slowly while keeping your back comfortable.",video:"beginner dead bug core exercise proper form"}]},
- {name:"Legs, Glutes & Strength",tag:"Strength · Lower body",warmup:"Warm up with 5–10 minutes of easy walking.",alternative:"Home option: chair squats, hip hinges, supported step-ups and glute bridges.",exercises:[
-  {name:"Leg extension machine",sets:"2 sets × 10–12 reps · Rest 60 seconds",desc:"Extend your legs smoothly without snapping your knees straight.",weight:true,video:"beginner leg extension machine proper form"},
-  {name:"Dumbbell Romanian deadlift",sets:"2 sets × 10 reps · Rest 90 seconds",desc:"Keep a soft knee bend, push hips back and keep weights close to your legs.",weight:true,video:"beginner dumbbell Romanian deadlift proper form"},
-  {name:"Supported step-ups",sets:"2 sets × 8 reps per leg · Rest 60 seconds",desc:"Use a low, stable step and hold support if needed.",video:"beginner supported step ups exercise proper form"},
-  {name:"Hip abduction machine",sets:"2 sets × 12 reps · Rest 60 seconds",desc:"Move your knees outward slowly and return with control.",weight:true,video:"beginner hip abduction machine proper form"}]}
-];
-const recoveryPlan={name:"Gentle Recovery & Reset",tag:"Recovery day",warmup:"Rest is part of getting stronger. Choose gentle movement or full rest based on how you feel.",alternative:"You do not need to complete every activity. A full rest day is a healthy choice.",exercises:[
- {name:"Comfortable walk (optional)",sets:"10–20 minutes · Easy pace",desc:"Walk somewhere you enjoy. You should be able to talk comfortably."},
- {name:"Gentle mobility (optional)",sets:"3–5 minutes",desc:"Try shoulder rolls, ankle circles and comfortable stretches. Never force a stretch."},
- {name:"Rest and reset",sets:"Take the time you need",desc:"Relax, hydrate and prepare for the week. Rest is part of your plan."}
-]};
-function buildScheduleChoices(){const wrap=document.getElementById("scheduleChoices");wrap.innerHTML="";days.forEach(d=>{const label=document.createElement("label");label.className="checkbox-line";const cb=document.createElement("input");cb.type="checkbox";cb.value=d.id;cb.checked=selectedDays.includes(d.id);const span=document.createElement("span");span.textContent=d.name;label.append(cb,span);wrap.append(label);});}
-function saveSchedule(){const chosen=[...document.querySelectorAll("#scheduleChoices input:checked")].map(x=>x.value);selectedDays=chosen;localStorage.setItem(scheduleKey,JSON.stringify(selectedDays));document.getElementById("scheduleMessage").textContent=chosen.length?"Your workout days have been saved. You can choose more or fewer whenever you like. 🌷":"You've selected no workout days. Your week can be a rest week too. 💗";renderDayGrid();updateWorkoutCount();showWorkoutDay(activeDay);}
-document.getElementById("saveScheduleBtn").addEventListener("click",saveSchedule);buildScheduleChoices();
-function getPlanForDay(day){if(!selectedDays.includes(day))return {...recoveryPlan,recovery:true};const ordered=days.map(x=>x.id).filter(x=>selectedDays.includes(x));const index=ordered.indexOf(day);return {...templates[index%templates.length],recovery:false};}
-function renderDayGrid(){const wrap=document.getElementById("dayGrid");wrap.innerHTML="";days.forEach(d=>{const plan=getPlanForDay(d.id);const b=document.createElement("button");b.type="button";b.className="day-card"+(d.id===activeDay?" active":"")+(d.id===activeDay?"":"");b.dataset.day=d.id;b.innerHTML='<span class="day-name">'+d.name.slice(0,3)+'</span><span class="day-type">'+(plan.recovery?"Recovery":plan.name.split(" ")[0])+'</span>';if(d.id===activeDay)b.classList.add("active");if(d.id===({0:"sun",1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat"})[new Date().getDay()])b.classList.add("today");if(workoutRecords[d.id]===true)b.classList.add("completed");b.addEventListener("click",()=>showWorkoutDay(d.id));wrap.append(b);});}
-function showWorkoutDay(day){activeDay=day;const plan=getPlanForDay(day);document.getElementById("dayPrompt").textContent=days.find(x=>x.id===day).name+" plan selected.";renderDayGrid();const completed=workoutRecords[day]===true;let html='<div class="workout-day"><div class="row"><h3>'+days.find(x=>x.id===day).name+' – '+plan.name+'</h3><span class="workout-tag">'+plan.tag+'</span></div><p class="small">'+plan.warmup+'</p>';plan.exercises.forEach((ex,i)=>{const checked=exerciseChecks[day]?.[i]===true;const wid="weight-"+day+"-"+(i+1);html+='<div class="exercise"><strong>'+(i+1)+'. '+ex.name+'</strong><p>'+ex.sets+'</p><p class="small">'+ex.desc+'</p>';if(ex.video)html+='<a class="exercise-video" href="https://www.youtube.com/results?search_query='+encodeURIComponent(ex.video)+'" target="_blank" rel="noopener">▶ Watch demonstration</a>';if(ex.weight)html+='<label>Weight used (kg): <input type="number" min="0" max="1000" step="0.5" data-weight-id="'+wid+'" value="'+(exerciseWeights[wid]??"")+'" placeholder="kg"></label>';html+='<label><input type="checkbox" class="task-check" data-task-index="'+i+'" '+(checked?"checked ":"")+(completed?"disabled":"")+'> I completed this exercise</label></div>';});html+='<div class="workout-note"><strong>🌷 Alternative:</strong> '+plan.alternative+'</div>';html+='<button type="button" id="finishPlanBtn" '+(completed?"disabled":"")+' onclick="finishPlan(\''+day+'\')">'+(completed?(plan.recovery?"Recovery completed ✓":"Workout completed ✓"):(plan.recovery?"Confirm recovery 🌿":"Finish workout 🌸"))+'</button><p id="finishPlanMessage" class="small" aria-live="polite">'+(completed?"This plan has already been marked complete. 💗":"Tick each activity you completed, then confirm. You can leave any activity unticked if you did not do it.")+'</p></div>';document.getElementById("workoutPlan").innerHTML=html;document.querySelectorAll(".task-check").forEach(cb=>cb.addEventListener("change",()=>{exerciseChecks[day]=exerciseChecks[day]||[];exerciseChecks[day][Number(cb.dataset.taskIndex)]=cb.checked;localStorage.setItem(exerciseCheckKey,JSON.stringify(exerciseChecks));const btn=document.getElementById("finishPlanBtn");const all=plan.exercises.every((x,i)=>exerciseChecks[day]?.[i]===true);if(btn)btn.disabled=!all||completed;}));document.querySelectorAll("[data-weight-id]").forEach(input=>input.addEventListener("change",()=>{const v=input.value.trim();if(v==="")delete exerciseWeights[input.dataset.weightId];else if(Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1000)exerciseWeights[input.dataset.weightId]=Number(v);localStorage.setItem(workoutWeightKey,JSON.stringify(exerciseWeights));renderWorkoutHistory();}));const all=plan.exercises.every((x,i)=>exerciseChecks[day]?.[i]===true);const btn=document.getElementById("finishPlanBtn");if(btn)btn.disabled=completed||!all;}
-function finishPlan(day){if(workoutRecords[day]===true)return;const plan=getPlanForDay(day);const all=plan.exercises.every((x,i)=>exerciseChecks[day]?.[i]===true);if(!all){alert("Please tick each activity you completed before confirming.");return;}const label=plan.recovery?"recovery activities":"workout exercises";if(!confirm("Have you completed the "+label+" you ticked for today?"))return;workoutRecords[day]=true;localStorage.setItem(workoutWeekKey,JSON.stringify(workoutRecords));updateWorkoutCount();const points=plan.recovery?10:20;awardPoints(day,points,plan.recovery?"Lovely job taking care of yourself!":"Wonderful work completing your workout!");showWorkoutDay(day);}
-window.finishPlan=finishPlan;
-function updateWorkoutCount(){const workoutCount=selectedDays.filter(d=>workoutRecords[d]===true).length;const recoveryCount=days.filter(d=>!selectedDays.includes(d.id)&&workoutRecords[d.id]===true).length;document.getElementById("workoutCount").textContent=workoutCount+" / "+selectedDays.length;document.getElementById("recoveryCount").textContent=String(recoveryCount);document.getElementById("workoutProgress").textContent=workoutCount+" of "+selectedDays.length+" selected workout days completed. Recovery days are flexible too. 💗";}
-function renderWorkoutHistory(){const el=document.getElementById("workoutHistory");el.innerHTML="";let found=false;Object.keys(exerciseWeights).sort().forEach(k=>{const value=exerciseWeights[k];if(value===undefined)return;found=true;const row=document.createElement("div");row.className="history-item";const name=document.createElement("span");name.textContent=k.replace("weight-","").replaceAll("-"," ");const val=document.createElement("strong");val.textContent=value+" kg";row.append(name,val);el.append(row);});if(!found)el.innerHTML='<p class="small">No exercise weights saved yet.</p>';}
-function saveWorkoutWeights(){localStorage.setItem(workoutWeightKey,JSON.stringify(exerciseWeights));document.getElementById("workoutMessage").textContent="Your exercise weights have been saved! 💗";renderWorkoutHistory();}
-renderDayGrid();showWorkoutDay(activeDay);updateWorkoutCount();renderWorkoutHistory();
-
-// BLOOMZY NOURISH: recipes, weekly meals, kitchen pantry and smart shopping list.
-// Keep the existing meal-plan key so previously saved meal names remain visible.
-const mealPlanKey="bloomzy-meal-plan";
-let mealPlan=readSaved(mealPlanKey,[]);
-if(!Array.isArray(mealPlan))mealPlan=[];
-const pantryKey="bloomzy-nourish-pantry";
-const shoppingManualKey="bloomzy-nourish-shopping-manual";
-const shoppingChecksKey="bloomzy-nourish-shopping-checks";
-const favoritesKey="bloomzy-nourish-favorites";
-const customRecipesKey="bloomzy-nourish-custom-recipes";
-let customRecipes=readSaved(customRecipesKey,[]);if(!Array.isArray(customRecipes))customRecipes=[];
-let selectedCustomPhoto="";
-let customPhotoPreviewUrl="";
-function clearCustomRecipePhoto(showMessage=true){
-  const input=document.getElementById("customRecipePhoto");
-  const preview=document.getElementById("customRecipePhotoPreview");
-  const removeButton=document.getElementById("removeCustomRecipePhoto");
-  input.value="";
-  selectedCustomPhoto="";
-  preview.removeAttribute("src");
-  preview.style.display="none";
-  removeButton.style.display="none";
-  if(customPhotoPreviewUrl){URL.revokeObjectURL(customPhotoPreviewUrl);customPhotoPreviewUrl="";}
-  if(showMessage){document.getElementById("customMealMessage").textContent="Photo removed. You can choose another one or save without a photo. 🌷";}
-}
-let pantryItems=readSaved(pantryKey,[]);if(!Array.isArray(pantryItems))pantryItems=[];
-let manualShopping=readSaved(shoppingManualKey,[]);if(!Array.isArray(manualShopping))manualShopping=[];
-let shoppingChecks=readSaved(shoppingChecksKey,{});if(!shoppingChecks||typeof shoppingChecks!=="object")shoppingChecks={};
-let favoriteIds=readSaved(favoritesKey,[]);if(!Array.isArray(favoriteIds))favoriteIds=[];
-
-const I=(name,qty,unit,category,swap="")=>({name,qty,unit,category,swap});
-const img={
-  dal:"https://upload.wikimedia.org/wikipedia/commons/6/60/Nepali_dal-bhat-tarkari.jpg",
-  momo:"https://upload.wikimedia.org/wikipedia/commons/d/d2/Momo_2.jpg",
-  poha:"https://upload.wikimedia.org/wikipedia/commons/4/47/Poha_and_toast.jpg",
-  paneer:"https://upload.wikimedia.org/wikipedia/commons/7/75/Paneer_Curry_Recipe.jpg",
-  chicken:"https://upload.wikimedia.org/wikipedia/commons/b/b3/Chicken_Curry_with_Rice.jpg",
-  biryani:"https://upload.wikimedia.org/wikipedia/commons/1/18/Veg-Biryani.jpg"
-};
-const recipes=[
- {id:"poha",name:"Vegetable Poha",cuisine:"Indian",meal:"Breakfast",kind:"Vegetarian",style:"balanced",emoji:"🍋",image:img.poha,prep:10,cook:12,kcal:290,protein:7,desc:"Light, lemony flattened rice with peas, peanuts and curry leaves.",ingredients:[I("Flattened rice (poha)",160,"g","Pantry"),I("Onion",100,"g","Produce"),I("Peas",60,"g","Produce"),I("Peanuts",25,"g","Pantry","Use roasted chana for a peanut-free crunch."),I("Lemon",1,"piece","Produce"),I("Curry leaves",8,"leaves","Produce"),I("Mustard seeds",1,"tsp","Pantry"),I("Turmeric",0.5,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Rinse the poha briefly in a sieve and let it soften for 5 minutes.","Heat oil, add mustard seeds and curry leaves, then cook the onion until soft.","Add peas and turmeric; cook until the peas are tender.","Fold in the poha and peanuts. Warm gently for 2–3 minutes.","Finish with lemon juice and serve warm."],budget:"Use frozen peas and a little extra lemon; no special garnish is needed."},
- {id:"besan-chilla",name:"Besan Chilla",cuisine:"Indian",meal:"Breakfast",kind:"Vegetarian",style:"high-protein",emoji:"🥞",prep:8,cook:12,kcal:310,protein:17,desc:"Savoury chickpea-flour pancakes with vegetables and herbs.",ingredients:[I("Chickpea flour (besan)",120,"g","Pantry"),I("Onion",60,"g","Produce"),I("Tomato",70,"g","Produce"),I("Spinach",40,"g","Produce"),I("Cumin",0.5,"tsp","Pantry"),I("Water",180,"ml","Pantry"),I("Oil",1,"tbsp","Pantry"),I("Plain yoghurt",100,"g","Dairy")],steps:["Whisk besan, cumin and water into a pourable batter.","Stir in chopped onion, tomato and spinach; rest for 5 minutes.","Heat a lightly oiled pan and spread a small ladle of batter into a thin circle.","Cook until the edges lift, flip and cook the other side until golden.","Serve with plain yoghurt or chutney."],budget:"Use any seasonal vegetables you already have."},
- {id:"idli-sambar",name:"Idli with Sambar",cuisine:"Indian",meal:"Breakfast",kind:"Vegetarian",style:"balanced",emoji:"🥥",prep:5,cook:15,kcal:300,protein:12,desc:"Soft steamed idli served with a warming lentil and vegetable sambar.",ingredients:[I("Idli batter",300,"g","Chilled"),I("Toor dal",100,"g","Pantry"),I("Carrot",80,"g","Produce"),I("Tomato",100,"g","Produce"),I("Onion",60,"g","Produce"),I("Sambar powder",2,"tsp","Pantry"),I("Tamarind paste",1,"tsp","Pantry"),I("Oil",1,"tsp","Pantry")],steps:["Steam idli batter in greased idli moulds until set and fluffy.","Cook toor dal until soft, then mash lightly.","Simmer carrot, tomato and onion with sambar powder and tamarind.","Stir in the cooked dal and simmer until the vegetables are tender.","Serve hot sambar with warm idli."],budget:"Use seasonal vegetables such as pumpkin, courgette or green beans."},
- {id:"upma",name:"Vegetable Upma",cuisine:"Indian",meal:"Breakfast",kind:"Vegetarian",style:"balanced",emoji:"🥣",prep:8,cook:12,kcal:285,protein:8,desc:"A comforting semolina breakfast with vegetables and warming spices.",ingredients:[I("Semolina (rava)",140,"g","Pantry"),I("Onion",80,"g","Produce"),I("Carrot",70,"g","Produce"),I("Peas",50,"g","Produce"),I("Mustard seeds",1,"tsp","Pantry"),I("Cashews",20,"g","Pantry"),I("Water",350,"ml","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Dry-toast the semolina in a pan until fragrant; set aside.","Heat oil, pop mustard seeds and soften onion, carrot and peas.","Add water and a pinch of salt; bring to a gentle boil.","Slowly stir in semolina while mixing to avoid lumps.","Cover for 2 minutes, fluff and finish with cashews."],budget:"Leave out cashews or replace with a few roasted peanuts."},
- {id:"chiura-dahi",name:"Chiura, Dahi & Banana",cuisine:"Nepali",meal:"Breakfast",kind:"Vegetarian",style:"balanced",emoji:"🍌",prep:5,cook:0,kcal:320,protein:12,desc:"A quick Nepali-style bowl of beaten rice, yoghurt, banana and nuts.",ingredients:[I("Beaten rice (chiura)",80,"g","Pantry"),I("Plain yoghurt",200,"g","Dairy"),I("Banana",1,"piece","Produce"),I("Peanuts",15,"g","Pantry"),I("Cinnamon",0.25,"tsp","Pantry")],steps:["Rinse chiura very briefly if it is firm, then drain well.","Spoon yoghurt into a bowl and fold in the chiura.","Top with sliced banana and peanuts.","Add a little cinnamon and enjoy straight away."],budget:"Use seasonal fruit instead of banana if it is cheaper."},
- {id:"egg-bhurji",name:"Egg Bhurji with Roti",cuisine:"Indian",meal:"Breakfast",kind:"Non-vegetarian",style:"high-protein",emoji:"🍳",prep:8,cook:10,kcal:360,protein:22,desc:"Soft Indian spiced scrambled eggs with tomato, onion and roti.",ingredients:[I("Eggs",4,"pieces","Protein"),I("Onion",70,"g","Produce"),I("Tomato",100,"g","Produce"),I("Spinach",40,"g","Produce"),I("Whole-wheat roti",2,"pieces","Bakery"),I("Oil",1,"tsp","Pantry"),I("Cumin",0.5,"tsp","Pantry")],steps:["Whisk the eggs in a bowl.","Cook cumin and onion in a little oil until soft.","Add tomato and spinach; cook until wilted.","Pour in the eggs and stir gently until just set.","Serve with warm roti."],budget:"Use frozen spinach and any flatbread you already have."},
- {id:"dal-bhat",name:"Nepali Dal Bhat Tarkari",cuisine:"Nepali",meal:"Lunch",kind:"Vegetarian",style:"high-protein",emoji:"🍚",image:img.dal,prep:15,cook:35,kcal:480,protein:19,desc:"A classic comforting plate of rice, lentil dal and seasonal vegetable tarkari.",ingredients:[I("Rice",150,"g","Pantry"),I("Red or yellow lentils",120,"g","Pantry"),I("Potato",150,"g","Produce"),I("Cauliflower",150,"g","Produce"),I("Spinach",80,"g","Produce"),I("Onion",80,"g","Produce"),I("Tomato",100,"g","Produce"),I("Garlic",2,"cloves","Produce"),I("Turmeric",1,"tsp","Pantry"),I("Cumin seeds",1,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Rinse rice and cook with water until tender.","Rinse lentils; simmer with turmeric and water until soft. Season with salt.","Heat oil, cumin, onion and garlic in a second pan.","Add potato, cauliflower and tomato with a splash of water; cover and cook until tender.","Stir in spinach until wilted. Serve rice, dal and tarkari together."],budget:"Use whichever seasonal vegetables are affordable; cabbage, carrots or green beans work well."},
- {id:"rajma",name:"Rajma Chawal",cuisine:"Indian",meal:"Lunch",kind:"Vegetarian",style:"high-protein",emoji:"🫘",prep:10,cook:30,kcal:440,protein:18,desc:"Kidney beans simmered in a tomato-onion masala, served with rice.",ingredients:[I("Cooked kidney beans",300,"g","Pantry"),I("Rice",140,"g","Pantry"),I("Onion",100,"g","Produce"),I("Tomato",180,"g","Produce"),I("Ginger",15,"g","Produce"),I("Garlic",2,"cloves","Produce"),I("Cumin",1,"tsp","Pantry"),I("Garam masala",1,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Cook rice until tender.","Heat oil and cook cumin, onion, ginger and garlic until fragrant.","Add chopped tomato and spices; cook into a thick masala.","Add kidney beans and a little water. Simmer for 15–20 minutes.","Serve the rajma over rice."],budget:"Use dried kidney beans cooked in batches or canned beans on a busy day."},
- {id:"chole",name:"Chole with Roti",cuisine:"Indian",meal:"Lunch",kind:"Vegetarian",style:"high-protein",emoji:"🫓",prep:10,cook:25,kcal:430,protein:17,desc:"Chickpeas in a warming tomato masala with whole-wheat roti.",ingredients:[I("Cooked chickpeas",300,"g","Pantry"),I("Whole-wheat roti",2,"pieces","Bakery"),I("Onion",100,"g","Produce"),I("Tomato",180,"g","Produce"),I("Ginger",10,"g","Produce"),I("Chole masala",2,"tsp","Pantry"),I("Cumin",1,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Heat oil and cumin; soften the chopped onion.","Add ginger, tomato and chole masala. Cook until thick.","Add chickpeas and a splash of water; simmer for 15 minutes.","Mash a few chickpeas to thicken the gravy.","Serve with warm roti and cucumber."],budget:"Use plain curry powder plus cumin if you do not have chole masala."},
- {id:"paneer-curry",name:"Paneer Curry with Roti",cuisine:"Indian",meal:"Dinner",kind:"Vegetarian",style:"high-protein",emoji:"🧀",image:img.paneer,prep:10,cook:20,kcal:470,protein:23,desc:"Paneer cubes in a tomato and spice gravy, served with roti.",ingredients:[I("Paneer",220,"g","Dairy","Use firm tofu for a dairy-free alternative."),I("Whole-wheat roti",2,"pieces","Bakery"),I("Onion",90,"g","Produce"),I("Tomato",180,"g","Produce"),I("Plain yoghurt",50,"g","Dairy","Use a spoon of water instead for a lighter sauce."),I("Ginger-garlic paste",1,"tbsp","Pantry"),I("Coriander powder",1,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Warm oil and cook onion until soft.","Add ginger-garlic paste and coriander powder; stir briefly.","Add tomatoes and cook until soft, then blend or mash into a sauce.","Add paneer and simmer gently for 5–7 minutes.","Turn off the heat, stir in yoghurt and serve with roti."],budget:"Use tofu, or make the curry with chickpeas and seasonal vegetables."},
- {id:"aloo-tama",name:"Aloo Tama with Rice",cuisine:"Nepali",meal:"Dinner",kind:"Vegetarian",style:"balanced",emoji:"🥔",image:img.dal,prep:10,cook:25,kcal:390,protein:12,desc:"A Nepali-inspired potato and bamboo-shoot curry with rice.",ingredients:[I("Potato",250,"g","Produce"),I("Bamboo shoots",120,"g","Pantry"),I("Black-eyed peas",100,"g","Pantry"),I("Tomato",120,"g","Produce"),I("Onion",70,"g","Produce"),I("Rice",130,"g","Pantry"),I("Turmeric",0.5,"tsp","Pantry"),I("Cumin",1,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Cook rice until fluffy.","Heat oil and cumin; soften onion and tomato.","Add potato, turmeric and water. Simmer until nearly tender.","Add bamboo shoots and cooked black-eyed peas.","Simmer until everything is soft and the broth is lightly thickened."],budget:"Use extra green beans or cabbage if bamboo shoots are unavailable."},
- {id:"gundruk",name:"Gundruk Jhol & Rice",cuisine:"Nepali",meal:"Dinner",kind:"Vegetarian",style:"balanced",emoji:"🥬",image:img.dal,prep:10,cook:20,kcal:330,protein:11,desc:"A simple sour leafy-greens soup inspired by Nepali gundruk jhol.",ingredients:[I("Gundruk",35,"g","Pantry"),I("Potato",120,"g","Produce"),I("Tomato",100,"g","Produce"),I("Onion",60,"g","Produce"),I("Rice",120,"g","Pantry"),I("Cumin seeds",1,"tsp","Pantry"),I("Garlic",2,"cloves","Produce"),I("Oil",1,"tsp","Pantry")],steps:["Rinse gundruk briefly and soak while preparing vegetables.","Cook rice separately.","Heat oil, cumin, garlic and onion in a pot.","Add tomato, potato, gundruk and water.","Simmer until potato is tender. Serve as a soup with rice."],budget:"If gundruk is not available, use another dried leafy green or a handful of fresh greens with a little lemon."},
- {id:"veg-momo",name:"Vegetable Momo",cuisine:"Nepali",meal:"Snack",kind:"Vegetarian",style:"balanced",emoji:"🥟",image:img.momo,prep:25,cook:15,kcal:350,protein:12,desc:"Steamed vegetable dumplings with a simple tomato dipping sauce.",ingredients:[I("Momo wrappers",16,"pieces","Bakery"),I("Cabbage",150,"g","Produce"),I("Carrot",70,"g","Produce"),I("Spring onion",40,"g","Produce"),I("Tofu",100,"g","Protein"),I("Ginger",10,"g","Produce"),I("Soy sauce",1,"tbsp","Pantry"),I("Tomato",150,"g","Produce"),I("Garlic",1,"clove","Produce")],steps:["Finely chop cabbage, carrot, spring onion and tofu.","Mix the filling with ginger and soy sauce.","Place a small spoon of filling in each wrapper and seal securely.","Steam the momos until the wrappers are cooked and the filling is hot.","Simmer tomato and garlic for a quick dipping sauce, then blend or mash."],budget:"Use finely chopped mushrooms or extra cabbage instead of tofu."},
- {id:"chicken-momo",name:"Chicken Momo",cuisine:"Nepali",meal:"Snack",kind:"Non-vegetarian",style:"high-protein",emoji:"🥟",image:img.momo,prep:25,cook:18,kcal:390,protein:25,desc:"Juicy chicken-filled steamed dumplings with a tomato dipping sauce.",ingredients:[I("Momo wrappers",16,"pieces","Bakery"),I("Ground chicken",220,"g","Protein"),I("Cabbage",80,"g","Produce"),I("Spring onion",35,"g","Produce"),I("Ginger",10,"g","Produce"),I("Garlic",2,"cloves","Produce"),I("Soy sauce",1,"tbsp","Pantry"),I("Tomato",150,"g","Produce")],steps:["Mix ground chicken with finely chopped cabbage, spring onion, ginger, garlic and soy sauce.","Fill each wrapper with a small spoon of mixture and seal well.","Steam until the wrappers are cooked and the chicken filling reaches a safe internal temperature of 74°C.","Cook tomato with a little garlic for the dipping sauce.","Serve the momos hot with sauce."],budget:"Use chicken thigh mince or a smaller amount mixed with finely chopped cabbage."},
- {id:"veg-thukpa",name:"Vegetable Thukpa",cuisine:"Nepali",meal:"Dinner",kind:"Vegetarian",style:"balanced",emoji:"🍜",prep:12,cook:18,kcal:370,protein:14,desc:"A warming noodle soup with vegetables, ginger and a light broth.",ingredients:[I("Noodles",140,"g","Pantry"),I("Cabbage",100,"g","Produce"),I("Carrot",80,"g","Produce"),I("Mushrooms",100,"g","Produce"),I("Spring onion",35,"g","Produce"),I("Tofu",120,"g","Protein"),I("Ginger",10,"g","Produce"),I("Soy sauce",1,"tbsp","Pantry"),I("Vegetable stock",500,"ml","Pantry")],steps:["Cook noodles according to the packet, then drain.","Simmer ginger, carrot, cabbage and mushrooms in vegetable stock.","Add tofu and soy sauce; simmer until vegetables are tender.","Place noodles in bowls and ladle over the hot soup.","Top with spring onion."],budget:"Use any combination of cabbage, carrot and frozen vegetables."},
- {id:"chicken-thukpa",name:"Chicken Thukpa",cuisine:"Nepali",meal:"Dinner",kind:"Non-vegetarian",style:"high-protein",emoji:"🍜",image:img.chicken,prep:12,cook:22,kcal:430,protein:29,desc:"A comforting Himalayan-style chicken noodle soup with vegetables.",ingredients:[I("Noodles",140,"g","Pantry"),I("Chicken breast",220,"g","Protein"),I("Cabbage",80,"g","Produce"),I("Carrot",80,"g","Produce"),I("Spring onion",35,"g","Produce"),I("Ginger",10,"g","Produce"),I("Garlic",2,"cloves","Produce"),I("Chicken stock",550,"ml","Pantry"),I("Soy sauce",1,"tbsp","Pantry")],steps:["Cook the noodles separately and drain.","Bring stock to a simmer with ginger and garlic.","Add thinly sliced chicken and simmer until fully cooked (74°C in the thickest part).", "Add cabbage and carrot; cook until tender.","Add soy sauce and noodles, then finish with spring onion."],budget:"Use boneless chicken thigh or leftover cooked chicken, reheated thoroughly."},
- {id:"fish-curry",name:"Fish Curry with Rice",cuisine:"Indian",meal:"Dinner",kind:"Non-vegetarian",style:"high-protein",emoji:"🐟",prep:10,cook:20,kcal:420,protein:28,desc:"A simple tomato-based fish curry with rice and gentle spices.",ingredients:[I("White fish fillets",250,"g","Protein"),I("Rice",140,"g","Pantry"),I("Onion",80,"g","Produce"),I("Tomato",180,"g","Produce"),I("Ginger",10,"g","Produce"),I("Turmeric",0.5,"tsp","Pantry"),I("Coriander powder",1,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry"),I("Lemon",0.5,"piece","Produce")],steps:["Cook rice until tender.","Heat oil and soften onion with ginger.","Add tomato, turmeric and coriander; cook into a sauce.","Add fish pieces and simmer gently until opaque and cooked through.","Finish with lemon and serve with rice."],budget:"Use frozen white fish fillets; thaw safely before cooking."},
- {id:"khichdi",name:"Vegetable Khichdi & Yoghurt",cuisine:"Indian",meal:"Dinner",kind:"Vegetarian",style:"balanced",emoji:"🥣",prep:8,cook:25,kcal:390,protein:15,desc:"A soft one-pot mix of rice, lentils and vegetables with yoghurt.",ingredients:[I("Rice",100,"g","Pantry"),I("Moong dal",100,"g","Pantry"),I("Carrot",80,"g","Produce"),I("Peas",60,"g","Produce"),I("Spinach",50,"g","Produce"),I("Turmeric",0.5,"tsp","Pantry"),I("Cumin seeds",1,"tsp","Pantry"),I("Plain yoghurt",120,"g","Dairy"),I("Ghee or oil",1,"tbsp","Pantry")],steps:["Rinse rice and moong dal together.","Heat ghee or oil, add cumin and turmeric.","Add rice, dal, vegetables and water; stir.","Cover and simmer until soft, adding water if needed.","Serve warm with plain yoghurt."],budget:"Use frozen mixed vegetables or whichever vegetables are left in the fridge."},
- {id:"veg-biryani",name:"Vegetable Biryani & Raita",cuisine:"Indian",meal:"Lunch",kind:"Vegetarian",style:"balanced",emoji:"🍛",image:img.biryani,prep:15,cook:30,kcal:460,protein:13,desc:"Fragrant rice layered with vegetables and warming biryani spices.",ingredients:[I("Basmati rice",160,"g","Pantry"),I("Mixed vegetables",220,"g","Produce"),I("Onion",100,"g","Produce"),I("Plain yoghurt",120,"g","Dairy"),I("Biryani masala",2,"tsp","Pantry"),I("Ginger-garlic paste",1,"tbsp","Pantry"),I("Mint",10,"g","Produce"),I("Oil",1,"tbsp","Pantry")],steps:["Rinse rice and soak for 15 minutes, then drain.","Cook onion until golden; add ginger-garlic paste and biryani masala.","Add mixed vegetables and cook for a few minutes.","Add rice and the correct amount of water; cover and cook gently until rice is tender.","Rest for 5 minutes, fluff and serve with yoghurt raita."],budget:"Use frozen mixed vegetables and plain yoghurt instead of a separate raita recipe."},
- {id:"chicken-biryani",name:"Chicken Biryani",cuisine:"Indian",meal:"Lunch",kind:"Non-vegetarian",style:"high-protein",emoji:"🍗",image:img.chicken,prep:20,cook:35,kcal:560,protein:30,desc:"A home-style chicken and rice dish with fragrant spices.",ingredients:[I("Basmati rice",160,"g","Pantry"),I("Chicken pieces",250,"g","Protein"),I("Onion",120,"g","Produce"),I("Tomato",100,"g","Produce"),I("Plain yoghurt",80,"g","Dairy"),I("Biryani masala",2,"tsp","Pantry"),I("Ginger-garlic paste",1,"tbsp","Pantry"),I("Mint",10,"g","Produce"),I("Oil",1,"tbsp","Pantry")],steps:["Rinse and soak the rice for 15 minutes.","Cook onion until golden; add ginger-garlic paste, tomato and biryani masala.","Add chicken and yoghurt; cook until the outside is sealed and the mixture is fragrant.","Add rice and water. Cover and cook until rice is tender and chicken reaches 74°C internally.","Rest for 5 minutes, fluff gently and serve."],budget:"Use chicken thighs and a modest portion of rice; add extra seasonal vegetables."},
- {id:"tofu-bhurji",name:"Tofu Bhurji with Roti",cuisine:"Indian",meal:"Lunch",kind:"Vegetarian",style:"high-protein",emoji:"🍳",prep:8,cook:12,kcal:390,protein:25,desc:"Crumbled tofu cooked with onion, tomato, turmeric and fresh herbs.",ingredients:[I("Firm tofu",250,"g","Protein"),I("Whole-wheat roti",2,"pieces","Bakery"),I("Onion",70,"g","Produce"),I("Tomato",120,"g","Produce"),I("Spinach",50,"g","Produce"),I("Turmeric",0.5,"tsp","Pantry"),I("Cumin",1,"tsp","Pantry"),I("Oil",1,"tsp","Pantry")],steps:["Pat tofu dry and crumble it with a fork.","Heat oil and cumin; cook onion until soft.","Add tomato and turmeric; cook until saucy.","Fold in tofu and spinach. Cook for 4–5 minutes.","Serve with warm roti."],budget:"Use eggs for a non-vegetarian alternative, or homemade paneer if it is cheaper locally."},
- {id:"omelette",name:"Masala Omelette & Toast",cuisine:"Indian",meal:"Breakfast",kind:"Non-vegetarian",style:"high-protein",emoji:"🍳",prep:5,cook:8,kcal:330,protein:20,desc:"A quick omelette with onion, tomato and coriander.",ingredients:[I("Eggs",3,"pieces","Protein"),I("Onion",40,"g","Produce"),I("Tomato",50,"g","Produce"),I("Spinach",30,"g","Produce"),I("Wholegrain bread",2,"slices","Bakery"),I("Oil",1,"tsp","Pantry")],steps:["Beat eggs with chopped onion, tomato and spinach.","Heat a lightly oiled pan and pour in the egg mixture.","Cook gently until the bottom is set, fold and cook through.","Serve with toasted wholegrain bread."],budget:"Use leftover vegetables and any bread you already have."},
- {id:"roasted-chana",name:"Roasted Chana Snack",cuisine:"Indian",meal:"Snack",kind:"Vegetarian",style:"high-protein",emoji:"🥜",prep:2,cook:0,kcal:180,protein:10,desc:"A simple protein-rich snack of roasted chickpeas with lemon and spices.",ingredients:[I("Roasted chickpeas",60,"g","Pantry"),I("Lemon",0.5,"piece","Produce"),I("Chaat masala",0.5,"tsp","Pantry"),I("Cucumber",80,"g","Produce")],steps:["Place roasted chickpeas in a bowl.","Add chopped cucumber, lemon juice and chaat masala.","Toss and enjoy as a crunchy snack."],budget:"Use plain roasted chana and a pinch of salt if chaat masala is unavailable."},
- {id:"fruit-yoghurt",name:"Fruit & Yoghurt Bowl",cuisine:"Indian",meal:"Snack",kind:"Vegetarian",style:"balanced",emoji:"🍓",prep:5,cook:0,kcal:220,protein:12,desc:"A quick bowl of yoghurt, seasonal fruit and seeds.",ingredients:[I("Plain yoghurt",200,"g","Dairy"),I("Banana",0.5,"piece","Produce"),I("Apple",0.5,"piece","Produce"),I("Pumpkin seeds",10,"g","Pantry"),I("Oats",20,"g","Pantry")],steps:["Spoon yoghurt into a bowl.","Top with sliced fruit, oats and pumpkin seeds.","Serve straight away."],budget:"Use whichever fruit is in season or frozen fruit that is on offer."},
- {id:"paneer-tikka",name:"Paneer Tikka Bowl",cuisine:"Indian",meal:"Lunch",kind:"Vegetarian",style:"high-protein",emoji:"🧀",image:img.paneer,prep:12,cook:15,kcal:430,protein:26,desc:"Spiced paneer and vegetables served with rice or salad.",ingredients:[I("Paneer",220,"g","Dairy"),I("Plain yoghurt",60,"g","Dairy"),I("Bell pepper",100,"g","Produce"),I("Onion",70,"g","Produce"),I("Basmati rice",100,"g","Pantry"),I("Tandoori masala",1,"tbsp","Pantry"),I("Lemon",0.5,"piece","Produce")],steps:["Mix yoghurt, tandoori masala and lemon juice.","Coat paneer and vegetables in the marinade.","Bake or pan-cook until vegetables soften and paneer edges colour.","Serve over cooked rice or salad."],budget:"Use tofu or extra chickpeas in place of some paneer."},
- {id:"egg-curry",name:"Egg Curry with Rice",cuisine:"Indian",meal:"Dinner",kind:"Non-vegetarian",style:"high-protein",emoji:"🥚",prep:10,cook:20,kcal:430,protein:23,desc:"Boiled eggs in a simple onion-tomato curry sauce.",ingredients:[I("Eggs",4,"pieces","Protein"),I("Rice",130,"g","Pantry"),I("Onion",100,"g","Produce"),I("Tomato",180,"g","Produce"),I("Ginger-garlic paste",1,"tbsp","Pantry"),I("Coriander powder",1,"tsp","Pantry"),I("Turmeric",0.5,"tsp","Pantry"),I("Oil",1,"tbsp","Pantry")],steps:["Boil eggs until firm, cool and peel.","Cook rice separately.","Heat oil and cook onion until soft; add ginger-garlic paste.","Add tomato and spices; cook until thick.","Add eggs and simmer gently for 5 minutes. Serve with rice."],budget:"Use two eggs plus extra peas or potatoes to stretch the curry."},
- {id:"chana-salad",name:"Chickpea & Cucumber Salad",cuisine:"Indian",meal:"Snack",kind:"Vegetarian",style:"high-protein",emoji:"🥗",prep:10,cook:0,kcal:270,protein:14,desc:"A bright, crunchy chickpea salad with lemon and herbs.",ingredients:[I("Cooked chickpeas",220,"g","Pantry"),I("Cucumber",120,"g","Produce"),I("Tomato",100,"g","Produce"),I("Red onion",40,"g","Produce"),I("Lemon",1,"piece","Produce"),I("Coriander leaves",10,"g","Produce"),I("Cumin",0.5,"tsp","Pantry")],steps:["Rinse and drain cooked chickpeas.","Dice cucumber, tomato and onion.","Combine vegetables and chickpeas in a bowl.","Add lemon juice, cumin and coriander; toss and serve."],budget:"Use canned chickpeas rinsed well or cook dried chickpeas in a batch."}
-];
-
-const recipeById=id=>recipes.find(r=>r.id===id)||customRecipes.find(r=>r.id===id);
-const mealTypeFilter=document.getElementById("mealTypeFilter");
-let activeRecipeId=null;
-let detailServings=2;
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function normalizeIngredient(value){let text=String(value||"").toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ");if(text.endsWith("ies"))text=text.slice(0,-3)+"y";else if(/(atoes|oes)$/.test(text))text=text.slice(0,-2);else if(/(ches|shes|xes|zes)$/.test(text))text=text.slice(0,-2);else if(text.endsWith("s")&&!text.endsWith("ss"))text=text.slice(0,-1);return text.trim();}
-function getImageMarkup(recipe,detail=false){if(!recipe.image)return '<div class="recipe-placeholder" role="img" aria-label="'+escapeHTML(recipe.name)+'">'+recipe.emoji+'</div>';return '<img src="'+recipe.image+'" alt="'+escapeHTML(recipe.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+'<div class="recipe-placeholder" style="display:none" aria-label="'+escapeHTML(recipe.name)+'">'+recipe.emoji+'</div>';}
-function renderRecipes(){
-  const query=document.getElementById("recipeSearch").value.trim().toLowerCase();
-  const meal=document.getElementById("mealTypeFilter").value;
-  const cuisine=document.getElementById("cuisineFilter").value;
-  const food=document.getElementById("foodFilter").value;
-  const style=document.getElementById("styleFilter").value;
-  const filtered=[...recipes,...customRecipes].filter(r=>(meal==="all"||r.meal===meal)&&(cuisine==="all"||r.cuisine===cuisine)&&(food==="all"||r.kind===food)&&(style==="all"||r.style===style)&&(!query||(r.name+" "+r.cuisine+" "+r.desc+" "+r.meal).toLowerCase().includes(query)));
-  document.getElementById("recipeResultCount").textContent=filtered.length+" recipe option"+(filtered.length===1?"":"s")+" found.";
-  const grid=document.getElementById("recipeGrid");grid.innerHTML="";
-  if(!filtered.length){grid.innerHTML='<div class="recipe-empty">No recipes match those filters. Try changing a filter or search for another dish. 💗</div>';return;}
-  filtered.forEach(r=>{
-    const card=document.createElement("article");card.className="recipe-card";
-    if(r.image){const im=document.createElement("img");im.src=r.image;im.alt=r.name;im.loading="lazy";im.onerror=()=>{im.replaceWith(Object.assign(document.createElement("div"),{className:"recipe-placeholder",textContent:r.emoji}));};card.append(im);}else{const ph=document.createElement("div");ph.className="recipe-placeholder";ph.textContent=r.emoji;card.append(ph);}
-    const body=document.createElement("div");body.className="recipe-card-body";
-    const title=document.createElement("h4");title.textContent=r.name;
-    const meta=document.createElement("p");meta.textContent=r.cuisine+" · "+r.kind+" · "+r.meal;
-    const nutrition=document.createElement("p");nutrition.textContent=(r.kcal!==null&&r.kcal!==undefined&&r.protein!==null&&r.protein!==undefined?("~"+r.kcal+" kcal · ~"+r.protein+" g protein · "):(r.custom?"Your recipe · ":""))+(r.prep+r.cook)+" min";
-    const actions=document.createElement("div");actions.className="recipe-card-actions";
-    const view=document.createElement("button");view.type="button";view.textContent="View recipe";view.addEventListener("click",()=>openRecipe(r.id));
-    const fav=document.createElement("button");fav.type="button";fav.className="favorite-button";fav.textContent=favoriteIds.includes(r.id)?"♥ Saved":"♡ Save";fav.setAttribute("aria-label",favoriteIds.includes(r.id)?"Remove favorite":"Save favorite");fav.addEventListener("click",()=>toggleFavorite(r.id));
-    actions.append(view,fav);body.append(title,meta,nutrition,actions);card.append(body);grid.append(card);
-  });
-}
-function formatQty(qty,unit){if(unit==="to taste")return "to taste";const n=Math.round(Number(qty)*100)/100;const shown=Number.isInteger(n)?String(n):String(n).replace(/0+$/,'').replace(/\.$/,'');return shown+" "+unit;}
-function openRecipe(id){const r=recipeById(id);if(!r)return;activeRecipeId=id;detailServings=r.serves||2;renderRecipeDetail();}
-function renderRecipeDetail(){
-  const r=recipeById(activeRecipeId);const panel=document.getElementById("recipeDetail");if(!r){panel.hidden=true;return;}panel.hidden=false;
-  const imageHTML=r.image?'<img src="'+r.image+'" alt="'+escapeHTML(r.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="recipe-placeholder recipe-detail-placeholder">'+r.emoji+'</div>';
-  let ingredientHTML="";r.ingredients.forEach(ing=>{const factor=detailServings/(r.serves||2);const amount=ing.unit==="to taste"?"to taste":formatQty(ing.qty*factor,ing.unit);ingredientHTML+='<li><span>'+escapeHTML(ing.name)+(ing.swap?'<br><small>Swap: '+escapeHTML(ing.swap)+'</small>':'')+'</span><span>'+escapeHTML(amount)+'</span></li>';});
-  const stepsHTML=r.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join("");
-  const nutritionHTML=(r.kcal!==null&&r.kcal!==undefined&&r.protein!==null&&r.protein!==undefined)?'<div><strong>~'+r.kcal+'</strong>kcal / serving</div><div><strong>~'+r.protein+' g</strong>protein / serving</div>':'<div style="grid-column:1/-1"><strong>Not estimated</strong>Nutrition not entered for this personal recipe</div>';
-  panel.innerHTML=imageHTML+'<div class="row"><span class="badge">'+escapeHTML(r.cuisine)+' cuisine</span><button type="button" class="ghost" id="closeRecipeBtn">Close ×</button></div><h3>'+escapeHTML(r.name)+'</h3><p class="small">'+escapeHTML(r.desc)+'</p><div class="pill-row"><span class="pill">'+escapeHTML(r.kind)+'</span><span class="pill">'+(r.style==="high-protein"?"High-protein idea":"Balanced everyday")+'</span><span class="pill">'+escapeHTML(r.meal)+'</span>'+(r.custom?'<span class="pill">Your recipe</span>':'')+'</div><div class="recipe-meta"><div><strong>'+r.prep+' min</strong>Prep</div><div><strong>'+r.cook+' min</strong>Cook</div>'+nutritionHTML+'</div><div class="field"><label for="recipeServings">Servings</label><input id="recipeServings" type="number" min="1" max="30" step="1" value="'+detailServings+'"></div><h3>🧺 Ingredients</h3><ul class="recipe-ingredients">'+(ingredientHTML||'<li><span>No ingredients added yet.</span></li>')+'</ul><h3>👩‍🍳 Cooking steps</h3>'+(stepsHTML?'<ol class="recipe-steps">'+stepsHTML+'</ol>':'<p class="small">No cooking instructions added yet.</p>')+'<div class="workout-note"><strong>💡 Notes:</strong> '+escapeHTML(r.budget)+'</div><div class="recipe-detail-actions"><button type="button" id="addRecipePlanBtn">Add to weekly plan</button><button type="button" class="secondary" id="addRecipeShoppingBtn">Add ingredients to shopping list</button></div><p class="small" id="recipeActionMessage" aria-live="polite"></p>';
-  document.getElementById("closeRecipeBtn").addEventListener("click",()=>{panel.hidden=true;activeRecipeId=null;});
-  document.getElementById("recipeServings").addEventListener("change",function(){const n=Number(this.value);if(!Number.isInteger(n)||n<1||n>12){this.value=detailServings;return;}detailServings=n;renderRecipeDetail();});
-  document.getElementById("addRecipePlanBtn").addEventListener("click",addCurrentRecipeToPlan);
-  document.getElementById("addRecipeShoppingBtn").addEventListener("click",()=>{const r=recipeById(activeRecipeId);if(!r)return;const id="recipe-shop-"+Date.now();r.ingredients.forEach(ing=>manualShopping.push({id:id+"-"+normalizeIngredient(ing.name),name:ing.name,qty:ing.qty*detailServings/(r.serves||2),unit:ing.unit,category:ing.category||"Other"}));localStorage.setItem(shoppingManualKey,JSON.stringify(manualShopping));renderShoppingList();document.getElementById("recipeActionMessage").textContent="Recipe ingredients added to your shopping list. 💗";});
-}
-function persistMealPlan(){localStorage.setItem(mealPlanKey,JSON.stringify(mealPlan));renderMealPlan();renderTodayMeals();renderShoppingList();renderKitchenSuggestions();}
-function addCurrentRecipeToPlan(){const r=recipeById(activeRecipeId);if(!r)return;const day=document.getElementById("mealDate").value;const type=r.meal;const spice=document.getElementById("mealSpice").value;mealPlan.push({day,type,name:r.name,spice,recipeId:r.id,servings:detailServings});persistMealPlan();document.getElementById("recipeActionMessage").textContent=r.name+" has been added to "+day+"'s "+type.toLowerCase()+" plan. 🌷";}
-function parseCustomIngredients(raw){
-  return String(raw||"").split(/\n|;|,/).map(line=>line.trim()).filter(Boolean).map(line=>{
-    const match=line.match(/^(\d+(?:\.\d+)?)\s*(kg|g|ml|l|tbsp|tsp|pieces?|cloves?|leaves?|slices?|cups?)\s+(.+)$/i);
-    if(match){return {name:match[3].trim(),qty:Number(match[1]),unit:match[2].toLowerCase(),category:"Other"};}
-    return {name:line,qty:1,unit:"item",category:"Other"};
-  });
-}
-function resizeRecipePhoto(file){
-  return new Promise((resolve,reject)=>{
-    if(!file)return resolve("");
-    if(!file.type.startsWith("image/")){reject(new Error("Please choose an image file."));return;}
-    if(file.size>8*1024*1024){reject(new Error("Please choose a photo smaller than 8 MB."));return;}
-    const reader=new FileReader();
-    reader.onerror=()=>reject(new Error("The photo could not be read. Please try another image."));
-    reader.onload=()=>{
-      const image=new Image();
-      image.onerror=()=>reject(new Error("This photo could not be opened. Please try another image."));
-      image.onload=()=>{
-        const maxSide=900,scale=Math.min(1,maxSide/Math.max(image.width,image.height));
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.max(1,Math.round(image.width*scale));
-        canvas.height=Math.max(1,Math.round(image.height*scale));
-        const ctx=canvas.getContext("2d");
-        if(!ctx){reject(new Error("Photo processing is not available in this browser."));return;}
-        ctx.drawImage(image,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL("image/jpeg",0.74));
-      };
-      image.src=reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-async function addCustomMeal(){
-  const message=document.getElementById("customMealMessage");
-  const name=document.getElementById("customMeal").value.trim();
-  if(!name){message.textContent="Please enter a recipe name first.";return;}
-  const ingredientList=parseCustomIngredients(document.getElementById("customMealIngredients").value);
-  const stepList=document.getElementById("customMealSteps").value.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/^\d+[.)]\s*/,""));
-  const prep=Number(document.getElementById("customMealPrep").value||0);
-  const cook=Number(document.getElementById("customMealCook").value||0);
-  const servings=Number(document.getElementById("customMealServings").value||2);
-  if(!Number.isInteger(prep)||prep<0||prep>600||!Number.isInteger(cook)||cook<0||cook>600||!Number.isInteger(servings)||servings<1||servings>30){message.textContent="Please check the preparation time, cooking time and servings.";return;}
-  const photoFile=document.getElementById("customRecipePhoto").files[0];
-  message.textContent="Preparing your recipe…";
-  let photo=selectedCustomPhoto;
-  try{if(photoFile)photo=await resizeRecipePhoto(photoFile);}catch(error){message.textContent=error.message;return;}
-  const id="my-recipe-"+Date.now();
-  const pref=document.getElementById("customMealPreference").value;
-  const recipe={
-    id,name,cuisine:document.getElementById("customMealCuisine").value,
-    meal:document.getElementById("customMealType").value,
-    kind:pref==="Not specified"?"Not specified":pref,
-    style:document.getElementById("customMealStyle").value,
-    emoji:"🍽️",image:photo,prep,cook,kcal:null,protein:null,serves,
-    desc:"A recipe added by you to your personal Bloomzy collection.",
-    ingredients:ingredientList,
-    steps:stepList.length?stepList:["No cooking instructions have been added yet. You can edit this recipe later."],
-    budget:document.getElementById("customMealNotes").value.trim()||"A personal recipe saved by you.",
-    custom:true,spice:document.getElementById("customMealSpice").value
-  };
-  customRecipes.push(recipe);
-  try{localStorage.setItem(customRecipesKey,JSON.stringify(customRecipes));}
-  catch(error){customRecipes.pop();message.textContent="This photo or recipe is too large for this browser's local storage. Try a smaller photo.";return;}
-  mealPlan.push({day:document.getElementById("customMealDate").value,type:recipe.meal,name:recipe.name,spice:recipe.spice,recipeId:id,servings,custom:true});
-  try{persistMealPlan();}
-  catch(error){message.textContent="Your recipe was saved, but the meal plan could not be updated. Please try again.";}
-  renderRecipes();renderFavorites();
-  document.getElementById("customMeal").value="";
-  document.getElementById("customMealIngredients").value="";
-  document.getElementById("customMealSteps").value="";
-  document.getElementById("customMealNotes").value="";
-  clearCustomRecipePhoto(false);
-  message.textContent="Your recipe has been saved to My Recipes and added to your weekly meal plan! 💗";
-  openRecipe(id);
-}
-
-function removeMeal(index){mealPlan.splice(index,1);persistMealPlan();}
-function renderMealPlan(){const el=document.getElementById("mealPlanList");el.innerHTML="";if(!mealPlan.length){el.innerHTML='<p class="small">No meals planned yet. Choose a recipe or add your own meal.</p>';return;}mealPlan.forEach((m,i)=>{const card=document.createElement("div");card.className="meal-card";const top=document.createElement("div");top.className="meal-card-top";const title=document.createElement("strong");title.textContent=(m.day||"Day")+" · "+(m.type||"Meal");const remove=document.createElement("button");remove.type="button";remove.className="ghost";remove.textContent="Remove";remove.addEventListener("click",()=>removeMeal(i));top.append(title,remove);const detail=document.createElement("p");detail.textContent=m.name+(m.spice?" · "+m.spice+" spice":"")+(m.servings?" · "+m.servings+" servings":"");detail.className="meal-card-meta";card.append(top,detail);if(m.recipeId&&recipeById(m.recipeId)){const view=document.createElement("button");view.type="button";view.className="secondary";view.textContent="View recipe";view.addEventListener("click",()=>openRecipe(m.recipeId));card.append(view);}el.append(card);});}
-function renderTodayMeals(){const el=document.getElementById("todayMeals");el.innerHTML="";const todayName=new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(new Date());const todays=mealPlan.filter(m=>m.day===todayName);if(!todays.length){el.innerHTML='<p class="small">No meals planned for '+todayName+' yet. Add a breakfast, lunch, dinner or snack below.</p>';return;}todays.forEach(m=>{const row=document.createElement("div");row.className="history-item";const left=document.createElement("span");left.textContent=m.type+": "+m.name;const right=document.createElement("strong");right.textContent=m.spice||"Planned";row.append(left,right);el.append(row);});}
-function toggleFavorite(id){if(favoriteIds.includes(id))favoriteIds=favoriteIds.filter(x=>x!==id);else favoriteIds.push(id);localStorage.setItem(favoritesKey,JSON.stringify(favoriteIds));renderRecipes();renderFavorites();}
-function renderFavorites(){const el=document.getElementById("favoriteRecipes");el.innerHTML="";const saved=favoriteIds.map(recipeById).filter(Boolean);if(!saved.length){el.innerHTML='<p class="small">Tap the heart on any recipe to save it here.</p>';return;}saved.forEach(r=>{const row=document.createElement("div");row.className="history-item";const name=document.createElement("span");name.textContent=r.name;const button=document.createElement("button");button.type="button";button.className="ghost";button.textContent="Open";button.addEventListener("click",()=>openRecipe(r.id));row.append(name,button);el.append(row);});}
-function surpriseMeal(){const visible=[...recipes,...customRecipes].filter(r=>{const q=document.getElementById("recipeSearch").value.trim().toLowerCase(),meal=document.getElementById("mealTypeFilter").value,cuisine=document.getElementById("cuisineFilter").value,food=document.getElementById("foodFilter").value,style=document.getElementById("styleFilter").value;return (meal==="all"||r.meal===meal)&&(cuisine==="all"||r.cuisine===cuisine)&&(food==="all"||r.kind===food)&&(style==="all"||r.style===style)&&(!q||(r.name+" "+r.cuisine+" "+r.desc).toLowerCase().includes(q));});if(!visible.length){alert("No recipes match the current filters. Try clearing one filter.");return;}openRecipe(visible[Math.floor(Math.random()*visible.length)].id);}
-
-// Shopping list: ingredients from all planned recipes are recalculated and merged.
-function collectShoppingItems(){
-  const map=new Map();
-  function add(name,qty,unit,category,sourceId){
-    const id=normalizeIngredient(name)+"|"+unit;
-    const current=map.get(id)||{name,qty:0,unit,category:category||"Other",key:id,manualIds:[]};
-    if(unit!=="to taste"&&Number.isFinite(Number(qty)))current.qty+=Number(qty);
-    if(sourceId)current.manualIds.push(sourceId);
-    if(!current.category||current.category==="Other")current.category=category||current.category;
-    map.set(id,current);
-  }
-  mealPlan.forEach(m=>{
-    if(m.recipeId){const r=recipeById(m.recipeId);if(r)r.ingredients.forEach(ing=>add(ing.name,ing.qty*(Number(m.servings)||r.serves)/(r.serves||2),ing.unit,ing.category));}
-    else if(Array.isArray(m.customIngredients)){m.customIngredients.forEach(name=>add(name,1,"item","Other"));}
-  });
-  manualShopping.forEach(m=>add(m.name,m.qty??1,m.unit||"item",m.category||"Other",m.id));
-  return [...map.values()];
-}
-function formatShoppingQty(item){if(item.unit==="to taste")return "to taste";if(item.unit==="item")return "add as needed";const n=Math.round(item.qty*100)/100;return formatQty(n,item.unit);}
-function renderShoppingList(){
-  const el=document.getElementById("shoppingList");el.innerHTML="";const items=collectShoppingItems();
-  if(!items.length){el.innerHTML='<p class="small">Add a recipe to your weekly plan and its ingredients will appear here automatically. You can also add your own shopping items.</p>';return;}
-  const groups={};items.forEach(item=>{const group=item.category||"Other";(groups[group] ||= []).push(item);});let total=0,bought=0;
-  Object.keys(groups).sort().forEach(group=>{
-    const heading=document.createElement("h4");heading.textContent=group;el.append(heading);
-    groups[group].forEach(item=>{
-      total++;const row=document.createElement("label");row.className="shopping-item";
-      const check=document.createElement("input");check.type="checkbox";check.checked=shoppingChecks[item.key]===true;
-      if(check.checked){row.classList.add("bought");bought++;}
-      check.addEventListener("change",()=>{shoppingChecks[item.key]=check.checked;localStorage.setItem(shoppingChecksKey,JSON.stringify(shoppingChecks));renderShoppingList();});
-      const name=document.createElement("span");name.className="shopping-name";name.textContent=item.name;
-      const qty=document.createElement("span");qty.className="shopping-qty";qty.textContent=formatShoppingQty(item);
-      row.append(check,name,qty);
-      if(item.manualIds.length){const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Remove manually added "+item.name);del.addEventListener("click",ev=>{ev.preventDefault();manualShopping=manualShopping.filter(m=>!item.manualIds.includes(m.id));localStorage.setItem(shoppingManualKey,JSON.stringify(manualShopping));renderShoppingList();});row.append(del);}
-      el.append(row);
-    });
-  });
-  const status=document.createElement("p");status.className="small";status.textContent=bought+" of "+total+" shopping items checked off.";el.append(status);
-}
-function addManualShoppingItem(){const input=document.getElementById("shoppingItemInput");const name=input.value.trim();if(!name)return;manualShopping.push({id:"manual-"+Date.now()+"-"+Math.floor(Math.random()*10000),name,qty:1,unit:"item",category:"Other"});localStorage.setItem(shoppingManualKey,JSON.stringify(manualShopping));input.value="";renderShoppingList();}
-
-// Pantry and recipe suggestions from ingredients already at home.
-function addPantryIngredient(){const input=document.getElementById("pantryIngredient"),name=input.value.trim(),expiry=document.getElementById("pantryExpiry").value;if(!name){alert("Enter an ingredient first.");return;}if(pantryItems.some(x=>normalizeIngredient(x.name)===normalizeIngredient(name))){alert("That ingredient is already in your kitchen list.");return;}pantryItems.push({id:"pantry-"+Date.now(),name,expiry});localStorage.setItem(pantryKey,JSON.stringify(pantryItems));input.value="";document.getElementById("pantryExpiry").value="";renderPantry();renderKitchenSuggestions();}
-function removePantryIngredient(id){pantryItems=pantryItems.filter(x=>x.id!==id);localStorage.setItem(pantryKey,JSON.stringify(pantryItems));renderPantry();renderKitchenSuggestions();}
-function renderPantry(){const el=document.getElementById("pantryList");el.innerHTML="";if(!pantryItems.length){el.innerHTML='<p class="small">No ingredients added yet.</p>';return;}pantryItems.forEach(item=>{const chip=document.createElement("span");chip.className="pantry-chip";chip.textContent=item.name+(item.expiry?" · use by "+item.expiry:"");const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Remove "+item.name);del.addEventListener("click",()=>removePantryIngredient(item.id));chip.append(del);el.append(chip);});}
-function renderKitchenSuggestions(){const el=document.getElementById("kitchenSuggestions");el.innerHTML="";if(!pantryItems.length){el.innerHTML='<p class="small">Add a few ingredients to see recipes you can make or nearly make.</p>';return;}const have=new Set(pantryItems.map(x=>normalizeIngredient(x.name)));const suggestions=[...recipes,...customRecipes].map(r=>{const missing=r.ingredients.filter(i=>!have.has(normalizeIngredient(i.name)));return {recipe:r,missing};}).filter(x=>x.missing.length<=3).sort((a,b)=>a.missing.length-b.missing.length).slice(0,8);if(!suggestions.length){el.innerHTML='<p class="small">No close matches yet. Add more ingredients or try a different recipe search.</p>';return;}suggestions.forEach(s=>{const row=document.createElement("div");row.className="kitchen-suggestion";const text=document.createElement("span");text.textContent=s.recipe.emoji+" "+s.recipe.name+" · "+(s.missing.length===0?"You have the listed ingredients":s.missing.length+" missing ingredient"+(s.missing.length===1?"":"s"));const actions=document.createElement("span");const view=document.createElement("button");view.type="button";view.className="secondary";view.textContent="View";view.addEventListener("click",()=>openRecipe(s.recipe.id));actions.append(view);if(s.missing.length){const add=document.createElement("button");add.type="button";add.className="ghost";add.textContent="Add missing";add.addEventListener("click",()=>addMissingIngredients(s.recipe,s.missing));actions.append(add);}row.append(text,actions);el.append(row);});}
-function addMissingIngredients(recipe,missing){missing.forEach(ing=>manualShopping.push({id:"manual-"+Date.now()+"-"+Math.floor(Math.random()*100000)+"-"+normalizeIngredient(ing.name),name:ing.name,qty:ing.qty,unit:ing.unit,category:ing.category||"Other"}));localStorage.setItem(shoppingManualKey,JSON.stringify(manualShopping));renderShoppingList();document.getElementById("kitchenSuggestions").insertAdjacentHTML("beforeend", '<p class="small">Missing ingredients were added to your shopping list. 💗</p>');}
-
-// Keep the weekly plan, pantry, favourites and shopping list local to this browser.
-document.getElementById("recipeSearch").addEventListener("input",renderRecipes);
-["mealTypeFilter","cuisineFilter","foodFilter","styleFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderRecipes));
-document.getElementById("surpriseMealBtn").addEventListener("click",surpriseMeal);
-document.getElementById("saveCustomRecipeBtn").addEventListener("click",addCustomMeal);
-document.getElementById("customRecipePhoto").addEventListener("change",function(){
-  const file=this.files[0];
-  const preview=document.getElementById("customRecipePhotoPreview");
-  const removeButton=document.getElementById("removeCustomRecipePhoto");
-  if(customPhotoPreviewUrl){URL.revokeObjectURL(customPhotoPreviewUrl);customPhotoPreviewUrl="";}
-  selectedCustomPhoto="";
-  if(!file){
-    preview.removeAttribute("src");
-    preview.style.display="none";
-    removeButton.style.display="none";
-    return;
-  }
-  if(!file.type.startsWith("image/")){
-    this.value="";
-    preview.removeAttribute("src");
-    preview.style.display="none";
-    removeButton.style.display="none";
-    document.getElementById("customMealMessage").textContent="Please choose an image file.";
-    return;
-  }
-  customPhotoPreviewUrl=URL.createObjectURL(file);
-  preview.src=customPhotoPreviewUrl;
-  preview.style.display="block";
-  removeButton.style.display="inline-block";
-  document.getElementById("customMealMessage").textContent="Photo selected. You can change or remove it before saving. 💗";
-});
-document.getElementById("removeCustomRecipePhoto").addEventListener("click",function(){
-  clearCustomRecipePhoto(true);
-});
-window.addCustomMeal=addCustomMeal;window.addManualShoppingItem=addManualShoppingItem;window.addPantryIngredient=addPantryIngredient;
-renderRecipes();renderMealPlan();renderTodayMeals();renderShoppingList();renderPantry();renderKitchenSuggestions();renderFavorites();
-
-// Weight tracker; reuse existing saved profile and entry keys.
-let weightProfile=readSaved("bloomzy-weight-profile",{start:"",goal:""});let weightEntries=readSaved("bloomzy-weight-entries",[]);if(!Array.isArray(weightEntries))weightEntries=[];
-document.getElementById("startWeight").value=weightProfile.start||"";document.getElementById("goalWeight").value=weightProfile.goal||"";
-function saveWeightProfile(){const start=Number(document.getElementById("startWeight").value),goal=Number(document.getElementById("goalWeight").value);if(!start||!goal||start<=0||goal<=0||start>500||goal>500){document.getElementById("profileMessage").textContent="Please enter valid weights in kg.";return;}weightProfile={start,goal};localStorage.setItem("bloomzy-weight-profile",JSON.stringify(weightProfile));document.getElementById("profileMessage").textContent="Your personal goals have been saved! 💗";renderWeight();}
-function saveWeight(){const value=Number(document.getElementById("currentWeight").value);if(!value||value<=0||value>500){document.getElementById("weightMessage").textContent="Please enter a valid weight in kg.";return;}const idx=weightEntries.findIndex(e=>e.date===todayKey);const entry={date:todayKey,weight:value};if(idx>=0)weightEntries[idx]=entry;else weightEntries.push(entry);weightEntries.sort((a,b)=>a.date.localeCompare(b.date));localStorage.setItem("bloomzy-weight-entries",JSON.stringify(weightEntries));document.getElementById("weightMessage").textContent="Today's weight has been saved! 🌷";document.getElementById("currentWeight").value="";renderWeight();}
-function renderWeight(){const latest=weightEntries.length?weightEntries[weightEntries.length-1].weight:null;document.getElementById("statStart").textContent=weightProfile.start?weightProfile.start+" kg":"—";document.getElementById("statGoal").textContent=weightProfile.goal?weightProfile.goal+" kg":"—";document.getElementById("statCurrent").textContent=latest!==null?latest+" kg":"—";let change="—",enc="Every entry is a little step in your journey. 💗";if(weightProfile.start&&latest!==null){const diff=weightProfile.start-latest;change=(diff>0?"+":"")+diff.toFixed(1)+" kg";enc=diff>0?"Your recorded weight is lower than your starting weight. Celebrate your consistency! 🌸":diff<0?"Bodies naturally fluctuate. Be kind to yourself. 💗":"You're showing up for yourself. That matters! 🦋";}document.getElementById("statChange").textContent=change;document.getElementById("weightEncouragement").textContent=enc;const chart=document.getElementById("weightChart");chart.innerHTML="";const recent=weightEntries.slice(-7);if(!recent.length)chart.innerHTML='<p class="small">Your chart will appear after you add weight entries.</p>';else{const vals=recent.map(e=>e.weight),min=Math.min(...vals),range=Math.max(Math.max(...vals)-min,1);recent.forEach(e=>{const wrap=document.createElement("div");wrap.className="bar-wrap";const val=document.createElement("span");val.className="bar-label";val.textContent=e.weight;const bar=document.createElement("div");bar.className="bar";bar.style.height=(25+(e.weight-min)/range*65)+"%";const date=document.createElement("span");date.className="bar-label";date.textContent=e.date.slice(5);wrap.append(val,bar,date);chart.append(wrap);});}const hist=document.getElementById("weightHistory");hist.innerHTML="";weightEntries.slice().reverse().forEach(e=>{const row=document.createElement("div");row.className="history-item";row.textContent=e.date;const val=document.createElement("strong");val.textContent=e.weight+" kg";row.append(val);hist.append(row);});}
-window.saveWeight=saveWeight;window.saveWeightProfile=saveWeightProfile;renderWeight();
-
-// Measurements; reuse existing history key.
-const measurementFields=["waist","hips","thigh","chest"];let measurementEntries=readSaved("bloomzy-measurement-entries",[]);if(!Array.isArray(measurementEntries))measurementEntries=[];
-function saveMeasurements(){const m={};let any=false,bad=false;measurementFields.forEach(f=>{const raw=document.getElementById(f).value.trim();if(!raw){m[f]=null;return;}const n=Number(raw);if(!Number.isFinite(n)||n<=0||n>300)bad=true;else{m[f]=n;any=true;}});const msg=document.getElementById("measurementMessage");if(bad){msg.textContent="Please check your measurements.";return;}if(!any){msg.textContent="Please enter at least one measurement.";return;}const idx=measurementEntries.findIndex(e=>e.date===todayKey);const entry={date:todayKey,...m};if(idx>=0)measurementEntries[idx]=entry;else measurementEntries.push(entry);measurementEntries.sort((a,b)=>a.date.localeCompare(b.date));localStorage.setItem("bloomzy-measurement-entries",JSON.stringify(measurementEntries));msg.textContent="Your measurements have been saved! 💗";measurementFields.forEach(f=>document.getElementById(f).value="");renderMeasurements();}
-function renderMeasurements(){const latest=document.getElementById("latestMeasurements"),history=document.getElementById("measurementHistory");latest.innerHTML="";history.innerHTML="";if(!measurementEntries.length){latest.innerHTML='<p class="small">Your measurements will appear here after your first entry.</p>';return;}const names={waist:"Waist",hips:"Hips",thigh:"Thigh",chest:"Bust / chest"};const e=measurementEntries[measurementEntries.length-1];const card=document.createElement("div");card.className="measurement-card";card.innerHTML="<strong>Latest · "+e.date+"</strong>";measurementFields.forEach(f=>{if(e[f]!=null){const p=document.createElement("p");p.textContent=names[f]+": "+e[f]+" cm";card.append(p);}});latest.append(card);measurementEntries.slice().reverse().forEach(item=>{const row=document.createElement("div");row.className="measurement-card";const strong=document.createElement("strong");strong.textContent=item.date;row.append(strong);measurementFields.forEach(f=>{if(item[f]!=null){const p=document.createElement("p");p.textContent=names[f]+": "+item[f]+" cm";row.append(p);}});history.append(row);});}
-window.saveMeasurements=saveMeasurements;renderMeasurements();
-
-// Garden: themes, inventory, shop. Reuse previously created Garden keys.
-const ITEMS_KEY="bloomzy-garden-items",THEME_KEY="bloomzy-garden-theme";
-function loadGardenItems(){const saved=readSaved(ITEMS_KEY,{flowers:3,butterflies:1,fountains:0});return {flowers:Math.max(0,Number(saved.flowers??3)),butterflies:Math.max(0,Number(saved.butterflies??1)),fountains:Math.max(0,Number(saved.fountains??0))};}
-let gardenItems=loadGardenItems();
-function renderGarden(){renderPoints();document.getElementById("gardenFlowerCount").textContent=gardenItems.flowers;document.getElementById("gardenButterflyCount").textContent=gardenItems.butterflies;document.getElementById("gardenFountainCount").textContent=gardenItems.fountains;const allowed=["mixed","pink","natural","magical"],stored=localStorage.getItem(THEME_KEY)||"mixed",theme=allowed.includes(stored)?stored:"mixed";const select=document.getElementById("gardenTheme"),canvas=document.getElementById("gardenCanvas");select.value=theme;canvas.dataset.theme=theme;const icons=["🌷","🌸","🌼","🌺","🌻"],items=["🌱"];for(let i=0;i<Math.min(gardenItems.flowers,20);i++)items.push(icons[i%icons.length]);for(let i=0;i<Math.min(gardenItems.butterflies,10);i++)items.push("🦋");for(let i=0;i<Math.min(gardenItems.fountains,3);i++)items.push("⛲");canvas.textContent=items.join(" ");}
-document.getElementById("gardenTheme").addEventListener("change",function(){localStorage.setItem(THEME_KEY,this.value);renderGarden();document.getElementById("gardenMessage").textContent="Your garden style has been updated. Make it your own! 🌷";});
-function buyGardenItem(item,cost){if(!Object.prototype.hasOwnProperty.call(gardenItems,item))return;if(getPoints()<cost){document.getElementById("gardenMessage").textContent="You need "+(cost-getPoints())+" more Bloom Points. Keep blooming! 💗";return;}localStorage.setItem(POINTS_KEY,String(getPoints()-cost));gardenItems[item]++;localStorage.setItem(ITEMS_KEY,JSON.stringify(gardenItems));renderGarden();const names={flowers:"a beautiful flower",butterflies:"a new butterfly",fountains:"a garden fountain"};document.getElementById("gardenMessage").textContent="You collected "+names[item]+"! Your garden is growing! 🦋";}
-window.buyGardenItem=buyGardenItem;renderGarden();
-
-// Register the existing service worker, if present.
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Bloomzy offline setup:",err));});}
-</script>
-
-<div id="bloomzy-auth" class="auth-shell">
-  <div class="auth-card">
-    <div class="auth-butterflies">🦋 ✨ 🦋</div>
-    <div class="auth-edha" aria-label="Edha, your wellness companion">🌸</div>
-    <div class="auth-brand">Bloomzy</div>
-    <div class="auth-tagline">GROW HAPPY. GLOW STRONG.</div>
-    <h1 id="auth-heading">Your little world of wellbeing 💗</h1>
-    <p class="auth-intro">Hi, lovely! I'm Edha. Let's make space for small steps, soft moments and beautiful growth.</p>
-    <div class="auth-tabs"><button type="button" id="show-signup" class="auth-tab active">Create account</button><button type="button" id="show-login" class="auth-tab">Sign in</button></div>
-    <form id="bloomzy-auth-form">
-      <div class="field" id="name-field"><label for="account-name">Your name</label><input id="account-name" type="text" autocomplete="name" placeholder="What should Edha call you?"></div>
-      <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-      <div class="field"><label for="account-password">Password</label><input id="account-password" type="password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters"></div>
-      <button type="submit" class="auth-submit" id="auth-submit">Let's Bloom 🌷</button>
-    </form>
-    <button type="button" id="forgot-password" class="forgot-link">Forgot password?</button>
-    
-<div id="password-reset-panel" style="display:none">
-  <h2>Create a new password 💗</h2>
-  <p>Choose a new password for your Bloomzy account.</p>
-  <form id="password-reset-form">
-    <div class="field">
-      <label for="new-password">New password</label>
-      <input id="new-password" type="password" minlength="6" required placeholder="At least 6 characters" autocomplete="new-password">
-    </div>
-    <div class="field">
-      <label for="confirm-new-password">Confirm new password</label>
-      <input id="confirm-new-password" type="password" minlength="6" required placeholder="Enter it again" autocomplete="new-password">
-    </div>
-    <button type="submit" class="auth-submit">Save new password 🌷</button>
-  </form>
-  <p id="password-reset-message" role="status"></p>
-</div>
-
-    <p id="bloomzy-auth-message" class="auth-message" role="status" aria-live="polite"></p>
-    <p class="auth-footnote">A gentle place to care for yourself, one day at a time.</p>
-  </div>
-</div>
-<div id="bloomzy-account-bar" class="account-bar" hidden><span id="account-greeting"></span><button type="button" id="bloomzy-logout-button" class="secondary">Sign out</button></div>
-<style>
-/* Bloomzy app screens and account welcome */
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-#bloomzy-garden{display:none}
-#bloomzy-garden>section{display:none;min-height:65vh}
-#bloomzy-garden>section.active-screen{display:block;animation:screenIn .22s ease-out}
-@keyframes screenIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
-.nav{display:none;padding:8px 2px calc(8px + env(safe-area-inset-bottom));gap:0}
-.nav.visible{display:flex}.nav a{font-weight:700;opacity:.62}.nav a.active{opacity:1;color:#c45d9c}.nav a.active span{transform:translateY(-2px)}
-.auth-shell{min-height:100svh;padding:24px 16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 15%,#fff 0 5%,transparent 28%),radial-gradient(circle at 85% 75%,#f2e7ff 0 5%,transparent 32%),linear-gradient(145deg,#ffe5f1,#f5eaff 58%,#fff5fb)}
-.auth-card{width:min(100%,430px);padding:28px 23px 24px;text-align:center;border:1px solid #fff;background:#ffffffdf;backdrop-filter:blur(12px);border-radius:30px;box-shadow:0 18px 55px #a76eaa25}
-.auth-butterflies{font-size:23px;letter-spacing:16px;color:#bd83c8}.auth-edha{width:88px;height:88px;margin:12px auto 8px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(135deg,#ffd6e9,#e9d9ff);font-size:53px;box-shadow:0 8px 22px #dca4d733}
-.auth-brand{font-size:36px;font-weight:900;letter-spacing:-1px;color:#8956b5}.auth-tagline{font-size:10px;letter-spacing:2px;color:#ad83bb;font-weight:800}.auth-card h1{font-size:22px;color:#8956b5;margin:20px 0 6px}.auth-intro{font-size:13px;color:#8f789a;line-height:1.55;margin:0 auto 17px;max-width:310px}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f8effb;padding:5px;border-radius:15px;margin:15px 0;text-align:center}.auth-tab{background:transparent;color:#916ca2;padding:10px 6px}.auth-tab.active{background:white;color:#8956b5;box-shadow:0 2px 8px #8956b51a}
-.auth-card .field{text-align:left;margin:11px 0}.auth-card .field input{background:#fff;border-color:#ecddec}.auth-submit{width:100%;padding:14px;border-radius:14px;background:linear-gradient(100deg,#d987b6,#a77bd0);box-shadow:0 7px 16px #cb8ab833;font-size:15px;margin-top:5px}.forgot-link{background:transparent;color:#9c70ad;font-size:12px;padding:10px}.auth-message{font-size:12px;color:#8956b5;min-height:18px}.auth-footnote{font-size:10px;color:#ad9ab5;margin:12px 0 0}.account-bar{max-width:760px;margin:0 auto;padding:5px 16px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8956b5}.account-bar[hidden]{display:none}
-.edha-chat{background:linear-gradient(135deg,#fff0f7,#f1eaff);border-radius:20px;padding:15px;margin:14px 0}.edha-chat-head{display:flex;align-items:center;gap:10px}.edha-avatar{width:52px;height:52px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ffd6e9,#e9d9ff);font-size:31px}.edha-chat input{flex:1;min-width:0}.edha-chat-reply{background:#fff;border-radius:13px;padding:10px;margin:10px 0;font-size:13px;color:#755982}
-@media(max-width:440px){.auth-card{padding:24px 18px}.auth-shell{padding:15px 12px}.nav a{font-size:9px}.nav span{font-size:18px}}
-</style>
-<script>
-(function(){
-  const auth=document.getElementById('bloomzy-auth'), app=document.getElementById('bloomzy-garden'), nav=document.querySelector('.nav'), bar=document.getElementById('bloomzy-account-bar');
-  const form=document.getElementById('bloomzy-auth-form'), msg=document.getElementById('bloomzy-auth-message');
-  let mode='signup';
-  function setMode(next){mode=next;document.getElementById('name-field').style.display=mode==='signup'?'block':'none';document.getElementById('show-signup').classList.toggle('active',mode==='signup');document.getElementById('show-login').classList.toggle('active',mode==='login');document.getElementById('auth-heading').textContent=mode==='signup'?'Your little world of wellbeing 💗':'Welcome back, lovely! 🌸';document.getElementById('auth-submit').textContent=mode==='signup'?'Create my account 🌷':'Sign in 💗';document.getElementById('account-password').autocomplete=mode==='signup'?'new-password':'current-password';msg.textContent='';}
-  document.getElementById('show-signup').addEventListener('click',()=>setMode('signup'));
-  document.getElementById('show-login').addEventListener('click',()=>setMode('login'));
-  function showScreen(id){const valid=['home','move','nourish','habits','progress','garden'];if(!valid.includes(id))id='home';document.querySelectorAll('#bloomzy-garden>section').forEach(s=>s.classList.toggle('active-screen',s.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.screen===id));history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'instant'});}
-  document.querySelectorAll('.nav a,[href^="#"]').forEach(a=>{const target=(a.getAttribute('href')||'').slice(1);if(['home','move','nourish','habits','progress','garden'].includes(target))a.addEventListener('click',e=>{if(app.style.display!=='none'){e.preventDefault();showScreen(target);}});});
-  async function refresh(){const {data,error}=await bloomzySupabase.auth.getSession();if(error){msg.textContent=error.message;return;}const user=data.session&&data.session.user;auth.style.display=user?'none':'flex';app.style.display=user?'block':'none';nav.classList.toggle('visible',!!user);bar.hidden=!user;if(user){const display=user.user_metadata?.full_name||user.email||'lovely';document.getElementById('account-greeting').textContent='Hi, '+display+' 💗';showScreen('home');}}
-  form.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('account-email').value.trim();const password=document.getElementById('account-password').value;const name=document.getElementById('account-name').value.trim();msg.textContent=mode==='signup'?'Creating your account…':'Signing you in…';document.getElementById('auth-submit').disabled=true;try{let result;if(mode==='signup'){result=await bloomzySupabase.auth.signUp({email,password,options:{data:{full_name:name}}});}else{result=await bloomzySupabase.auth.signInWithPassword({email,password});}if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Almost there! Please check your email to confirm your account, then come back and sign in. 💌';}else{msg.textContent='Welcome to Bloomzy! 🌸';await refresh();}}catch(err){msg.textContent=err.message||'Something went wrong. Please try again.';}finally{document.getElementById('auth-submit').disabled=false;}});
-  document.getElementById('forgot-password').addEventListener('click',async()=>{const email=document.getElementById('account-email').value.trim();if(!email){msg.textContent='Enter your email address first, then tap Forgot password.';return;}msg.textContent='Sending password reset email…';const {error}=await bloomzySupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});msg.textContent=error?error.message:'Check your email for a password reset link. 💗';});
-  document.getElementById('bloomzy-logout-button').addEventListener('click',async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)msg.textContent=error.message;await refresh();});
-  
-
-  // Edha's friendly in-app encouragement. 
-  
-bloomzySupabase.auth.onAuthStateChange((event, session)=>{
-  if(event === 'PASSWORD_RECOVERY'){
-    auth.style.display = 'flex';
-    app.style.display = 'none';
-    nav.classList.remove('visible');
-    bar.hidden = true;
-    form.style.display = 'none';
-    document.querySelector('.auth-tabs').style.display = 'none';
-    document.getElementById('forgot-password').style.display = 'none';
-    document.getElementById('auth-heading').textContent = 'Create a new password 💗';
-    document.getElementById('password-reset-panel').style.display = 'block';
-  }
-
-  if(event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'INITIAL_SESSION'){
-    const user = session?.user;
-    auth.style.display = user ? 'none' : 'flex';
-    app.style.display = user ? 'block' : 'none';
-    nav.classList.toggle('visible', !!user);
-    bar.hidden = !user;
-    if(user){
-      const display = user.user_metadata?.full_name || user.email || 'lovely';
-      document.getElementById('account-greeting').textContent = 'Hi, ' + display + ' 💗';
-      showScreen('home');
-    }
-  }
-});
-
-document.getElementById('password-reset-form').addEventListener('submit', async (e)=>{
-  e.preventDefault();
-
-  const password = document.getElementById('new-password').value;
-  const confirm = document.getElementById('confirm-new-password').value;
-  const message = document.getElementById('password-reset-message');
-
-  if(password !== confirm){
-    message.textContent = 'Your passwords do not match. 💗';
-    return;
-  }
-
-  message.textContent = 'Saving your new password…';
-
-  const {error} = await bloomzySupabase.auth.updateUser({
-    password: password
-  });
-
-  if(error){
-    message.textContent = error.message;
-    return;
-  }
-
-  message.textContent = 'Your password has been updated! Welcome to Bloomzy. 🌸';
-  document.getElementById('password-reset-panel').style.display = 'none';
-  await refresh();
-});
+(() => {
+ const $ = id => document.getElementById(id);
+ const auth = $("bloomzy-auth"), app = $("bloomzy-app"), nav = $("bloomzy-nav");
+ const form = $("bloomzy-auth-form"), authMsg = $("bloomzy-auth-message");
+ let authMode = "signup", recoveryMode = false;
+ const safeRead = (key, fallback) => { try { const v=localStorage.getItem(key); return v===null?fallback:JSON.parse(v); } catch { return fallback; } };
+ const today = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+ const key = name => `bloomzy-${name}-${today()}`;
+ function setMode(mode){
+  authMode=mode; $("name-field").classList.toggle("hidden",mode!=="signup");
+  $("show-signup").classList.toggle("active",mode==="signup"); $("show-login").classList.toggle("active",mode==="login");
+  $("auth-heading").textContent=mode==="signup"?"Your little world of wellbeing 💗":"Welcome back, lovely! 🌸";
+  $("auth-submit").textContent=mode==="signup"?"Create my account 🌷":"Sign in 💗";
+  $("account-password").autocomplete=mode==="signup"?"new-password":"current-password"; authMsg.textContent="";
+ }
+ $("show-signup").addEventListener("click",()=>setMode("signup"));
+ $("show-login").addEventListener("click",()=>setMode("login"));
+ function showScreen(id){
+  const valid=["home","move","nourish","habits","progress","garden"]; if(!valid.includes(id))id="home";
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active-screen",s.id===id));
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.screen===id));
+  history.replaceState(null,"",`#${id}`); window.scrollTo({top:0,behavior:"instant"});
+ }
+ document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showScreen(a.dataset.screen);}));
+ async function refreshSession(){
+  const {data,error}=await bloomzySupabase.auth.getSession();
+  if(error){authMsg.textContent=error.message;return;}
+  const user=data.session?.user;
+  auth.classList.toggle("hidden",!!user); app.classList.toggle("hidden",!user); nav.classList.toggle("visible",!!user);
+  if(user){$("account-greeting").textContent=`Hi, ${user.user_metadata?.full_name||user.email||"lovely"} 💗`;showScreen("home");}
+ }
+ form.addEventListener("submit",async e=>{
+  e.preventDefault(); const email=$("account-email").value.trim(), password=$("account-password").value;
+  $("auth-submit").disabled=true; authMsg.textContent=authMode==="signup"?"Creating your account…":"Signing you in…";
+  try{
+   let result;
+   if(authMode==="signup") result=await bloomzySupabase.auth.signUp({email,password,options:{data:{full_name:$("account-name").value.trim()}}});
+   else result=await bloomzySupabase.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+   if(authMode==="signup"&&!result.data.session) authMsg.textContent="Your account has been created. Check your email if confirmation is enabled, then sign in. 💌";
+   else {authMsg.textContent="Welcome to Bloomzy! 🌸";await refreshSession();}
+  }catch(err){authMsg.textContent=err.message||"Something went wrong. Please try again.";}
+  finally{$("auth-submit").disabled=false;}
+ });
+ $("forgot-password").addEventListener("click",async()=>{
+  const email=$("account-email").value.trim(); if(!email){authMsg.textContent="Enter your email address first, then tap Forgot password.";return;}
+  authMsg.textContent="Sending password reset email…";
+  const {error}=await bloomzySupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+  authMsg.textContent=error?error.message:"Check your email for a password reset link. 💗";
+ });
+ function enterRecovery(){
+  recoveryMode=true; auth.classList.remove("hidden");app.classList.add("hidden");nav.classList.remove("visible");
+  form.classList.add("hidden");document.querySelector(".auth-tabs").classList.add("hidden");$("forgot-password").classList.add("hidden");
+  $("auth-heading").textContent="Create a new password 💗";$("password-reset-panel").classList.remove("hidden");
+ }
+ bloomzySupabase.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){enterRecovery();return;}
+  if(event==="SIGNED_OUT"){recoveryMode=false;form.classList.remove("hidden");document.querySelector(".auth-tabs").classList.remove("hidden");$("forgot-password").classList.remove("hidden");$("password-reset-panel").classList.add("hidden");setMode("login");}
+  if(event==="SIGNED_IN"&&!recoveryMode){auth.classList.add("hidden");app.classList.remove("hidden");nav.classList.add("visible");$("account-greeting").textContent=`Hi, ${session?.user?.user_metadata?.full_name||session?.user?.email||"lovely"} 💗`;showScreen("home");}
+ });
+ $("password-reset-form").addEventListener("submit",async e=>{
+  e.preventDefault();const p=$("new-password").value,c=$("confirm-new-password").value,m=$("password-reset-message");
+  if(p.length<6){m.textContent="Please use at least 6 characters.";return;}if(p!==c){m.textContent="Your passwords do not match. 💗";return;}
+  m.textContent="Saving your new password…";
+  const {error}=await bloomzySupabase.auth.updateUser({password:p});
+  if(error){m.textContent=error.message;return;}
+  m.textContent="Your password has been updated. You can now continue to Bloomzy. 🌸";
+  recoveryMode=false; $("password-reset-panel").classList.add("hidden");form.classList.remove("hidden");document.querySelector(".auth-tabs").classList.remove("hidden");$("forgot-password").classList.remove("hidden");
+  await refreshSession();
+ });
+ $("bloomzy-logout-button").addEventListener("click",async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)authMsg.textContent=error.message;});
+ // Daily encouragement and Ask Edha
+ const sayings=["You don't have to bloom overnight. Every little step helps you grow. 💗","Be proud of yourself for showing up today. 🌸","Rest is productive too. Give yourself kindness today. 💕","Small steps can lead to beautiful changes. 🌷","Today is another chance to care for yourself. 💗"];
+ $("dailyMessage").textContent=sayings[Math.floor(Date.now()/86400000)%sayings.length];
+ $("edha-chat-form").addEventListener("submit",e=>{
+  e.preventDefault();const q=$("edha-chat-input").value.trim().toLowerCase();if(!q)return;
+  let answer="I'm cheering you on. Choose one small, kind step that feels manageable today. 💗";
+  if(/sad|low|upset|stress|anxious|tired/.test(q))answer="I'm sorry things feel heavy. Take a gentle breath, have a little water, and give yourself permission to slow down. You don't have to do everything today. 💗";
+  else if(/water|drink/.test(q))answer="A little sip is a lovely start. Your water tracker is on the Home screen. 💧";
+  else if(/exercise|workout|move|walk/.test(q))answer="Movement can be gentle. A short comfortable walk or a few stretches count too. Stop if anything hurts. 🌷";
+  else if(/food|eat|meal|recipe/.test(q))answer="Have a look in Nourish for meal inspiration, and choose something you enjoy. 🥗";
+  else if(/happy|good|great|excited/.test(q))answer="I love hearing that! Celebrate the little wins — they matter. 🦋";
+  $("edha-chat-reply").textContent=answer;$("edha-chat-input").value="";
+ });
+ // Water tracker
+ let glasses=Math.max(0,Number(localStorage.getItem(key("water"))||0));
+ function renderWater(){const ml=glasses*250;$("water").textContent=`${glasses} ${glasses===1?"glass":"glasses"}`;$("waterVolume").textContent=`${ml} ml · ${(ml/1000).toFixed(2)} L`;}
+ $("add-water").addEventListener("click",()=>{glasses++;localStorage.setItem(key("water"),glasses);renderWater();});
+ $("remove-water").addEventListener("click",()=>{glasses=Math.max(0,glasses-1);localStorage.setItem(key("water"),glasses);renderWater();});renderWater();
+ // Steps
+ let stepGoal=Number(localStorage.getItem("bloomzy-step-goal")||10000),steps=Number(localStorage.getItem(key("steps"))||0);
+ function renderSteps(){$("stepGoal").value=String(stepGoal);$("stepCount").textContent=steps.toLocaleString();$("stepGoalText").textContent=stepGoal.toLocaleString();$("homeSteps").textContent=`${steps.toLocaleString()} / ${stepGoal.toLocaleString()} steps`;$("stepProgressBar").style.width=Math.min(100,steps/stepGoal*100)+"%";}
+ $("stepGoal").addEventListener("change",()=>{stepGoal=Number($("stepGoal").value);localStorage.setItem("bloomzy-step-goal",stepGoal);renderSteps();});
+ $("save-steps").addEventListener("click",()=>{const v=Number($("stepInput").value);if(!Number.isInteger(v)||v<0||v>200000){$("stepMessage").textContent="Please enter a valid step count.";return;}steps=v;localStorage.setItem(key("steps"),steps);$("stepMessage").textContent=steps>=stepGoal?"You reached your step goal! Wonderful work. 🌷":"Your steps have been saved. Every step counts! 💗";$("stepInput").value="";renderSteps();});renderSteps();
+ // Habits
+ const habitIds=["h1","h2","h3","h4","h5"],savedHabits=safeRead(key("habits"),[]);
+ habitIds.forEach((id,i)=>{$(id).checked=savedHabits[i]===true;$(id).addEventListener("change",saveHabits);});
+ function saveHabits(){const vals=habitIds.map(id=>$(id).checked);localStorage.setItem(key("habits"),JSON.stringify(vals));$("habitProgress").textContent=`${vals.filter(Boolean).length} of 5 habits completed`;}
+ saveHabits();
+ // Weekly movement selector and activity
+ const dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],days=safeRead("bloomzy-selected-days",["Mon","Tue","Thu","Sat"]);
+ const dayGrid=$("dayGrid");dayNames.forEach(d=>{const b=document.createElement("button");b.type="button";b.textContent=d;b.classList.toggle("active",days.includes(d));b.addEventListener("click",()=>{const i=days.indexOf(d);if(i>=0)days.splice(i,1);else days.push(d);b.classList.toggle("active",days.includes(d));localStorage.setItem("bloomzy-selected-days",JSON.stringify(days));});dayGrid.append(b);});
+ $("save-workout").addEventListener("click",()=>{if(!$("workout-done").checked){$("workoutMessage").textContent="Tick the box when you've completed your chosen activity.";return;}localStorage.setItem(key("workout"),"done");$("workoutMessage").textContent="Lovely job showing up for yourself! 🌸";});
+ // Nourish recipe inspiration and notes
+ const recipeData=[
+  {name:"Vegetable Poha",type:"Breakfast · Indian · Vegetarian",desc:"Flattened rice with peas, peanuts, lemon and curry leaves.",steps:"Rinse poha briefly. Soften onion, peas and spices in a little oil. Fold in poha, warm through and finish with lemon."},
+  {name:"Nepali Dal Bhat",type:"Lunch or dinner · Nepali · Vegetarian",desc:"Rice, lentil dal and seasonal vegetable tarkari.",steps:"Cook rice. Simmer lentils with turmeric until soft. Cook seasonal vegetables with onion, garlic and cumin. Serve together."},
+  {name:"Vegetable Momo",type:"Snack · Nepali · Vegetarian",desc:"Steamed dumplings with cabbage, carrot and a tomato dip.",steps:"Mix finely chopped vegetables with ginger and seasoning. Fill wrappers, seal and steam until cooked. Serve with tomato chutney."},
+  {name:"Paneer Curry",type:"Dinner · Indian · Vegetarian · Protein",desc:"Paneer in a gently spiced tomato gravy.",steps:"Soften onion, add ginger-garlic and spices, then tomatoes. Cook until saucy, add paneer and simmer gently. Serve with roti or rice."},
+  {name:"Egg Bhurji",type:"Breakfast · Indian · Protein",desc:"Soft scrambled eggs with tomato, onion and spinach.",steps:"Soften onion and tomato with cumin. Add spinach, then beaten eggs. Stir gently until fully set and serve with roti."}
+ ];
+ function renderRecipes(){const q=$("recipeSearch").value.trim().toLowerCase();$("recipe-list").innerHTML="";const found=recipeData.filter(r=>(r.name+" "+r.type+" "+r.desc).toLowerCase().includes(q));if(!found.length){$("recipe-list").textContent="No matching ideas yet. Try another search.";return;}found.forEach(r=>{const card=document.createElement("article");card.className="recipe";const h=document.createElement("h3");h.textContent=r.name;const meta=document.createElement("p");meta.className="small";meta.textContent=r.type;const desc=document.createElement("p");desc.textContent=r.desc;const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="View simple method";const method=document.createElement("p");method.textContent=r.steps;details.append(summary,method);card.append(h,meta,desc,details);$("recipe-list").append(card);});}
+ $("recipeSearch").addEventListener("input",renderRecipes);renderRecipes();
+ $("save-meal-note").addEventListener("click",()=>{localStorage.setItem("bloomzy-meal-note",$("meal-note").value);$("meal-note-status").textContent="Your meal note has been saved on this device. 💗";});
+ $("meal-note").value=localStorage.getItem("bloomzy-meal-note")||"";
+ // Weight entries and reflections
+ function renderWeights(){const records=safeRead("bloomzy-weight-history",[]);$("weightHistory").innerHTML="";records.slice().reverse().forEach(r=>{const div=document.createElement("div");div.className="list-row";const date=document.createElement("span");date.textContent=r.date;const val=document.createElement("strong");val.textContent=r.weight+" kg";div.append(date,val);$("weightHistory").append(div);});if(!records.length)$("weightHistory").textContent="No entries saved yet.";}
+ $("save-weight").addEventListener("click",()=>{const w=Number($("currentWeight").value);if(!Number.isFinite(w)||w<1||w>500){$("weightMessage").textContent="Please enter a valid weight in kg.";return;}const records=safeRead("bloomzy-weight-history",[]);records.push({date:today(),weight:w});localStorage.setItem("bloomzy-weight-history",JSON.stringify(records));$("currentWeight").value="";$("weightMessage").textContent="Your entry has been saved. 💗";renderWeights();});renderWeights();
+ $("reflection").value=localStorage.getItem(key("reflection"))||"";
+ $("save-reflection").addEventListener("click",()=>{localStorage.setItem(key("reflection"),$("reflection").value);$("reflectionMessage").textContent="Your reflection has been saved. 🌷";});
+ // Garden points and theme
+ let points=Number(localStorage.getItem("bloomzy-points")||0),flowers=Number(localStorage.getItem("bloomzy-flowers")||3),theme=Number(localStorage.getItem("bloomzy-garden-theme")||0);
+ const themes=["🌱 🌷 🌼 🌸 🦋","🌸 🌺 🌷 🦋 💗","🌿 🌻 🍀 🌼 🐝","✨ 🌙 💜 🦋 🌟"];
+ function renderGarden(){$("bloomPointBalance").textContent=points;$("gardenCanvas").textContent=themes[theme%themes.length]+" ".repeat(Math.max(0,flowers-3))+"🌷".repeat(Math.min(12,Math.max(0,flowers-3)));}
+ $("plant-flower").addEventListener("click",()=>{if(points<10){$("gardenMessage").textContent="You need 10 Bloom Points to plant a flower. Keep caring for yourself!";return;}points-=10;flowers++;localStorage.setItem("bloomzy-points",points);localStorage.setItem("bloomzy-flowers",flowers);$("gardenMessage").textContent="A new flower has bloomed! 🌸";renderGarden();});
+ $("garden-theme").addEventListener("click",()=>{theme=(theme+1)%themes.length;localStorage.setItem("bloomzy-garden-theme",theme);renderGarden();});
+ renderGarden();
+ // Start the app from a stored session, or show the account screen.
+ refreshSession();
+ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Bloomzy offline setup:",err)));}
 })();
-
-  
- 
+</script>
+</body>
+</html>
