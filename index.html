@@ -791,9 +791,34 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     }
   }
 });
-  // Edha's friendly in-app encouragement. This is a scripted companion, not a live AI chat.
-  const edhaForm=document.getElementById('edha-chat-form');if(edhaForm){edhaForm.addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('edha-chat-input'),reply=document.getElementById('edha-chat-reply');const q=input.value.trim();if(!q)return;const lower=q.toLowerCase();let answer='I’m glad you shared that with me. Take one gentle step at a time — you don’t have to do everything today. 💗';if(/sad|stress|anxious|tired|bad/.test(lower))answer='Sending you a big gentle hug. It’s okay to slow down, rest and ask someone you trust for support. You matter. 🌷';else if(/water|drink/.test(lower))answer='A little sip of water can be a lovely place to start. No pressure — one small step! 💧';else if(/workout|move|exercise/.test(lower))answer='Choose movement that feels kind to your body today, even if it’s just a short stretch or walk. 🦋';else if(/food|eat|meal/.test(lower))answer='Let’s choose something nourishing that you enjoy. Food is care, not a test. 🥗';else if(/thank/.test(lower))answer='Always, lovely! I’m cheering you on. 🌸';reply.textContent=answer;input.value='';});}
-  refresh();
-})();
-</script>
-</body></html>
+  // Edha's friendly in-app encouragement. 
+  
+bloomzySupabase.auth.onAuthStateChange((event, session)=>{
+  if(event === 'PASSWORD_RECOVERY'){
+    auth.style.display = 'flex';
+    app.style.display = 'none';
+    nav.classList.remove('visible');
+    bar.hidden = true;
+    form.style.display = 'none';
+    document.querySelector('.auth-tabs').style.display = 'none';
+    document.getElementById('forgot-password').style.display = 'none';
+    document.getElementById('auth-heading').textContent = 'Create a new password 💗';
+    document.getElementById('password-reset-panel').style.display = 'block';
+  }
+
+  if(event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'INITIAL_SESSION'){
+    const user = session?.user;
+    auth.style.display = user ? 'none' : 'flex';
+    app.style.display = user ? 'block' : 'none';
+    nav.classList.toggle('visible', !!user);
+    bar.hidden = !user;
+    if(user){
+      const display = user.user_metadata?.full_name || user.email || 'lovely';
+      document.getElementById('account-greeting').textContent = 'Hi, ' + display + ' 💗';
+      showScreen('home');
+    }
+  }
+});
+
+  
+ 
