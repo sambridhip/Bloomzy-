@@ -171,19 +171,131 @@ const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
   auth.classList.remove("hidden");
   authMsg.textContent="You have signed out successfully.";
 });
- // Daily encouragement and Ask Edha
- const sayings=["You don't have to bloom overnight. Every little step helps you grow. 💗","Be proud of yourself for showing up today. 🌸","Rest is productive too. Give yourself kindness today. 💕","Small steps can lead to beautiful changes. 🌷","Today is another chance to care for yourself. 💗"];
- $("dailyMessage").textContent=sayings[Math.floor(Date.now()/86400000)%sayings.length];
- $("edha-chat-form").addEventListener("submit",e=>{
-  e.preventDefault();const q=$("edha-chat-input").value.trim().toLowerCase();if(!q)return;
-  let answer="I'm cheering you on. Choose one small, kind step that feels manageable today. 💗";
-  if(/sad|low|upset|stress|anxious|tired/.test(q))answer="I'm sorry things feel heavy. Take a gentle breath, have a little water, and give yourself permission to slow down. You don't have to do everything today. 💗";
-  else if(/water|drink/.test(q))answer="A little sip is a lovely start. Your water tracker is on the Home screen. 💧";
-  else if(/exercise|workout|move|walk/.test(q))answer="Movement can be gentle. A short comfortable walk or a few stretches count too. Stop if anything hurts. 🌷";
-  else if(/food|eat|meal|recipe/.test(q))answer="Have a look in Nourish for meal inspiration, and choose something you enjoy. 🥗";
-  else if(/happy|good|great|excited/.test(q))answer="I love hearing that! Celebrate the little wins — they matter. 🦋";
-  $("edha-chat-reply").textContent=answer;$("edha-chat-input").value="";
- });
+
+// Daily encouragement and Ask Edha
+const sayings=[
+ "You don't have to bloom overnight. Every little step helps you grow. 💗",
+ "Be proud of yourself for showing up today. 🌸",
+ "Rest is productive too. Give yourself kindness today. 💕",
+ "Small steps can lead to beautiful changes. 🌷",
+ "Today is another chance to care for yourself. 💗"
+];
+
+$("dailyMessage").textContent=sayings[Math.floor(Date.now()/86400000)%sayings.length];
+
+const edhaReplies = [
+ {
+  words:["sad","low","upset","cry","lonely"],
+  replies:[
+   "Oh sweetheart, I'm here with you. What's been making you feel this way? 💗",
+   "It's okay not to feel okay. Would you like to tell me about it? 🌷",
+   "You deserve kindness today. What's one little thing that might comfort you?"
+  ]
+ },
+ {
+  words:["stress","anxious","worried","overwhelmed"],
+  replies:[
+   "Let's take a breath together. What's worrying you most right now? 💕",
+   "You don't have to solve everything today. What's one thing we can make easier?",
+   "I'm listening. Would a little breathing exercise help?"
+  ]
+ },
+ {
+  words:["tired","sleep","exhausted","rest"],
+  replies:[
+   "Your body might be asking for a break. Have you had enough rest lately? 🌙",
+   "Rest is self-care too! Could you make a little time to relax today?",
+   "Let's take things slowly. What's been taking up your energy?"
+  ]
+ },
+ {
+  words:["happy","good","great","excited","amazing"],
+  replies:[
+   "That makes me smile! 🦋 What made your day special?",
+   "I love this energy! What's the best thing that happened today?",
+   "You deserve these happy moments! Tell me more! 💗"
+  ]
+ },
+ {
+  words:["water","drink","hydration"],
+  replies:[
+   "Hydration check! 💧 Have you had a glass of water recently?",
+   "Let's take a little sip together. How is your water goal going?",
+   "Every sip counts! Are you keeping up with your water tracker?"
+  ]
+ },
+ {
+  words:["exercise","workout","move","walk","fitness"],
+  replies:[
+   "Let's get moving gently! What kind of movement do you enjoy most?",
+   "Even five minutes counts. Would you prefer a walk or some stretching?",
+   "Movement should feel good, not like punishment. What's your favourite way to move?"
+  ]
+ },
+ {
+  words:["food","eat","meal","recipe","hungry"],
+  replies:[
+   "Let's nourish your body! What kind of food are you craving today? 🥗",
+   "Food is also about enjoyment. Have you tried anything delicious lately?",
+   "Would you like something quick and easy, or something fun to cook?"
+  ]
+ },
+ {
+  words:["habit","routine","goal","progress"],
+  replies:[
+   "Little habits grow into lovely routines. Which habit are you working on?",
+   "I'm cheering you on! What's one small goal for today?",
+   "Progress isn't always a straight line. What's something you're proud of?"
+  ]
+ },
+ {
+  words:["hello","hi","hey","hiya"],
+  replies:[
+   "Hiii! 🌸 How are you feeling today?",
+   "Hello, lovely! What's on your mind?",
+   "There you are! Tell me, how has your day been?"
+  ]
+ },
+ {
+  words:["thank","thanks"],
+  replies:[
+   "Always here to cheer you on! 💗 What else is on your mind?",
+   "Aww, you're welcome! How are you feeling now? 🌷"
+  ]
+ }
+];
+
+$("edha-chat-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=$("edha-chat-input");
+ const q=input.value.trim().toLowerCase();
+ if(!q)return;
+
+ let options=[
+  "I'm listening! Can you tell me a little more? 💗",
+  "That's interesting! How does that make you feel?",
+  "I'm here for you. What would you like to focus on today? 🌸",
+  "Let's take this one step at a time. What do you think would help?",
+  "Tell me more! I want to hear what's on your mind. 🦋"
+ ];
+
+ const category=edhaReplies.find(item=>
+  item.words.some(word=>q.includes(word))
+ );
+
+ if(category) options=category.replies;
+
+ const previous=$("edha-chat-reply").textContent;
+ let answer=options[Math.floor(Math.random()*options.length)];
+
+ if(options.length>1 && answer===previous){
+  answer=options[(options.indexOf(answer)+1)%options.length];
+ }
+
+ $("edha-chat-reply").textContent=answer;
+ input.value="";
+});
+
  // Water tracker
  let glasses=Math.max(0,Number(localStorage.getItem(key("water"))||0));
  function renderWater(){const ml=glasses*250;$("water").textContent=`${glasses} ${glasses===1?"glass":"glasses"}`;$("waterVolume").textContent=`${ml} ml · ${(ml/1000).toFixed(2)} L`;}
