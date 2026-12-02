@@ -777,20 +777,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   document.getElementById('forgot-password').addEventListener('click',async()=>{const email=document.getElementById('account-email').value.trim();if(!email){msg.textContent='Enter your email address first, then tap Forgot password.';return;}msg.textContent='Sending password reset email…';const {error}=await bloomzySupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});msg.textContent=error?error.message:'Check your email for a password reset link. 💗';});
   document.getElementById('bloomzy-logout-button').addEventListener('click',async()=>{const {error}=await bloomzySupabase.auth.signOut();if(error)msg.textContent=error.message;await refresh();});
   
-  bloomzySupabase.auth.onAuthStateChange((event, session)=>{
-  if(event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'INITIAL_SESSION'){
-    const user = session?.user;
-    auth.style.display = user ? 'none' : 'flex';
-    app.style.display = user ? 'block' : 'none';
-    nav.classList.toggle('visible', !!user);
-    bar.hidden = !user;
-    if(user){
-      const display = user.user_metadata?.full_name || user.email || 'lovely';
-      document.getElementById('account-greeting').textContent = 'Hi, ' + display + ' 💗';
-      showScreen('home');
-    }
-  }
-});
+
   // Edha's friendly in-app encouragement. 
   
 bloomzySupabase.auth.onAuthStateChange((event, session)=>{
@@ -818,6 +805,34 @@ bloomzySupabase.auth.onAuthStateChange((event, session)=>{
       showScreen('home');
     }
   }
+});
+
+document.getElementById('password-reset-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+
+  const password = document.getElementById('new-password').value;
+  const confirm = document.getElementById('confirm-new-password').value;
+  const message = document.getElementById('password-reset-message');
+
+  if(password !== confirm){
+    message.textContent = 'Your passwords do not match. 💗';
+    return;
+  }
+
+  message.textContent = 'Saving your new password…';
+
+  const {error} = await bloomzySupabase.auth.updateUser({
+    password: password
+  });
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Your password has been updated! Welcome to Bloomzy. 🌸';
+  document.getElementById('password-reset-panel').style.display = 'none';
+  await refresh();
 });
 
   
