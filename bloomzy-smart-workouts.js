@@ -88,9 +88,7 @@
       hard: "Add a resistance band"
     }
   ];
-
   const levels = {
-```javascript
 Beginner: {
   index: 0,
   description: "Gentle movements to build confidence, strength and fitness.",
@@ -353,7 +351,6 @@ Beginner: {
       save();
       showHome();
     };
-javascript
 const days = [1, 3, 5, 7, 9, 11, 13];
 const plan = panel.querySelector("#bw-plan");
 
