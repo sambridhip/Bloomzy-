@@ -351,43 +351,50 @@ Beginner: {
       save();
       showHome();
     };
-const days = [1, 3, 5, 7, 9, 11, 13];
+const schedule = [
+  "Leg Day",
+  "Rest Day",
+  "Arm Day",
+  "Rest Day",
+  "Leg Day",
+  "Rest Day",
+  "Arm Day",
+  "Rest Day",
+  "Leg Day",
+  "Rest Day",
+  "Arm Day",
+  "Rest Day",
+  "Full Body",
+  "Rest Day"
+];
 const plan = panel.querySelector("#bw-plan");
 
-days.forEach((day, i) => {
+schedule.forEach((workout, i) => {
+  const day = i + 1;
       const completed = data.done.includes(day);
       const item = document.createElement("div");
       item.className = "exercise";
 
       const title = document.createElement("strong");
-      title.textContent = `Day ${day} — Workout ${i + 1}`;
+      title.textContent = `Day ${day} — ${workout}`;
+const status = document.createElement("p");
 
-      const status = document.createElement("p");
-      status.textContent = completed
-        ? "✓ Completed"
-        : "Ready to start";
+if (workout === "Rest Day") {
+  status.textContent = "Rest and recover 🌿";
+  item.append(title, status);
+} else {
+  status.textContent = completed
+    ? "✓ Completed"
+    : "Ready to start";
 
-      const start = document.createElement("button");
-      start.textContent = completed ? "View workout" : "Start workout";
-      start.onclick = () => showWorkout(day, i);
+  const start = document.createElement("button");
+  start.textContent = completed ? "View workout" : "Start workout";
+  start.onclick = () => showWorkout(day, i);
 
-      item.append(title, status, start);
-      plan.appendChild(item);
-    });
-  }
+  item.append(title, status, start);
+}
 
-  function showWorkout(day, index) {
-    stopTimers();
-
-    const level = levels[data.level] || levels.Beginner;
-    const workout = level.workouts[index % level.workouts.length];
-
-    panel.innerHTML = `
-      <button id="bw-back">← Back to plan</button>
-      <h2>Day ${day} workout</h2>
-      <p>${data.level} level · ${data.gear === "home" ? "Home workout" : data.gear === "homeplus" ? "Home Plus" : "Gym"}</p>
-      <p>Warm up gently before starting. Take breaks when needed.</p>
-    `;
+plan.appendChild(item);
 
     panel.querySelector("#bw-back").onclick = showHome;
 
