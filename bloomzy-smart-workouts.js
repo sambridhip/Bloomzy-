@@ -462,7 +462,6 @@
       save();
       showHome();
     };
-
     panel.appendChild(finish);
   }
 
