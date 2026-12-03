@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const exercises = [
+ const exercises = [
     {
       name: "Squats",
       reps: ["2 × 10", "3 × 12", "3 × 15"],
