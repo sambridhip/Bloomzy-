@@ -1,8 +1,9 @@
-/* BLOOMZY SMART WORKOUTS — IMPROVED */
+
+/* BLOOMZY MOVE — CLEAN 14-DAY WORKOUT PLAN */
 (function () {
   "use strict";
 
- const exercises = [
+  const exercises = [
     {
       name: "Squats",
       reps: ["2 × 10", "3 × 12", "3 × 15"],
@@ -88,40 +89,43 @@
       hard: "Add a resistance band"
     }
   ];
+
   const levels = {
-Beginner: {
-  index: 0,
-  description: "Gentle movements to build confidence, strength and fitness.",
-  workouts: [
-    [0, 2, 3, 5],
-    [4, 7, 11, 9],
-    [1, 2, 5, 8],
-    [3, 4, 7, 11],
-    [0, 5, 8, 9],
-    [1, 2, 4, 7],
-    [0, 3, 5, 11]
-  ]
-},
+    Beginner: {
+      index: 0,
+      description: "Gentle movements to build confidence, strength and fitness."
+    },
     Intermediate: {
       index: 1,
-      description: "Build strength, endurance and muscle tone.",
-      workouts: [
-        [0, 1, 2, 3],
-        [4, 6, 7, 9],
-        [0, 2, 8, 11],
-        [1, 3, 6, 10]
-      ]
+      description: "Build strength, endurance and muscle tone."
     },
     Advanced: {
       index: 2,
-      description: "A more challenging strength and conditioning routine.",
-      workouts: [
-        [0, 1, 2, 9],
-        [3, 6, 7, 10],
-        [0, 1, 8, 11],
-        [2, 4, 6, 9]
-      ]
+      description: "A more challenging strength and conditioning routine."
     }
+  };
+
+  const schedule = [
+    "Leg Day",
+    "Rest Day",
+    "Arm Day",
+    "Rest Day",
+    "Leg Day",
+    "Rest Day",
+    "Arm Day",
+    "Rest Day",
+    "Leg Day",
+    "Rest Day",
+    "Arm Day",
+    "Rest Day",
+    "Full Body",
+    "Rest Day"
+  ];
+
+  const workouts = {
+    "Leg Day": [0, 1, 2, 8, 11],
+    "Arm Day": [3, 6, 10, 4, 7],
+    "Full Body": [0, 2, 3, 5, 6, 8, 9]
   };
 
   const storageKey = "bloomzySmartWorkouts";
@@ -271,7 +275,7 @@ Beginner: {
     stopTimers();
     panel.hidden = true;
   }
-  
+
   function showHome() {
     stopTimers();
 
@@ -351,54 +355,65 @@ Beginner: {
       save();
       showHome();
     };
-const schedule = [
-  "Leg Day",
-  "Rest Day",
-  "Arm Day",
-  "Rest Day",
-  "Leg Day",
-  "Rest Day",
-  "Arm Day",
-  "Rest Day",
-  "Leg Day",
-  "Rest Day",
-  "Arm Day",
-  "Rest Day",
-  "Full Body",
-  "Rest Day"
-];
-const plan = panel.querySelector("#bw-plan");
 
-schedule.forEach((workout, i) => {
-  const day = i + 1;
+    const plan = panel.querySelector("#bw-plan");
+
+    schedule.forEach((workout, i) => {
+      const day = i + 1;
       const completed = data.done.includes(day);
       const item = document.createElement("div");
       item.className = "exercise";
 
       const title = document.createElement("strong");
       title.textContent = `Day ${day} — ${workout}`;
-const status = document.createElement("p");
 
-if (workout === "Rest Day") {
-  status.textContent = "Rest and recover 🌿";
-  item.append(title, status);
-} else {
-  status.textContent = completed
-    ? "✓ Completed"
-    : "Ready to start";
+      const status = document.createElement("p");
 
-  const start = document.createElement("button");
-  start.textContent = completed ? "View workout" : "Start workout";
-  start.onclick = () => showWorkout(day, i);
+      if (workout === "Rest Day") {
+        status.textContent = "Rest and recover 🌿";
+        item.append(title, status);
+      } else {
+        status.textContent = completed
+          ? "✓ Completed"
+          : "Ready to start";
 
-  item.append(title, status, start);
-}
+        const start = document.createElement("button");
+        start.textContent = completed ? "View workout" : "Start workout";
+        start.onclick = () => showWorkout(day);
 
-plan.appendChild(item);
+        item.append(title, status, start);
+      }
+
+      plan.appendChild(item);
+    });
+  }
+
+  function showWorkout(day) {
+    stopTimers();
+
+    const level = levels[data.level] ? data.level : "Beginner";
+    const dayType = schedule[day - 1];
+    const selectedExercises = workouts[dayType];
+
+    if (!selectedExercises) {
+      showHome();
+      return;
+    }
+
+    panel.innerHTML = `
+      <button id="bw-back">← Back to plan</button>
+      <h2>Day ${day} — ${dayType}</h2>
+      <p>${level} level · ${data.gear === "home"
+        ? "Home workout"
+        : data.gear === "homeplus"
+        ? "Home Plus"
+        : "Gym"}</p>
+      <p>Warm up gently before starting. Take breaks when needed.</p>
+    `;
 
     panel.querySelector("#bw-back").onclick = showHome;
 
-    workout.forEach(exerciseIndex => {
+    selectedExercises.forEach(exerciseIndex => {
       const ex = exercises[exerciseIndex];
       const card = document.createElement("div");
       card.className = "exercise";
@@ -422,7 +437,6 @@ plan.appendChild(item);
       video.href =
         "https://www.youtube.com/results?search_query=" +
         encodeURIComponent(ex.name + " exercise demonstration proper form");
-
       video.target = "_blank";
       video.rel = "noopener noreferrer";
       video.textContent = "▶ Watch exercise demonstration";
@@ -450,8 +464,14 @@ plan.appendChild(item);
       };
 
       card.append(
-        title, reps, how, easier, harder, video,
-        document.createElement("br"), rest
+        title,
+        reps,
+        how,
+        easier,
+        harder,
+        video,
+        document.createElement("br"),
+        rest
       );
 
       panel.appendChild(card);
@@ -469,6 +489,7 @@ plan.appendChild(item);
       save();
       showHome();
     };
+
     panel.appendChild(finish);
   }
 
@@ -479,4 +500,3 @@ plan.appendChild(item);
 
   window.addEventListener("pagehide", stopTimers);
 })();
-
