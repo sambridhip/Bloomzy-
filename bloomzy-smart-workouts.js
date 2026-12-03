@@ -90,17 +90,20 @@
   ];
 
   const levels = {
+```javascript
 Beginner: {
   index: 0,
-  description: "A gentle introduction...",
+  description: "Gentle movements to build confidence, strength and fitness.",
   workouts: [
-    [0, 1, 2, 3],
-    [3, 4, 5, 6],
-    [0, 1, 8, 9],
-    [2, 4, 6, 9]
+    [0, 2, 3, 5],
+    [4, 7, 11, 9],
+    [1, 2, 5, 8],
+    [3, 4, 7, 11],
+    [0, 5, 8, 9],
+    [1, 2, 4, 7],
+    [0, 3, 5, 11]
   ]
 },
-Intermediate: {
     Intermediate: {
       index: 1,
       description: "Build strength, endurance and muscle tone.",
@@ -352,10 +355,9 @@ Intermediate: {
     };
 javascript
 const days = [1, 3, 5, 7, 9, 11, 13];
-```
-    const plan = panel.querySelector("#bw-plan");
+const plan = panel.querySelector("#bw-plan");
 
-    days.forEach((day, i) => {
+days.forEach((day, i) => {
       const completed = data.done.includes(day);
       const item = document.createElement("div");
       item.className = "exercise";
