@@ -1,4 +1,3 @@
-
 /* BLOOMZY SMART WORKOUTS — IMPROVED */
 (function () {
   "use strict";
