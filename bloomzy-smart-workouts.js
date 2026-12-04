@@ -366,7 +366,78 @@ async function loadPhotos(app) {
     app.querySelectorAll("[data-day]").forEach(button => {
       button.addEventListener("click", () => {
         selectedDay = Number(button.dataset.day);
-        render();
+        render()  
+async function loadPhotos(app) {
+  const boxes = app.querySelectorAll("[data-photo]");
+  if (!boxes.length) return;
+
+  try {
+    const response = await fetch(
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json"
+    );
+
+    if (!response.ok) throw new Error("Photo library unavailable");
+
+    const database = await response.json();
+
+    const aliases = {
+      "Glute Bridges": "glute bridge",
+      "Squats": "bodyweight squat",
+      "Reverse Lunges": "reverse lunge",
+      "Calf Raises": "calf raise",
+      "Romanian Deadlifts": "romanian deadlift",
+      "Step-Ups": "step up",
+      "Sumo Squats": "sumo squat",
+      "Donkey Kicks": "donkey kick",
+      "Push-Ups": "push up",
+      "Shoulder Press": "shoulder press",
+      "Bicep Curls": "biceps curl",
+      "Tricep Dips": "bench dip",
+      "Dumbbell Rows": "dumbbell row",
+      "Lateral Raises": "lateral raise",
+      "Tricep Extensions": "triceps extension",
+      "Plank": "plank"
+    };
+
+    const normalize = value =>
+      value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    boxes.forEach(box => {
+      const search = normalize(
+        aliases[box.dataset.photo] || box.dataset.photo
+      );
+
+      const match = database.find(item =>
+        normalize(item.name) === search
+      ) || database.find(item =>
+        normalize(item.name).includes(search)
+      );
+
+      if (!match || !match.images || !match.images.length) {
+        box.textContent = "Photo unavailable — see exercise demonstration.";
+        return;
+      }
+
+      const img = document.createElement("img");
+      img.src = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/" + match.images[0];
+      img.alt = box.dataset.photo;
+      img.loading = "lazy";
+      img.style.cssText = "width:100%;height:150px;object-fit:contain;border-radius:12px;";
+
+      img.onerror = () => {
+        box.textContent = "Photo unavailable — see exercise demonstration.";
+      };
+
+      box.replaceWith(img);
+    });
+
+  } catch (error) {
+    boxes.forEach(box => {
+      box.textContent = "Photos could not load. Exercise instructions are available below.";
+    });
+  }
+}
+;
       });
     });
 
