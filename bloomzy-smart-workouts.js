@@ -1,774 +1,629 @@
 
-/* BLOOMZY MOVE — COMBINED WORKOUT PLANNER */
+/*
+ * BLOOMZY MOVE — COMPLETE WORKOUT PLANNER
+ * Replace the entire contents of bloomzy-smart-workouts.js with this file.
+ * Progress is saved in this browser using localStorage.
+ */
+
 (() => {
   "use strict";
 
-  const STORAGE = "bloomzySmartWorkouts";
+  const ROOT_ID = "bloomzy-move-complete";
+  const STORAGE_KEY = "bloomzyMoveComplete_v1";
   const DB_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
   const IMAGE_BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 
-  const defaultData = {
-    level: "Beginner",
-    gear: "home",
-    cycleStart: new Date().toISOString().slice(0, 10),
-    done: [],
-    completed: 0,
-    weights: {},
-    history: [],
-    stepGoal: 8000,
-    steps: {}
-  };
-
-  let data;
-  try {
-    data = {
-      ...defaultData,
-      ...JSON.parse(localStorage.getItem(STORAGE) || "{}")
-    };
-  } catch {
-    data = { ...defaultData };
-  }
-
-  // Keep the equipment selection from the newer version.
-  if (data.equipment && !data.gear) data.gear = data.equipment;
-  if (!["home", "homeplus", "gym"].includes(data.gear)) data.gear = "home";
-  if (!["Beginner", "Intermediate", "Advanced"].includes(data.level)) {
-    data.level = "Beginner";
-  }
-
-  data.done = Array.isArray(data.done) ? data.done : [];
-  data.weights = data.weights || {};
-  data.history = Array.isArray(data.history) ? data.history : [];
-  data.steps = data.steps || {};
-  data.stepGoal = Number(data.stepGoal) || 8000;
-
-  function save() {
-    try {
-      localStorage.setItem(STORAGE, JSON.stringify(data));
-    } catch (error) {
-      console.warn("Bloomzy could not save progress.", error);
-    }
-  }
-
-  const schedule = [
-    "Leg Day",
-    "Rest Day",
-    "Arm Day",
-    "Rest Day",
-    "Leg Day",
-    "Rest Day",
-    "Arm Day",
-    "Rest Day",
-    "Leg Day",
-    "Rest Day",
-    "Arm Day",
-    "Rest Day",
-    "Full Body",
-    "Rest Day"
+  const DAYS = [
+    { type: "Leg Day", exercises: ["Glute Bridges", "Bodyweight Squats", "Reverse Lunges", "Calf Raises"] },
+    { type: "Rest Day", exercises: [] },
+    { type: "Arm Day", exercises: ["Push-Ups", "Dumbbell Shoulder Press", "Bicep Curls", "Tricep Dips"] },
+    { type: "Rest Day", exercises: [] },
+    { type: "Leg Day", exercises: ["Glute Bridges", "Romanian Deadlifts", "Step-Ups", "Squats"] },
+    { type: "Rest Day", exercises: [] },
+    { type: "Arm Day", exercises: ["Push-Ups", "Dumbbell Rows", "Lateral Raises", "Tricep Extensions"] },
+    { type: "Rest Day", exercises: [] },
+    { type: "Leg Day", exercises: ["Glute Bridges", "Sumo Squats", "Reverse Lunges", "Donkey Kicks"] },
+    { type: "Rest Day", exercises: [] },
+    { type: "Arm Day", exercises: ["Shoulder Press", "Bicep Curls", "Tricep Dips", "Dumbbell Rows"] },
+    { type: "Rest Day", exercises: [] },
+    { type: "Full Body", exercises: ["Squats", "Glute Bridges", "Push-Ups", "Dumbbell Rows", "Plank"] },
+    { type: "Rest Day", exercises: [] }
   ];
 
-  // Exercise instructions and options.
-  // Reps are Beginner, Intermediate, Advanced.
-  function exercise(name, reps, how, easy, hard, photoName) {
-    return { name, reps, how, easy, hard, photoName: photoName || name };
-  }
-
-  const exercises = {
-    "Leg Day": {
-      home: [
-        exercise("Squats", ["2 × 10", "3 × 12", "3 × 15"],
-          "Stand with feet about shoulder-width apart. Push your hips back, bend your knees and keep your chest lifted. Push through your feet to stand.",
-          "Sit down and stand up from a sturdy chair.",
-          "Hold light water bottles or dumbbells.", "Squat"),
-        exercise("Reverse Lunges", ["2 × 8 each leg", "3 × 10 each leg", "3 × 12 each leg"],
-          "Step one foot backwards and bend both knees. Keep your front knee aligned with your foot. Push back to standing.",
-          "Hold a wall for balance or use a smaller step.",
-          "Add light weights.", "Reverse Lunge"),
-        exercise("Glute Bridges", ["2 × 12", "3 × 15", "3 × 20"],
-          "Lie on your back with knees bent. Lift your hips, squeeze your glutes and lower slowly.",
-          "Lift your hips only halfway.",
-          "Try single-leg bridges.", "Glute Bridge"),
-        exercise("Calf Raises", ["2 × 12", "3 × 15", "3 × 20"],
-          "Stand tall and slowly lift your heels. Pause, then lower with control.",
-          "Hold a wall or chair for balance.",
-          "Use a step or hold light weights.", "Standing Calf Raise"),
-        exercise("Wall Sit", ["2 × 20 sec", "3 × 30 sec", "3 × 45 sec"],
-          "Lean against a wall and slide down slightly. Keep your knees comfortable and hold the position.",
-          "Stay higher up the wall.",
-          "Hold the position for longer.", "Wall Sit")
-      ],
-      homeplus: [
-        exercise("Goblet Squats", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold one dumbbell or water bottle close to your chest. Squat with your chest lifted, then stand.",
-          "Do the movement without weight.",
-          "Increase the weight slightly when your form is good.", "Goblet Squat"),
-        exercise("Dumbbell Lunges", ["2 × 8 each leg", "3 × 10 each leg", "3 × 12 each leg"],
-          "Hold light weights at your sides. Step backwards and bend both knees, then return to standing.",
-          "Do bodyweight reverse lunges.",
-          "Increase weight gradually.", "Dumbbell Lunge"),
-        exercise("Romanian Deadlifts", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold weights in front of your thighs. Push your hips backwards with a soft knee bend and a straight back. Stand tall.",
-          "Practise the hip movement without weights.",
-          "Increase the weight gradually.", "Dumbbell Romanian Deadlift"),
-        exercise("Glute Bridges", ["2 × 12", "3 × 15", "3 × 20"],
-          "Lie on your back with knees bent. Lift your hips and squeeze your glutes.",
-          "Lift halfway.",
-          "Place a light weight across your hips if comfortable.", "Glute Bridge"),
-        exercise("Calf Raises", ["2 × 12", "3 × 15", "3 × 20"],
-          "Lift your heels slowly, pause and lower with control.",
-          "Hold a wall for balance.",
-          "Hold light dumbbells.", "Standing Calf Raise")
-      ],
-      gym: [
-        exercise("Dumbbell Squats", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold dumbbells at your sides. Squat with your chest lifted and stand through your feet.",
-          "Use lighter weights or bodyweight.",
-          "Increase weight gradually.", "Dumbbell Squat"),
-        exercise("Romanian Deadlifts", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold dumbbells in front of your thighs. Push your hips back while keeping your back straight.",
-          "Use light weights.",
-          "Increase weight when your technique is consistent.", "Dumbbell Romanian Deadlift"),
-        exercise("Walking Lunges", ["2 × 8 each leg", "3 × 10 each leg", "3 × 12 each leg"],
-          "Step forward into a controlled lunge. Push through the front foot and continue walking.",
-          "Do reverse lunges while holding a support.",
-          "Hold light dumbbells.", "Walking Lunge"),
-        exercise("Hip Thrusts", ["2 × 10", "3 × 12", "3 × 15"],
-          "Rest your upper back against a stable bench. Lift your hips and squeeze your glutes.",
-          "Do glute bridges on the floor.",
-          "Add a suitable weight across your hips.", "Barbell Hip Thrust"),
-        exercise("Calf Raises", ["2 × 12", "3 × 15", "3 × 20"],
-          "Rise onto your toes slowly and lower with control.",
-          "Use bodyweight and hold a support.",
-          "Hold dumbbells.", "Standing Calf Raise")
-      ]
+  const EXERCISES = {
+    "Glute Bridges": {
+      photoNames: ["glute bridge", "glute bridge on floor"],
+      instructions: "Lie on your back with your knees bent and feet flat on the floor. Lift your hips, squeeze your glutes, then lower slowly.",
+      sets: 3, reps: "12–15",
+      home: "Bodyweight glute bridge",
+      plus: "Bodyweight or dumbbell glute bridge",
+      gym: "Weighted glute bridge or hip thrust",
+      alternative: "Donkey kicks"
     },
-
-    "Arm Day": {
-      home: [
-        exercise("Wall Push-ups", ["2 × 10", "3 × 12", "3 × 15"],
-          "Place your hands on a wall at chest height. Keep your body straight, bend your elbows and push away.",
-          "Stand closer to the wall.",
-          "Use a sturdy lower surface.", "Push Up"),
-        exercise("Arm Circles", ["2 × 20 sec", "3 × 30 sec", "3 × 45 sec"],
-          "Stretch your arms out to the sides and make small controlled circles.",
-          "Make smaller circles.",
-          "Make slightly larger circles.", "Arm Circle"),
-        exercise("Tricep Dips", ["2 × 8", "3 × 10", "3 × 12"],
-          "Use a stable chair only if it cannot move. Bend your elbows slightly and push back up.",
-          "Skip dips and do wall push-ups instead.",
-          "Increase repetitions gradually.", "Bench Dip"),
-        exercise("Bird Dogs", ["2 × 8 each side", "3 × 10 each side", "3 × 12 each side"],
-          "Start on hands and knees. Extend your opposite arm and leg while keeping your back steady.",
-          "Move one limb at a time.",
-          "Pause for three seconds.", "Bird Dog"),
-        exercise("Plank", ["2 × 15 sec", "3 × 20 sec", "3 × 35 sec"],
-          "Rest on your forearms and toes or knees. Keep your body straight and tighten your stomach.",
-          "Plank on your knees.",
-          "Hold for longer.", "Plank")
-      ],
-      homeplus: [
-        exercise("Bicep Curls", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold dumbbells or water bottles at your sides. Bend your elbows to lift, then lower slowly.",
-          "Use lighter bottles.",
-          "Increase weight gradually.", "Dumbbell Biceps Curl"),
-        exercise("Shoulder Press", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold weights near your shoulders. Press upwards without arching your back, then lower slowly.",
-          "Use lighter bottles or press one arm at a time.",
-          "Increase weight gradually.", "Dumbbell Shoulder Press"),
-        exercise("Resistance Band Rows", ["2 × 10", "3 × 12", "3 × 15"],
-          "Secure the band safely. Pull your elbows back towards your body and release slowly.",
-          "Use a lighter band.",
-          "Use a slightly stronger band.", "Band Row"),
-        exercise("Tricep Extensions", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold one light weight overhead. Bend your elbows and slowly straighten your arms.",
-          "Use a lighter weight.",
-          "Increase weight gradually.", "Dumbbell Triceps Extension"),
-        exercise("Lateral Raises", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold light weights at your sides. Raise your arms outwards to shoulder height and lower slowly.",
-          "Use no weight or lighter bottles.",
-          "Increase weight only when controlled.", "Dumbbell Lateral Raise")
-      ],
-      gym: [
-        exercise("Dumbbell Bicep Curls", ["2 × 10", "3 × 12", "3 × 15"],
-          "Keep your elbows near your sides. Curl the weights up and lower slowly.",
-          "Use lighter dumbbells.",
-          "Increase weight gradually.", "Dumbbell Biceps Curl"),
-        exercise("Shoulder Press", ["2 × 10", "3 × 12", "3 × 15"],
-          "Press dumbbells upwards from shoulder height. Keep your ribs down and lower slowly.",
-          "Use lighter dumbbells.",
-          "Increase weight gradually.", "Dumbbell Shoulder Press"),
-        exercise("Dumbbell Rows", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hinge forward with a straight back. Pull your elbows towards your hips and lower slowly.",
-          "Use light weights or water bottles.",
-          "Increase weight gradually.", "Dumbbell Row"),
-        exercise("Tricep Extensions", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold a dumbbell overhead. Bend your elbows and straighten your arms with control.",
-          "Use a lighter weight.",
-          "Increase weight gradually.", "Dumbbell Triceps Extension"),
-        exercise("Lateral Raises", ["2 × 10", "3 × 12", "3 × 15"],
-          "Raise light dumbbells out to the sides to shoulder height. Lower slowly.",
-          "Use lighter weights.",
-          "Increase weight gradually.", "Dumbbell Lateral Raise")
-      ]
+    "Bodyweight Squats": {
+      photoNames: ["bodyweight squat", "bodyweight squat"],
+      instructions: "Stand with feet about shoulder-width apart. Bend your knees and hips, lower comfortably, then stand tall.",
+      sets: 3, reps: "12–15",
+      home: "Bodyweight squat",
+      plus: "Goblet squat with a dumbbell or water bottle",
+      gym: "Dumbbell goblet squat",
+      alternative: "Sit-to-stand from a chair"
     },
-
-    "Full Body": {
-      home: [
-        exercise("Squats", ["2 × 10", "3 × 12", "3 × 15"],
-          "Push your hips back, bend your knees and stand up with control.",
-          "Sit-to-stand from a chair.",
-          "Hold light weights.", "Squat"),
-        exercise("Wall Push-ups", ["2 × 10", "3 × 12", "3 × 15"],
-          "Keep your body straight as you bend your elbows towards the wall and push away.",
-          "Stand closer to the wall.",
-          "Use a sturdy lower surface.", "Push Up"),
-        exercise("Reverse Lunges", ["2 × 8 each leg", "3 × 10 each leg", "3 × 12 each leg"],
-          "Step backwards and bend both knees. Return to standing.",
-          "Hold a wall for balance.",
-          "Hold light weights.", "Reverse Lunge"),
-        exercise("Glute Bridges", ["2 × 12", "3 × 15", "3 × 20"],
-          "Lie on your back, lift your hips and squeeze your glutes.",
-          "Lift halfway.",
-          "Try single-leg bridges.", "Glute Bridge"),
-        exercise("Plank", ["2 × 15 sec", "3 × 20 sec", "3 × 35 sec"],
-          "Keep your body straight and your stomach gently tightened.",
-          "Plank on your knees.",
-          "Hold for longer.", "Plank")
-      ],
-      homeplus: [
-        exercise("Goblet Squats", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold a dumbbell or water bottle at your chest and squat with control.",
-          "Use bodyweight.",
-          "Increase weight gradually.", "Goblet Squat"),
-        exercise("Dumbbell Rows", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hinge forward with a straight back. Pull your elbows towards your hips.",
-          "Use light water bottles.",
-          "Increase weight gradually.", "Dumbbell Row"),
-        exercise("Dumbbell Lunges", ["2 × 8 each leg", "3 × 10 each leg", "3 × 12 each leg"],
-          "Hold light weights and step backwards into a controlled lunge.",
-          "Use bodyweight.",
-          "Increase weight gradually.", "Dumbbell Lunge"),
-        exercise("Shoulder Press", ["2 × 10", "3 × 12", "3 × 15"],
-          "Press weights upwards from shoulder height and lower slowly.",
-          "Use lighter weights.",
-          "Increase weight gradually.", "Dumbbell Shoulder Press"),
-        exercise("Plank", ["2 × 15 sec", "3 × 20 sec", "3 × 35 sec"],
-          "Keep your body straight and stomach gently tightened.",
-          "Plank on your knees.",
-          "Hold for longer.", "Plank")
-      ],
-      gym: [
-        exercise("Dumbbell Squats", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hold dumbbells at your sides. Squat and stand with control.",
-          "Use lighter dumbbells.",
-          "Increase weight gradually.", "Dumbbell Squat"),
-        exercise("Romanian Deadlifts", ["2 × 10", "3 × 12", "3 × 15"],
-          "Push your hips backwards with a straight back and soft knees.",
-          "Use lighter weights.",
-          "Increase weight gradually.", "Dumbbell Romanian Deadlift"),
-        exercise("Dumbbell Bench Press", ["2 × 10", "3 × 12", "3 × 15"],
-          "Lie on a stable bench. Press dumbbells upwards and lower them slowly.",
-          "Use lighter weights.",
-          "Increase weight gradually.", "Dumbbell Bench Press"),
-        exercise("Dumbbell Rows", ["2 × 10", "3 × 12", "3 × 15"],
-          "Hinge forward with a straight back and pull your elbows towards your hips.",
-          "Use lighter dumbbells.",
-          "Increase weight gradually.", "Dumbbell Row"),
-        exercise("Plank", ["2 × 15 sec", "3 × 20 sec", "3 × 35 sec"],
-          "Keep your body straight and stomach gently tightened.",
-          "Plank on your knees.",
-          "Hold for longer.", "Plank")
-      ]
+    "Reverse Lunges": {
+      photoNames: ["reverse lunge", "bodyweight reverse lunge"],
+      instructions: "Stand tall. Step one foot backwards, bend both knees gently, then push through the front foot to return. Alternate sides.",
+      sets: 3, reps: "10 each leg",
+      home: "Bodyweight reverse lunge",
+      plus: "Hold dumbbells or water bottles if comfortable",
+      gym: "Dumbbell reverse lunge",
+      alternative: "Supported split squat"
+    },
+    "Calf Raises": {
+      photoNames: ["standing calf raise", "calf raise"],
+      instructions: "Stand tall, rise onto the balls of your feet, pause, and lower slowly. Hold a wall for balance if needed.",
+      sets: 3, reps: "15",
+      home: "Standing calf raises",
+      plus: "Hold light dumbbells or water bottles",
+      gym: "Dumbbell standing calf raise",
+      alternative: "Seated calf raises"
+    },
+    "Romanian Deadlifts": {
+      photoNames: ["dumbbell romanian deadlift", "romanian deadlift"],
+      instructions: "Hold weights in front of your thighs. Keep your back neutral, soften your knees, push your hips backwards, then stand tall.",
+      sets: 3, reps: "10–12",
+      home: "Hip hinge practice with no weight",
+      plus: "Use dumbbells or water bottles",
+      gym: "Dumbbell Romanian deadlift",
+      alternative: "Good mornings without weight"
+    },
+    "Step-Ups": {
+      photoNames: ["step up", "dumbbell step up"],
+      instructions: "Use a stable, low step. Place one foot on it, press through that foot to stand up, then step down carefully. Change legs.",
+      sets: 3, reps: "10 each leg",
+      home: "Low step-ups on a stable step",
+      plus: "Bodyweight or light dumbbells",
+      gym: "Dumbbell step-ups",
+      alternative: "Supported reverse lunges"
+    },
+    "Squats": {
+      photoNames: ["bodyweight squat", "barbell squat"],
+      instructions: "Keep your chest lifted and your feet steady. Bend your knees and hips, then push through your feet to stand.",
+      sets: 3, reps: "12",
+      home: "Bodyweight squats",
+      plus: "Goblet squats with a dumbbell",
+      gym: "Dumbbell or barbell squat",
+      alternative: "Chair squats"
+    },
+    "Push-Ups": {
+      photoNames: ["push up", "pushup"],
+      instructions: "Place your hands under your shoulders. Keep your body in a straight line and lower your chest with control. Use your knees if needed.",
+      sets: 3, reps: "8–12",
+      home: "Wall, knee or floor push-ups",
+      plus: "Wall, knee or floor push-ups",
+      gym: "Floor push-ups",
+      alternative: "Wall push-ups"
+    },
+    "Dumbbell Shoulder Press": {
+      photoNames: ["dumbbell shoulder press", "seated dumbbell shoulder press"],
+      instructions: "Hold light weights near shoulder height. Press upwards without arching your back, then lower slowly.",
+      sets: 3, reps: "10–12",
+      home: "Pike push-up or wall push-up",
+      plus: "Dumbbells, resistance bands or water bottles",
+      gym: "Dumbbell shoulder press",
+      alternative: "Wall push-ups"
+    },
+    "Shoulder Press": {
+      photoNames: ["dumbbell shoulder press", "seated dumbbell shoulder press"],
+      instructions: "Start with weights near your shoulders. Press upwards smoothly, then lower with control.",
+      sets: 3, reps: "10–12",
+      home: "Pike push-up or wall push-up",
+      plus: "Dumbbells, resistance bands or water bottles",
+      gym: "Dumbbell shoulder press",
+      alternative: "Wall push-ups"
+    },
+    "Bicep Curls": {
+      photoNames: ["dumbbell biceps curl", "dumbbell bicep curl"],
+      instructions: "Keep your elbows close to your sides. Bend your elbows to lift the weights, then lower slowly without swinging.",
+      sets: 3, reps: "10–12",
+      home: "Self-resisted curls using your other hand",
+      plus: "Dumbbells, resistance bands or water bottles",
+      gym: "Dumbbell bicep curls",
+      alternative: "Self-resisted curls"
+    },
+    "Tricep Dips": {
+      photoNames: ["bench dip", "triceps dip"],
+      instructions: "Use a stable chair only if it cannot slide. Keep your shoulders comfortable, bend your elbows slightly, then press back up. Skip if it hurts.",
+      sets: 2, reps: "8–10",
+      home: "Close-grip wall push-ups",
+      plus: "Close-grip wall push-ups or supported dips",
+      gym: "Bench dips or close-grip push-ups",
+      alternative: "Close-grip wall push-ups"
+    },
+    "Dumbbell Rows": {
+      photoNames: ["dumbbell bent over row", "one arm dumbbell row"],
+      instructions: "Hinge forward with a neutral back. Pull your elbows towards your hips, then lower the weights slowly.",
+      sets: 3, reps: "10–12",
+      home: "Towel rows using a safe fixed anchor, or prone reverse arm raises",
+      plus: "Dumbbells or resistance bands",
+      gym: "One-arm dumbbell row",
+      alternative: "Prone reverse arm raises"
+    },
+    "Lateral Raises": {
+      photoNames: ["dumbbell lateral raise", "lateral raise"],
+      instructions: "Hold light weights by your sides. Raise your arms out to the sides to a comfortable height, then lower slowly.",
+      sets: 3, reps: "10–12",
+      home: "Unweighted lateral raises",
+      plus: "Light dumbbells or water bottles",
+      gym: "Dumbbell lateral raises",
+      alternative: "Unweighted lateral raises"
+    },
+    "Tricep Extensions": {
+      photoNames: ["dumbbell triceps extension", "standing dumbbell triceps extension"],
+      instructions: "Hold one light weight overhead with both hands. Bend your elbows carefully, then straighten them without flaring your back.",
+      sets: 3, reps: "10–12",
+      home: "Close-grip wall push-ups",
+      plus: "Dumbbell or resistance-band extensions",
+      gym: "Dumbbell overhead triceps extension",
+      alternative: "Close-grip wall push-ups"
+    },
+    "Sumo Squats": {
+      photoNames: ["sumo squat", "dumbbell sumo squat"],
+      instructions: "Stand with feet wider than your shoulders and toes turned slightly out. Bend your knees, lower comfortably, then stand.",
+      sets: 3, reps: "12",
+      home: "Bodyweight sumo squat",
+      plus: "Hold a dumbbell or water bottle",
+      gym: "Dumbbell sumo squat",
+      alternative: "Regular bodyweight squat"
+    },
+    "Donkey Kicks": {
+      photoNames: ["donkey kick", "quadruped bent knee hip extension"],
+      instructions: "Start on hands and knees. Keeping your knee bent, lift one foot behind you without arching your lower back. Change sides.",
+      sets: 3, reps: "12 each leg",
+      home: "Bodyweight donkey kicks",
+      plus: "Bodyweight or resistance-band donkey kicks",
+      gym: "Cable kickbacks or bodyweight donkey kicks",
+      alternative: "Glute bridges"
+    },
+    "Plank": {
+      photoNames: ["front plank", "plank"],
+      instructions: "Rest on your forearms and toes, or knees. Keep your body straight and gently brace your middle. Breathe normally.",
+      sets: 3, reps: "20–30 seconds",
+      home: "Knee or forearm plank",
+      plus: "Knee or forearm plank",
+      gym: "Forearm plank",
+      alternative: "Dead bug"
     }
   };
 
-  const levelInfo = {
-    Beginner: {
-      index: 0,
-      description: "Gentle movements to build confidence, strength and fitness."
-    },
-    Intermediate: {
-      index: 1,
-      description: "Build strength, endurance and muscle tone."
-    },
-    Advanced: {
-      index: 2,
-      description: "A more challenging strength and conditioning routine."
-    }
+  const DEFAULT_STATE = {
+    cycleStart: new Date().toISOString().slice(0, 10),
+    equipment: "home",
+    level: "Beginner",
+    weights: {},
+    history: {},
+    stepGoal: 8000,
+    steps: {},
+    completed: {}
   };
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  let state = loadState();
+  let exerciseDB = null;
+  let activeDay = null;
+  let timerInterval = null;
+  let secondsLeft = 60;
 
-  function cycleDay() {
-    const start = new Date(data.cycleStart + "T12:00:00");
-    const now = new Date(todayKey + "T12:00:00");
-    const days = Math.floor((now - start) / 86400000);
-    return ((days % 14) + 14) % 14;
+  function loadState() {
+    try {
+      return { ...DEFAULT_STATE, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+    } catch (e) {
+      return { ...DEFAULT_STATE };
+    }
   }
 
-  function dayType(dayNumber) {
-    return schedule[dayNumber - 1];
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn("Bloomzy could not save progress in this browser.", e);
+    }
   }
 
-  function escapeHTML(value) {
+  function todayKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getCycleDay() {
+    const start = new Date(state.cycleStart + "T12:00:00");
+    const today = new Date(todayKey() + "T12:00:00");
+    const elapsed = Math.floor((today - start) / 86400000);
+    return ((elapsed % 14) + 14) % 14;
+  }
+
+  function safeText(value) {
     return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
   }
 
-  // Remove an earlier copy if the script is loaded again.
-  document.querySelector("#bloomzy-workout-button")?.remove();
-  document.querySelector("#bloomzy-workout-panel")?.remove();
-  document.querySelector("#bloomzy-combined-style")?.remove();
+  function normalise(value) {
+    return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
 
-  const style = document.createElement("style");
-  style.id = "bloomzy-combined-style";
-  style.textContent = `
-    #bloomzy-workout-button {
-      display:block; width:calc(100% - 24px); max-width:420px;
-      margin:16px auto; padding:15px; border:0; border-radius:18px;
-      background:#7655a5; color:white; font-size:16px;
-      font-weight:bold; cursor:pointer; box-shadow:0 3px 12px #0002;
-    }
-    #bloomzy-workout-panel {
-      position:fixed; inset:3%; z-index:999999; overflow:auto;
-      background:#fff; color:#292333; border-radius:20px;
-      padding:20px; box-shadow:0 5px 35px #0005;
-      font-family:Arial,sans-serif;
-    }
-    #bloomzy-workout-panel[hidden] {display:none}
-    #bloomzy-workout-panel h2 {color:#7655a5}
-    #bloomzy-workout-panel p {line-height:1.55}
-    #bloomzy-workout-panel button {
-      background:#7655a5; color:white; border:0;
-      border-radius:12px; padding:11px 14px;
-      margin:5px 3px; cursor:pointer; font-size:14px;
-    }
-    #bloomzy-workout-panel button.selected {
-      background:#43285f; outline:3px solid #d9c6ed;
-    }
-    #bloomzy-workout-panel button:disabled {opacity:.5;cursor:not-allowed}
-    #bloomzy-workout-panel input,
-    #bloomzy-workout-panel select {
-      padding:9px; border:1px solid #d9cbd9; border-radius:9px;
-      max-width:100%;
-    }
-    #bloomzy-workout-panel .exercise {
-      background:#f5f0fa; padding:15px;
-      border-radius:14px; margin:12px 0;
-    }
-    #bloomzy-workout-panel .bw-exercise-row {
-      display:grid; grid-template-columns:105px 1fr;
-      gap:13px; align-items:start;
-    }
-    #bloomzy-workout-panel .bw-photo {
-      width:105px; height:105px; object-fit:cover;
-      border-radius:12px; background:#e9e1ef;
-    }
-    #bloomzy-workout-panel a {
-      display:inline-block; color:#67438e;
-      font-weight:bold; margin:8px 0;
-    }
-    #bloomzy-workout-panel .bw-muted {font-size:13px;color:#716879}
-    #bloomzy-workout-panel .bw-rest {
-      background:#f8eff8; border-radius:16px;
-      padding:22px; text-align:center;
-    }
-    #bloomzy-workout-panel .bw-rest-icon {font-size:44px}
-    #bloomzy-workout-panel .bw-progress {
-      height:13px; background:#eee5ee;
-      border-radius:20px; overflow:hidden; margin:10px 0;
-    }
-    #bloomzy-workout-panel .bw-progress span {
-      display:block; height:100%; background:#bd83bd;
-    }
-    #bloomzy-workout-panel .bw-label {
-      display:inline-flex; flex-direction:column;
-      gap:5px; margin:5px 8px 5px 0;
-    }
-    @media(max-width:480px) {
-      #bloomzy-workout-panel {inset:2%;padding:13px}
-      #bloomzy-workout-panel .bw-exercise-row {
-        grid-template-columns:80px 1fr;gap:9px;
-      }
-      #bloomzy-workout-panel .bw-photo {width:80px;height:80px}
-    }
-  `;
-  document.head.appendChild(style);
+  function getExercise(name) {
+    return EXERCISES[name] || {
+      instructions: "Move slowly and with control. Stop if you feel pain.",
+      sets: 3, reps: "10–12",
+      home: "Bodyweight version",
+      plus: "Use light equipment if comfortable",
+      gym: "Choose a controlled free-weight variation",
+      alternative: "Choose a comfortable bodyweight variation",
+      photoNames: []
+    };
+  }
 
-  const button = document.createElement("button");
-  button.id = "bloomzy-workout-button";
-  button.textContent = "💪 Open Smart Workouts";
+  function equipmentText(exercise) {
+    if (state.equipment === "home") return exercise.home;
+    if (state.equipment === "plus") return exercise.plus;
+    return exercise.gym;
+  }
 
-  const panel = document.createElement("div");
-  panel.id = "bloomzy-workout-panel";
-  panel.hidden = true;
-  panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Bloomzy workout planner");
-  document.body.appendChild(panel);
+  function currentDay() {
+    return getCycleDay();
+  }
+
+  function getRoot() {
+    let root = document.getElementById(ROOT_ID);
+    if (!root) {
+      root = document.createElement("section");
+      root.id = ROOT_ID;
+      const moveSection = findMoveSection();
+      if (moveSection) moveSection.appendChild(root);
+      else document.body.appendChild(root);
+    }
+    return root;
+  }
 
   function findMoveSection() {
-    const selectors = [
-      "#move", "#move-section", "#moveSection",
-      '[data-section="move"]', ".move-section"
-    ];
-    for (const selector of selectors) {
-      const found = document.querySelector(selector);
-      if (found) return found;
-    }
-    const heading = [...document.querySelectorAll("h1,h2,h3,h4")]
-      .find(el => el.textContent.trim().toUpperCase() === "MOVE");
-    if (heading) {
-      return heading.closest("section,article") ||
-        heading.parentElement?.parentElement ||
-        heading.parentElement;
-    }
-    return document.body;
+    const candidates = Array.from(document.querySelectorAll("section, main, div, article"));
+    return candidates.find(el => {
+      if (el.id === ROOT_ID) return false;
+      const heading = el.querySelector("h1,h2,h3");
+      return heading && /move|workout|fitness/i.test(heading.textContent || "");
+    }) || null;
   }
 
-  findMoveSection().appendChild(button);
-
-  let timers = [];
-  let exerciseDatabase = null;
-
-  function stopTimers() {
-    timers.forEach(timer => clearInterval(timer));
-    timers = [];
-  }
-
-  function closePanel() {
-    stopTimers();
-    panel.hidden = true;
-  }
-
-  function startRestTimer(target) {
-    let seconds = 60;
-    target.disabled = true;
-    target.textContent = "Rest: 60 seconds";
-
-    const timer = setInterval(() => {
-      seconds--;
-      target.textContent = "Rest: " + seconds + " seconds";
-      if (seconds <= 0) {
-        clearInterval(timer);
-        target.disabled = false;
-        target.textContent = "Rest finished ✓";
-      }
-    }, 1000);
-
-    timers.push(timer);
-  }
-
-  function showHome() {
-    stopTimers();
-    const today = cycleDay() + 1;
-    const level = levelInfo[data.level] ? data.level : "Beginner";
-    const savedSteps = Number(data.steps[todayKey] || 0);
-    const stepPercent = Math.min(100, Math.round(savedSteps / data.stepGoal * 100));
-
-    panel.innerHTML = `
-      <button id="bw-close">Close ✕</button>
-      <h2>🌸 Bloomzy MOVE</h2>
-      <p>Your personalised workout and recovery planner.</p>
-
-      <div class="exercise">
-        <strong>Today: Day ${today} of 14 — ${dayType(today)}</strong>
-        <p class="bw-muted">Your plan automatically repeats every 14 days.</p>
-      </div>
-
-      <h3>Choose your level</h3>
-      <button data-level="Beginner" class="${level === "Beginner" ? "selected" : ""}">🌱 Beginner</button>
-      <button data-level="Intermediate" class="${level === "Intermediate" ? "selected" : ""}">🌸 Intermediate</button>
-      <button data-level="Advanced" class="${level === "Advanced" ? "selected" : ""}">🔥 Advanced</button>
-      <p>${levelInfo[level].description}</p>
-
-      <h3>Choose your equipment</h3>
-      <button data-gear="home" class="${data.gear === "home" ? "selected" : ""}">Home — no equipment</button>
-      <button data-gear="homeplus" class="${data.gear === "homeplus" ? "selected" : ""}">Home Plus — dumbbells and bands</button>
-      <button data-gear="gym" class="${data.gear === "gym" ? "selected" : ""}">Gym — weights and free weights</button>
-
-      <h3>Your 14-day workout plan</h3>
-      <p class="bw-muted">Choose Start Workout on a training day. Rest days are for recovery.</p>
-      <div id="bw-plan"></div>
-
-      <div class="exercise">
-        <h3>👟 Daily step goal</h3>
-        <label class="bw-label">Step goal
-          <input id="bw-goal" type="number" min="1000" max="30000" step="500" value="${data.stepGoal}">
-        </label>
-        <label class="bw-label">Steps today
-          <input id="bw-steps" type="number" min="0" max="100000" value="${savedSteps}">
-        </label>
-        <div class="bw-progress"><span style="width:${stepPercent}%"></span></div>
-        <strong>${savedSteps.toLocaleString()} / ${data.stepGoal.toLocaleString()} steps (${stepPercent}%)</strong>
-        <p class="bw-muted">Your default goal is 8,000 steps. Increase it gradually if comfortable.</p>
-      </div>
-
-      <div class="exercise">
-        <h3>💗 Your progress</h3>
-        <p>Completed workouts: ${data.completed || 0}</p>
-        <p class="bw-muted">Your exercise weights and progress are saved in this browser.</p>
-        <button id="bw-new">Start a fresh 14-day cycle</button>
-      </div>
+  function injectStyles() {
+    if (document.getElementById("bloomzy-move-styles")) return;
+    const style = document.createElement("style");
+    style.id = "bloomzy-move-styles";
+    style.textContent = `
+      #${ROOT_ID}{font-family:inherit;color:inherit;width:100%;margin:20px auto}
+      #${ROOT_ID} *{box-sizing:border-box}
+      #${ROOT_ID} .bm-shell{max-width:1000px;margin:auto}
+      #${ROOT_ID} .bm-hero{padding:24px;border-radius:22px;background:linear-gradient(135deg,#f8e9f1,#edf4e9);color:#403442;margin-bottom:18px}
+      #${ROOT_ID} .bm-hero h2{margin:0 0 8px;font-size:26px}
+      #${ROOT_ID} .bm-muted{opacity:.75;font-size:14px}
+      #${ROOT_ID} .bm-panel{background:var(--card-background, #fff);border:1px solid rgba(120,100,120,.18);border-radius:18px;padding:17px;margin:14px 0}
+      #${ROOT_ID} .bm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+      #${ROOT_ID} .bm-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+      #${ROOT_ID} .bm-day{padding:10px 4px;border:1px solid #e6dce5;border-radius:12px;text-align:center;background:#fff;color:#403442;cursor:pointer;min-width:0}
+      #${ROOT_ID} .bm-day strong{display:block;font-size:15px}
+      #${ROOT_ID} .bm-day small{display:block;font-size:10px;margin-top:4px}
+      #${ROOT_ID} .bm-day.selected{border:2px solid #b66b91;background:#fff2f8}
+      #${ROOT_ID} .bm-day.today{box-shadow:inset 0 0 0 1px #8baf82}
+      #${ROOT_ID} button,#${ROOT_ID} select,#${ROOT_ID} input{font:inherit}
+      #${ROOT_ID} button{cursor:pointer}
+      #${ROOT_ID} .bm-btn{border:0;border-radius:12px;padding:11px 16px;background:#a85f86;color:white;font-weight:650}
+      #${ROOT_ID} .bm-btn.secondary{background:#eee5eb;color:#493b46}
+      #${ROOT_ID} .bm-btn:disabled{opacity:.45;cursor:not-allowed}
+      #${ROOT_ID} .bm-select,#${ROOT_ID} .bm-input{padding:10px;border:1px solid #d8cbd5;border-radius:10px;background:transparent;color:inherit;max-width:100%}
+      #${ROOT_ID} .bm-exercise{display:grid;grid-template-columns:150px 1fr;gap:15px;align-items:start}
+      #${ROOT_ID} .bm-photo{width:100%;height:130px;object-fit:cover;border-radius:13px;background:#f4edf1}
+      #${ROOT_ID} .bm-photo-fallback{height:130px;border-radius:13px;background:#f7eff3;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#76576a;font-size:13px}
+      #${ROOT_ID} .bm-exercise h4{margin:0 0 7px}
+      #${ROOT_ID} .bm-exercise p{margin:5px 0;font-size:14px;line-height:1.45}
+      #${ROOT_ID} .bm-progress{height:12px;border-radius:99px;background:#eee7ec;overflow:hidden}
+      #${ROOT_ID} .bm-progress span{height:100%;display:block;background:#8cac7c;border-radius:99px}
+      #${ROOT_ID} .bm-rest{text-align:center;padding:28px 18px;background:#f0f5ed;border-radius:18px;color:#3e5540}
+      #${ROOT_ID} .bm-rest .emoji{font-size:42px}
+      #${ROOT_ID} .bm-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+      #${ROOT_ID} .bm-small{font-size:12px;opacity:.75}
+      #${ROOT_ID} .bm-check{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+      #${ROOT_ID} .bm-timer{font-size:28px;font-weight:700}
+      @media(max-width:560px){#${ROOT_ID} .bm-days{grid-template-columns:repeat(4,minmax(0,1fr))}#${ROOT_ID} .bm-exercise{grid-template-columns:1fr}#${ROOT_ID} .bm-photo,#${ROOT_ID} .bm-photo-fallback{height:190px}}
     `;
-
-    panel.querySelector("#bw-close").onclick = closePanel;
-
-    panel.querySelectorAll("[data-level]").forEach(b => {
-      b.onclick = () => {
-        data.level = b.dataset.level;
-        save();
-        showHome();
-      };
-    });
-
-    panel.querySelectorAll("[data-gear]").forEach(b => {
-      b.onclick = () => {
-        data.gear = b.dataset.gear;
-        save();
-        showHome();
-      };
-    });
-
-    panel.querySelector("#bw-new").onclick = () => {
-      if (!confirm("Start a fresh 14-day cycle from today?")) return;
-      data.cycleStart = todayKey;
-      data.done = [];
-      save();
-      showHome();
-    };
-
-    panel.querySelector("#bw-goal").onchange = event => {
-      const value = Number(event.target.value) || 8000;
-      data.stepGoal = Math.min(30000, Math.max(1000, Math.round(value / 500) * 500));
-      save();
-      showHome();
-    };
-
-    panel.querySelector("#bw-steps").onchange = event => {
-      data.steps[todayKey] = Math.max(0, Number(event.target.value) || 0);
-      save();
-      showHome();
-    };
-
-    const planElement = panel.querySelector("#bw-plan");
-
-    schedule.forEach((workout, index) => {
-      const day = index + 1;
-      const completed = data.done.includes(day);
-      const item = document.createElement("div");
-      item.className = "exercise";
-
-      const title = document.createElement("strong");
-      title.textContent = `Day ${day} — ${workout}`;
-
-      const status = document.createElement("p");
-      status.className = "bw-muted";
-
-      if (workout === "Rest Day") {
-        status.textContent = "🌿 Rest and recover";
-        item.append(title, status);
-      } else {
-        status.textContent = completed ? "✓ Completed" : "Ready to start";
-        const start = document.createElement("button");
-        start.textContent = completed ? "View Workout" : "Start Workout";
-        start.onclick = () => showWorkout(day);
-        item.append(title, status, start);
-      }
-
-      if (day === today) item.style.border = "2px solid #bd83bd";
-      planElement.appendChild(item);
-    });
+    document.head.appendChild(style);
   }
 
-  function getWorkoutExercises(workoutName) {
-    return exercises[workoutName]?.[data.gear] || [];
-  }
-
-  async function getExerciseDatabase() {
-    if (exerciseDatabase) return exerciseDatabase;
-    const response = await fetch(DB_URL);
-    if (!response.ok) throw new Error("Exercise photo database unavailable");
-    exerciseDatabase = await response.json();
-    return exerciseDatabase;
-  }
-
-  async function loadPhoto(image, photoName) {
+  async function loadDatabase() {
+    if (exerciseDB) return exerciseDB;
     try {
-      const database = await getExerciseDatabase();
-      const wanted = photoName.toLowerCase();
-
-      let match = database.find(item =>
-        item.name && item.name.toLowerCase() === wanted
-      );
-
-      if (!match) {
-        match = database.find(item =>
-          item.name && (
-            item.name.toLowerCase().includes(wanted) ||
-            wanted.includes(item.name.toLowerCase())
-          )
-        );
-      }
-
-      if (match && match.images && match.images.length) {
-        image.src = IMAGE_BASE + match.images[0];
-        image.onerror = () => {
-          image.alt = "Photo unavailable. Use the exercise demonstration link.";
-          image.removeAttribute("src");
-        };
-      } else {
-        image.alt = "Photo unavailable. Use the exercise demonstration link.";
-      }
-    } catch {
-      image.alt = "Photo unavailable. Use the exercise demonstration link.";
+      const response = await fetch(DB_URL);
+      if (!response.ok) throw new Error("Exercise photo database unavailable");
+      exerciseDB = await response.json();
+      return exerciseDB;
+    } catch (error) {
+      console.warn("Bloomzy exercise photos could not load:", error);
+      exerciseDB = [];
+      return exerciseDB;
     }
   }
 
-  function showWorkout(day) {
-    stopTimers();
-    const workoutName = dayType(day);
+  async function findPhoto(name) {
+    const exercise = getExercise(name);
+    const db = await loadDatabase();
+    const wanted = (exercise.photoNames || []).map(normalise);
+    const match = db.find(item => wanted.includes(normalise(item.name)));
+    if (!match || !Array.isArray(match.images) || !match.images.length) return null;
+    return IMAGE_BASE + match.images[0];
+  }
 
-    if (workoutName === "Rest Day") {
-      showRestDay(day);
-      return;
+  function imageMarkup(name) {
+    return `<div class="bm-photo-fallback" data-photo-for="${safeText(name)}">Exercise photo<br>loading…</div>`;
+  }
+
+  async function attachPhotos(root) {
+    const placeholders = root.querySelectorAll("[data-photo-for]");
+    for (const placeholder of placeholders) {
+      const name = placeholder.getAttribute("data-photo-for");
+      const url = await findPhoto(name);
+      if (!placeholder.isConnected) continue;
+      if (!url) {
+        placeholder.innerHTML = `${safeText(name)}<br><span class="bm-small">Photo not available</span>`;
+        continue;
+      }
+      const img = document.createElement("img");
+      img.className = "bm-photo";
+      img.alt = `${name} exercise demonstration`;
+      img.src = url;
+      img.onerror = () => {
+        const fallback = document.createElement("div");
+        fallback.className = "bm-photo-fallback";
+        fallback.textContent = `${name} — photo not available`;
+        img.replaceWith(fallback);
+      };
+      placeholder.replaceWith(img);
     }
+  }
 
-    const level = levelInfo[data.level] || levelInfo.Beginner;
-    const workoutExercises = getWorkoutExercises(workoutName);
+  function render() {
+    injectStyles();
+    const root = getRoot();
+    const dayIndex = activeDay === null ? currentDay() : activeDay;
+    const day = DAYS[dayIndex];
+    const isToday = dayIndex === currentDay();
+    const completedToday = !!state.completed[dayIndex + ":" + todayKey()];
+    const steps = Number(state.steps[todayKey()] || 0);
+    const stepPercent = Math.min(100, Math.round(steps / state.stepGoal * 100));
 
-    panel.innerHTML = `
-      <button id="bw-back">← Back to plan</button>
-      <h2>Day ${day} — ${workoutName}</h2>
-      <p>${data.level} level · ${data.gear === "home" ? "Home workout" : data.gear === "homeplus" ? "Home Plus" : "Gym"}</p>
-      <p>Warm up gently before starting. Take breaks when needed. Focus on good form rather than lifting heavy weights.</p>
-      <div id="bw-workout-exercises"></div>
-      <button id="bw-finish">✓ Complete workout</button>
-      <p id="bw-finish-message" aria-live="polite"></p>
+    root.innerHTML = `
+      <div class="bm-shell">
+        <div class="bm-hero">
+          <div class="bm-muted">BLOOMZY • MOVE</div>
+          <h2>Your movement, your pace 🌸</h2>
+          <p>Build strength, track your progress and give your body time to recover.</p>
+          <div class="bm-grid">
+            <label>Equipment<br>
+              <select class="bm-select" id="bm-equipment">
+                <option value="home" ${state.equipment === "home" ? "selected" : ""}>Home — no equipment</option>
+                <option value="plus" ${state.equipment === "plus" ? "selected" : ""}>Home Plus — dumbbells, bands or bottles</option>
+                <option value="gym" ${state.equipment === "gym" ? "selected" : ""}>Gym — mostly free weights</option>
+              </select>
+            </label>
+            <label>Fitness level<br>
+              <select class="bm-select" id="bm-level">
+                ${["Beginner","Intermediate","Advanced"].map(level => `<option ${state.level === level ? "selected" : ""}>${level}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="bm-panel">
+          <h3>🗓️ Your 14-day workout plan</h3>
+          <p class="bm-muted">The plan repeats automatically every 14 days. Select a day to view it.</p>
+          <div class="bm-days">
+            ${DAYS.map((item, index) => `
+              <button class="bm-day ${dayIndex === index ? "selected" : ""} ${currentDay() === index ? "today" : ""}" data-day="${index}">
+                <strong>Day ${index + 1}</strong><small>${item.type}</small>
+              </button>
+            `).join("")}
+          </div>
+          <p class="bm-muted">Today's cycle day: Day ${currentDay() + 1} of 14</p>
+        </div>
+
+        <div class="bm-panel">
+          ${day.type === "Rest Day" ? renderRestDay(dayIndex) : renderWorkout(day, dayIndex, completedToday)}
+        </div>
+
+        <div class="bm-panel">
+          <h3>👟 Daily step goal</h3>
+          <p>Goal: <strong>${state.stepGoal.toLocaleString()} steps</strong></p>
+          <div class="bm-progress"><span style="width:${stepPercent}%"></span></div>
+          <p class="bm-muted">${steps.toLocaleString()} of ${state.stepGoal.toLocaleString()} steps • ${stepPercent}%</p>
+          <div class="bm-actions">
+            <label>Today's steps<br><input class="bm-input" id="bm-steps" type="number" min="0" max="100000" value="${steps}"></label>
+            <label>Daily goal<br>
+              <select class="bm-select" id="bm-goal">
+                ${Array.from({length:59},(_,i)=>(i+2)*500).map(n=>`<option value="${n}" ${state.stepGoal === n ? "selected" : ""}>${n.toLocaleString()}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+          <p class="bm-muted">Start gently. Your default goal is 8,000 steps. Adjust it to suit your ability and build gradually.</p>
+        </div>
+
+        <div class="bm-panel">
+          <h3>📈 Your progress</h3>
+          <p>Completed workouts: <strong>${Object.values(state.completed).filter(Boolean).length}</strong></p>
+          <p class="bm-muted">Your weights, step entries and workout completion are saved in this browser.</p>
+          <button class="bm-btn secondary" id="bm-reset-cycle">Restart 14-day plan from today</button>
+        </div>
+      </div>
     `;
 
-    panel.querySelector("#bw-back").onclick = showHome;
-
-    const container = panel.querySelector("#bw-workout-exercises");
-
-    workoutExercises.forEach((ex, index) => {
-      const key = `${data.gear}-${ex.name}`;
-      const previousWeight = data.weights[key] ?? "";
-
-      const card = document.createElement("div");
-      card.className = "exercise";
-
-      const row = document.createElement("div");
-      row.className = "bw-exercise-row";
-
-      const photo = document.createElement("img");
-      photo.className = "bw-photo";
-      photo.alt = ex.name + " exercise demonstration";
-      photo.loading = "lazy";
-      loadPhoto(photo, ex.photoName);
-
-      const details = document.createElement("div");
-      details.innerHTML = `
-        <h3>${escapeHTML(ex.name)}</h3>
-        <strong>${escapeHTML(ex.reps[level.index])}</strong>
-        <p><strong>How to do it:</strong> ${escapeHTML(ex.how)}</p>
-        <p><strong>Easier option:</strong> ${escapeHTML(ex.easy)}</p>
-        <p><strong>Progression:</strong> ${escapeHTML(ex.hard)}</p>
-        <label class="bw-label">Weight (kg)
-          <input type="number" min="0" max="500" step="0.5"
-            data-weight="${escapeHTML(key)}"
-            value="${escapeHTML(previousWeight)}"
-            placeholder="Optional">
-        </label>
-        <label>
-          <input type="checkbox" data-good-form="${index}">
-          I completed this with good form
-        </label>
-        <p class="bw-muted" data-tip="${index}"></p>
-        <a target="_blank" rel="noopener noreferrer"
-          href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + " exercise demonstration proper form")}">
-          ▶ Watch exercise demonstration
-        </a>
-      `;
-
-      row.append(photo, details);
-      card.appendChild(row);
-
-      const rest = document.createElement("button");
-      rest.textContent = "Start 60-second rest";
-      rest.onclick = () => startRestTimer(rest);
-      card.appendChild(rest);
-
-      container.appendChild(card);
+    root.querySelectorAll("[data-day]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeDay = Number(button.dataset.day);
+        render();
+      });
     });
 
-    panel.querySelectorAll("[data-weight]").forEach(input => {
-      input.onchange = () => {
-        const value = input.value;
-        if (value === "") delete data.weights[input.dataset.weight];
-        else data.weights[input.dataset.weight] = Number(value);
-        save();
-      };
+    root.querySelector("#bm-equipment").addEventListener("change", event => {
+      state.equipment = event.target.value; saveState(); render();
+    });
+    root.querySelector("#bm-level").addEventListener("change", event => {
+      state.level = event.target.value; saveState(); render();
+    });
+    root.querySelector("#bm-steps").addEventListener("change", event => {
+      state.steps[todayKey()] = Math.max(0, Number(event.target.value) || 0);
+      saveState(); render();
+    });
+    root.querySelector("#bm-goal").addEventListener("change", event => {
+      state.stepGoal = Math.max(1000, Math.min(30000, Number(event.target.value)));
+      saveState(); render();
+    });
+    root.querySelector("#bm-reset-cycle").addEventListener("click", () => {
+      if (confirm("Start your 14-day plan again from today? Your saved weights and step history will stay.")) {
+        state.cycleStart = todayKey();
+        activeDay = 0;
+        saveState(); render();
+      }
     });
 
-    panel.querySelector("#bw-finish").onclick = () => {
-      const checks = [...panel.querySelectorAll("[data-good-form]")];
-      const allChecked = checks.every(check => check.checked);
+    root.querySelectorAll("[data-weight]").forEach(input => {
+      input.addEventListener("change", () => {
+        const key = input.dataset.weight;
+        state.weights[key] = Math.max(0, Number(input.value) || 0);
+        saveState();
+        const label = root.querySelector(`[data-weight-note="${CSS.escape(key)}"]`);
+        if (label) label.textContent = "Weight saved.";
+      });
+    });
 
-      if (!allChecked) {
-        panel.querySelector("#bw-finish-message").textContent =
-          "Please complete each exercise and tick the good-form box when appropriate.";
+    root.querySelectorAll("[data-good-form]").forEach(box => {
+      box.addEventListener("change", () => {
+        const name = box.dataset.goodForm;
+        const suggestion = root.querySelector(`[data-suggestion="${CSS.escape(name)}"]`);
+        const current = Number(state.weights[name] || 0);
+        if (suggestion) {
+          suggestion.textContent = box.checked && current > 0
+            ? `If all reps felt controlled and comfortable, consider trying ${Math.round((current + 0.5) * 10) / 10} kg next time. Only increase if your form stays good.`
+            : "Only consider a small increase after completing all reps with good form.";
+        }
+      });
+    });
+
+    const start = root.querySelector("#bm-start");
+    if (start) start.addEventListener("click", () => {
+      root.querySelector("#bm-exercise-list").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+
+    const done = root.querySelector("#bm-complete");
+    if (done) done.addEventListener("click", () => {
+      state.completed[dayIndex + ":" + todayKey()] = true;
+      saveState(); render();
+    });
+
+    const back = root.querySelector("#bm-back");
+    if (back) back.addEventListener("click", () => { activeDay = null; render(); });
+
+    const timerButton = root.querySelector("#bm-timer-start");
+    if (timerButton) timerButton.addEventListener("click", startTimer);
+
+    attachPhotos(root);
+  }
+
+  function renderRestDay(dayIndex) {
+    return `
+      <div class="bm-rest">
+        <div class="emoji">🌿</div>
+        <h2>Day ${dayIndex + 1} — Rest and recover</h2>
+        <p>Your muscles need recovery time to repair and grow stronger. Rest also helps manage tiredness and supports your next workout.</p>
+        <p><strong>Today, try:</strong></p>
+        <p>🚶 A gentle walk or comfortable movement<br>💧 Drink water regularly<br>😴 Get a good night's sleep<br>🧘 Gentle stretching if it feels good</p>
+        <p>There is no workout to start today. Rest is part of your plan.</p>
+      </div>`;
+  }
+
+  function renderWorkout(day, dayIndex, completed) {
+    return `
+      <div>
+        <div class="bm-muted">DAY ${dayIndex + 1}</div>
+        <h2>${day.type}</h2>
+        <p class="bm-muted">${state.level} • ${state.equipment === "home" ? "Home" : state.equipment === "plus" ? "Home Plus" : "Gym"}</p>
+        <div class="bm-actions">
+          <button class="bm-btn" id="bm-start">Start workout</button>
+          <button class="bm-btn secondary" id="bm-back">Back to today's plan</button>
+        </div>
+        <div id="bm-exercise-list">
+          ${day.exercises.map(name => renderExercise(name)).join("")}
+        </div>
+        <div class="bm-panel">
+          <h3>⏱️ Rest timer</h3>
+          <div class="bm-timer" id="bm-timer-display">01:00</div>
+          <button class="bm-btn secondary" id="bm-timer-start">Start 60-second rest</button>
+        </div>
+        <div class="bm-actions">
+          <button class="bm-btn" id="bm-complete">${completed ? "Workout completed ✓" : "Mark workout complete"}</button>
+        </div>
+        <p class="bm-small">Only mark the workout complete when you have finished it. Take breaks whenever needed.</p>
+      </div>`;
+  }
+
+  function renderExercise(name) {
+    const ex = getExercise(name);
+    const weight = Number(state.weights[name] || 0);
+    return `
+      <article class="bm-panel">
+        <div class="bm-exercise">
+          <div>${imageMarkup(name)}</div>
+          <div>
+            <h4>${safeText(name)}</h4>
+            <p>${safeText(ex.instructions)}</p>
+            <p><strong>${ex.sets} sets × ${safeText(ex.reps)} reps</strong></p>
+            <p><strong>Your option:</strong> ${safeText(equipmentText(ex))}</p>
+            <p><strong>No-equipment alternative:</strong> ${safeText(ex.alternative)}</p>
+            <label class="bm-small">Weight used (kg)<br>
+              <input class="bm-input" type="number" min="0" step="0.5" value="${weight || ""}" placeholder="Enter kg, or leave blank" data-weight="${safeText(name)}">
+            </label>
+            <div class="bm-small" data-weight-note="${safeText(name)}">${weight ? "Last saved weight: " + weight + " kg" : "No weight saved yet."}</div>
+            <label class="bm-check"><input type="checkbox" data-good-form="${safeText(name)}"> I completed all reps with good form</label>
+            <p class="bm-small" data-suggestion="${safeText(name)}">Only consider a small increase after completing all reps with good form.</p>
+            <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(name + " exercise demonstration")}" target="_blank" rel="noopener">Watch exercise demonstration</a>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    secondsLeft = 60;
+    const display = document.querySelector(`#${ROOT_ID} #bm-timer-display`);
+    if (!display) return;
+    const update = () => {
+      display.textContent = `00:${String(secondsLeft).padStart(2,"0")}`;
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        display.textContent = "Rest finished!";
         return;
       }
-
-      const alreadyDone = data.done.includes(day);
-      if (!alreadyDone) {
-        data.done.push(day);
-        data.completed = (data.completed || 0) + 1;
-      }
-
-      data.history.push({
-        date: todayKey,
-        day,
-        workout: workoutName,
-        level: data.level,
-        gear: data.gear,
-        weights: { ...data.weights }
-      });
-
-      save();
-      panel.querySelector("#bw-finish-message").textContent =
-        "Amazing work! Your workout has been saved. 🌸";
-      panel.querySelector("#bw-finish").disabled = true;
+      secondsLeft--;
     };
+    update();
+    timerInterval = setInterval(update, 1000);
   }
 
-  function showRestDay(day) {
-    stopTimers();
-    panel.innerHTML = `
-      <button id="bw-back">← Back to plan</button>
-      <div class="bw-rest">
-        <div class="bw-rest-icon">🌿</div>
-        <h2>Day ${day} — Rest and Recover</h2>
-        <p>Your muscles repair and grow stronger during recovery.</p>
-        <p>Rest helps reduce fatigue and prepares your body for your next workout.</p>
-        <p>Try a gentle walk, drink water and get enough sleep.</p>
-        <p>Gentle movement is optional. You do not need to do a workout today.</p>
-        <strong>Rest is part of your progress. 💗</strong>
-      </div>
-    `;
-    panel.querySelector("#bw-back").onclick = showHome;
+  function boot() {
+    render();
+    // Re-render once the page has settled in case the MOVE section loads late.
+    setTimeout(() => {
+      if (!document.getElementById(ROOT_ID)) render();
+    }, 1200);
   }
 
-  button.onclick = () => {
-    panel.hidden = false;
-    showHome();
-  };
-
-  window.addEventListener("pagehide", stopTimers);
-  save();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
 })();
