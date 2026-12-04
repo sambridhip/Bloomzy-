@@ -234,6 +234,10 @@
           </select>
         </div>
       </div>
+            ${renderWeightHistory()}
+
+            ${renderWeightHistory()}
+
       <p class="small">Your workout weights and progress are saved on this device.</p>
     `;
 
@@ -316,6 +320,43 @@
         <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+" exercise demonstration")}">Watch exercise demonstration</a>
       </article>`;
   }
+
+  
+  function renderWeightHistory() {
+    const history = state.history || {};
+
+    const entries = Object.entries(history)
+      .filter(([name, records]) =>
+        Array.isArray(records) && records.length
+      );
+
+    if (!entries.length) {
+      return `
+        <div class="panel" style="padding:16px;background:#fff;border-radius:16px;">
+          <h3>📈 My Weight Progress</h3>
+          <p>Your exercise history will appear here as you record workouts.</p>
+        </div>`;
+    }
+
+    return `
+      <div class="panel" style="padding:16px;background:#fff;border-radius:16px;margin:12px 0;">
+        <h3>📈 My Weight Progress</h3>
+        ${entries.map(([name, records]) => {
+          const sorted = [...records].sort(
+            (a,b) => String(b.date).localeCompare(String(a.date))
+          );
+
+          return `
+            <div style="padding:12px;margin:10px 0;background:#fce8f2;border-radius:12px;">
+              <strong>${escapeHTML(name)}</strong>
+              ${sorted.slice(0,5).map(record => `
+                <p>${escapeHTML(record.date)} — ${Number(record.weight)} kg ${record.goodForm ? "✓ Good form" : "Good form not confirmed"}</p>
+              `).join("")}
+            </div>`;
+        }).join("")}
+      </div>`;
+  }
+
 
   function escapeHTML(s) {
     return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
