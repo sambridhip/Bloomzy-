@@ -69,6 +69,36 @@
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {}
   }
 
+  function saveExerciseHistory(name, goodForm) {
+    if (!state.history) state.history = {};
+
+    const weight = Number(state.weights[name] || 0);
+    if (!weight) return;
+
+    if (!Array.isArray(state.history[name])) {
+      state.history[name] = [];
+    }
+
+    const records = state.history[name];
+    const date = today();
+    const existing = records.findIndex(item => item.date === date);
+
+    const record = {
+      date: date,
+      weight: weight,
+      goodForm: Boolean(goodForm)
+    };
+
+    if (existing >= 0) {
+      records[existing] = record;
+    } else {
+      records.push(record);
+    }
+
+    save();
+  }
+
+
   function escapeHTML(s) {
     return String(s).replace(/[&<>"']/g, c => ({
       "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -235,17 +265,25 @@
         if(note) note.textContent="Weight saved.";
       });
     });
-
+  
     app.querySelectorAll("[data-form]").forEach(box=>{
       box.addEventListener("change",()=>{
-        const name=box.dataset.form;
-        const suggestion=app.querySelector(`[data-tip="${CSS.escape(name)}"]`);
-        const weight=Number(state.weights[name]||0);
-        if(suggestion) suggestion.textContent=box.checked && weight>0
-          ? `If all reps felt controlled, you may try ${weight+0.5} kg next time.`
-          : "Increase weight only when all reps feel controlled and comfortable.";
+        const name = box.dataset.form;
+        const suggestion = app.querySelector(
+          `[data-tip="${CSS.escape(name)}"]`
+        );
+        const weight = Number(state.weights[name] || 0);
+
+        saveExerciseHistory(name, box.checked);
+
+        if (suggestion) {
+          suggestion.textContent = box.checked && weight > 0
+            ? `If all reps felt controlled, you may try ${weight + 0.5} kg next time.`
+            : "Increase weight only when all reps feel controlled and comfortable.";
+        }
       });
     });
+
 
     const done=app.querySelector("#bm-done");
     if(done) done.addEventListener("click",()=>{
