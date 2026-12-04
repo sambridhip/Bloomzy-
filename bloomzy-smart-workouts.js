@@ -271,9 +271,12 @@
 
             ${renderWeightHistory()}
 
-      <p class="small">Your workout weights and progress are saved on this device.</p>
-    `;
+      ${renderWeightHistory()}
 
+${renderWeightHistory()}
+
+<p class="small">Your workout weights and progress are saved on this device.</p>
+    `;
     app.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{
       selectedDay=Number(b.dataset.day);render();
     }));
