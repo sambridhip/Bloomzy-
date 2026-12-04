@@ -481,7 +481,7 @@ async function loadPhotos(app) {
       });
     });
 
-    app.querySelectorAll("[data-form]").forEach(box => {
+  app.querySelectorAll("[data-form]").forEach(box => {
       box.addEventListener("change", () => {
         const name = box.dataset.form;
         const weight = Number(state.weights[name] || 0);
