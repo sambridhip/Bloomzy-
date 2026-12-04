@@ -330,11 +330,25 @@ ${renderWeightHistory()}
       state.completed[day+":"+today()]=true;save();render();
     });
 
-    const timerButton=app.querySelector("#bm-timer");
-    if(timerButton) timerButton.addEventListener("click",startTimer);
+  const timerButton=app.querySelector("#bm-timer");
+if(timerButton) {
+  timerButton.addEventListener("click",startTimer);
+}
 
-    loadPhotos(app);
-  }
+const doneButton=app.querySelector("#bm-done");
+if(doneButton) {
+  doneButton.addEventListener("click",()=>{
+    if (!state.completed) state.completed = {};
+
+    const key = day + ":" + today();
+    state.completed[key] = true;
+
+    save();
+    render();
+  });
+}
+
+loadPhotos(app);
 
   function exerciseCard(name) {
     const data=exercises[name];
