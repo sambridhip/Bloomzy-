@@ -94,7 +94,12 @@ const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
   <div class="tracker"><h3>🌷 Weekly movement plan</h3><p class="small">Choose the days you would like to move. Rest days are important too.</p><div class="day-grid" id="dayGrid"></div><div id="workoutPlan" class="panel"><h3>Gentle movement</h3><p>Try a comfortable walk, chair squats, wall push-ups or stretching. Choose what feels right for your body.</p><label class="habit"><input id="workout-done" type="checkbox"> I completed today's movement</label><button type="button" id="save-workout">Save today's activity</button><p id="workoutMessage" class="small"></p></div></div>
  </section>
  <section id="nourish" class="screen">
-  <h2>🥗 EDHA Nourish</h2><div class="edha-message"><div class="icon">🍲</div><div><strong>Eat well. Feel good.</strong><p class="small">A flexible collection of simple everyday ideas. Choose what you enjoy.</p></div></div>
+  <h2>🥗 EDHA Fuel & Glow</h2>
+  <div class="edha-message">
+    <div class="icon">🍲</div>
+  <div class="edha-message">
+    <div class="icon">🍲</div>
+    <div class="icon">🍲</div><div><strong>Eat well. Feel good.</strong><p class="small">A flexible collection of simple everyday ideas. Choose what you enjoy.</p></div></div>
   <div class="field"><label for="recipeSearch">Find a meal</label><input id="recipeSearch" type="text" placeholder="Search poha, dal, momo…"></div><div id="recipe-list"></div>
   <div class="panel"><h3>📅 My meal notes</h3><div class="field"><label for="meal-note">What would you like to eat?</label><textarea id="meal-note" rows="3" placeholder="Write your meal plan…"></textarea></div><button type="button" id="save-meal-note">Save meal note</button><p id="meal-note-status" class="small"></p></div>
  </section>
