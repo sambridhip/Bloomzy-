@@ -462,7 +462,7 @@
 
     const observer = new MutationObserver(() => {
       if (setup()) observer.disconnect();
-    });
+    }); 
 
     observer.observe(document.body, {
       childList: true,
