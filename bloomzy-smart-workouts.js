@@ -191,20 +191,26 @@
     const clock = document.getElementById("bm-clock");
     if (!clock) return;
     clock.textContent = "60 seconds";
-
     timer = setInterval(() => {
       remaining--;
+
       if (!clock.isConnected) {
         clearInterval(timer);
         timer = null;
         return;
       }
-      clock.textContent = remaining > 0 ? remaining + " seconds" : "Rest finished! 🌸";
+
+      clock.textContent = remaining > 0
+        ? remaining + " seconds"
+        : "Rest finished! 🌸";
+
       if (remaining <= 0) {
         clearInterval(timer);
         timer = null;
       }
     }, 1000);
+  }
+
   async function loadPhotos(app) {
     const boxes = app.querySelectorAll("[data-photo]");
     if (!boxes.length) return;
@@ -479,4 +485,3 @@
   }
 })();
     
-  }
