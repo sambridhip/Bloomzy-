@@ -1525,6 +1525,39 @@ $("gardenCanvas").addEventListener("click", event => {
       `;
 
       $("recipe-list").before(caloriePanel);
+      
+const bmiButton = $("calculate-bmi");
+
+if (bmiButton) {
+  bmiButton.addEventListener("click", () => {
+    const height = Number($("calorie-height").value) / 100;
+    const weight = Number($("calorie-weight").value);
+    const result = $("bmi-result");
+
+    if (!height || height <= 0 || !weight || weight <= 0) {
+      result.textContent = "Please enter your height and weight first. 💗";
+      return;
+    }
+
+    const bmi = weight / (height * height);
+    let category = "";
+
+    if (bmi < 18.5) {
+      category = "Below the usual adult BMI range";
+    } else if (bmi < 25) {
+      category = "Within the usual adult BMI range";
+    } else if (bmi < 30) {
+      category = "Above the usual adult BMI range";
+    } else {
+      category = "In the higher adult BMI range";
+    }
+
+    result.textContent =
+      `Your BMI is ${bmi.toFixed(1)} — ${category}. ` +
+      "BMI is a general screening measure, not a diagnosis. 🌸";
+  });
+}
+
 
      const calculateButton = $("calculate-calories");
 if (calculateButton) calculateButton.addEventListener("click", () => {
