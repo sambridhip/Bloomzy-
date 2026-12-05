@@ -21,32 +21,61 @@ const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
 </script>
 </head>
 <body>
-
 <header><div><div class="logo">EDHA 🌸</div><div class="tag">EMPOWER. DEVELOP. HEAL. ACHIEVE.</div></div><div class="mascot">🦋</div></header>
+<main>
+<section id="bloomzy-auth" class="auth-wrap">
  <div class="auth-card">
   <div style="text-align:center;font-size:42px">🦋🌸</div>
-  <h1 id="auth-heading" style="text-align:center;color:var(--plum);margin:5px 0">Your little world of wellbeing 💗</h1>
+  <h1 id="auth-heading" style="text-align:center;color:var(--plum)">Your little world of wellbeing 💗</h1>
   <p class="small" style="text-align:center">A gentle space to grow, one little step at a time.</p>
- 
-   
-   <div class="field" id="name-field"><label for="account-name">Your name</label><input id="account-name" type="text" maxlength="60" autocomplete="name" placeholder="What should Edha call you?"></div>
-   <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-   <div class="field"><label for="account-password">Password</label><input id="account-password" type="password" minlength="6" required autocomplete="new-password" placeholder="At least 6 characters"></div>
-   <button id="auth-submit" class="auth-submit" type="submit">Create my account 🌷</button>
-  </form>
-  <button type="button" class="auth-link" id="forgot-password">Forgot password?</button>
-  <div id="password-reset-panel" class="hidden">
- <h2>Create a new password 💗</h2><p class="small">Choose a new password for your EDHA account.</p>
-   <form id="password-reset-form">
-    <div class="field"><label for="new-password">New password</label><input id="new-password" type="password" minlength="6" required autocomplete="new-password"></div>
-    <div class="field"><label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" type="password" minlength="6" required autocomplete="new-password"></div>
-    <button class="auth-submit" type="submit">Save new password 🌷</button>
-   </form>
-   <p id="password-reset-message" class="message" role="status"></p>
+
+  <div class="auth-tabs">
+    <button type="button" id="show-signup" class="active">Create Account</button>
+    <button type="button" id="show-login">Log In</button>
   </div>
+
+  <form id="bloomzy-auth-form">
+    <div class="field" id="name-field">
+      <label for="account-name">Your name</label>
+      <input id="account-name" type="text" maxlength="60" autocomplete="name">
+    </div>
+
+    <div class="field">
+      <label for="account-email">Email address</label>
+      <input id="account-email" type="email" required autocomplete="email">
+    </div>
+
+    <div class="field">
+      <label for="account-password">Password</label>
+      <input id="account-password" type="password" minlength="6" required autocomplete="new-password">
+    </div>
+
+    <button id="auth-submit" class="auth-submit" type="submit">Create my account 🌷</button>
+  </form>
+
+  <button type="button" class="auth-link" id="forgot-password">Forgot password?</button>
+
+  <div id="password-reset-panel" class="hidden">
+    <h2>Create a new password 💗</h2>
+    <form id="password-reset-form">
+      <div class="field">
+        <label for="new-password">New password</label>
+        <input id="new-password" type="password" minlength="6" required>
+      </div>
+      <div class="field">
+        <label for="confirm-new-password">Confirm new password</label>
+        <input id="confirm-new-password" type="password" minlength="6" required>
+      </div>
+      <button class="auth-submit" type="submit">Save new password 🌷</button>
+    </form>
+    <p id="password-reset-message" class="message" role="status"></p>
+  </div>
+
   <p id="bloomzy-auth-message" class="message" role="status" aria-live="polite"></p>
- </div>
+</div>
 </section>
+
+<section id="bloomzy-app" class="hidden">
 <section id="bloomzy-app" class="hidden">
  <div class="row"><p id="account-greeting" class="small"></p><button type="button" class="secondary" id="bloomzy-logout-button">Sign out</button></div>
  <section id="home" class="screen active-screen">
@@ -83,7 +112,7 @@ const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
  <p class="footer-note">Your wellness entries are stored in this browser on this device. Signing in protects access to EDHA, but trackers are not yet synced to Supabase or across devices. Do not use a shared device for private entries. Bloomzy is a general wellbeing companion, not medical advice.</p>
 </section>
 </main>
-<nav class="nav" id="EDHA-nav" aria-label="Main navigation">
+<nav class="nav" id="Bloomzy-nav" aria-label="Main navigation">
  <a href="#home" data-screen="home"><span>🏠</span>Home</a><a href="#move" data-screen="move"><span>🏋️</span>Move</a><a href="#nourish" data-screen="nourish"><span>🥗</span>Nourish</a><a href="#habits" data-screen="habits"><span>🌷</span>Habits</a><a href="#progress" data-screen="progress"><span>💗</span>Progress</a><a href="#garden" data-screen="garden"><span>🦋</span>Garden</a>
 </nav>
 <script>
