@@ -1548,12 +1548,14 @@ $("gardenCanvas").addEventListener("click", event => {
 
       $("recipe-list").before(caloriePanel);
       
+
+
 const bmiButton = $("calculate-bmi");
 
 if (bmiButton) {
   bmiButton.addEventListener("click", () => {
-   const height = Number($("bmi-height").value) / 100;
-const weight = Number($("bmi-weight").value);
+    const height = Number($("bmi-height").value) / 100;
+    const weight = Number($("bmi-weight").value);
     const result = $("bmi-result");
 
     if (!height || height <= 0 || !weight || weight <= 0) {
@@ -1582,34 +1584,8 @@ const weight = Number($("bmi-weight").value);
       `Your BMI is ${bmi.toFixed(1)} — ${category}. ` +
       "This is a general adult screening guide, not a diagnosis. " +
       "BMI does not measure your overall health or define your worth. 🌸";
-
-    const bmi = weight / (height * height);
-   let category = "";
-
-if (bmi < 18.5) {
-  category = "Underweight";
-} else if (bmi < 25) {
-  category = "Healthy weight range";
-} else if (bmi < 30) {
-  category = "Overweight";
-} else if (bmi < 35) {
-  category = "Obesity class 1";
-} else if (bmi < 40) {
-  category = "Obesity class 2";
-} else {
-  category = "Obesity class 3";
-}
-    result.textContent =
-  `Your BMI is ${bmi.toFixed(1)} — ${category}. ` +
-  "This is a general adult screening guide, not a diagnosis. " +
-  "BMI does not measure your overall health or define your worth. 🌸";
-
-    result.textContent =
-      `Your BMI is ${bmi.toFixed(1)} — ${category}. ` +
-      "BMI is a general screening measure, not a diagnosis. 🌸";
   });
 }
-
 
      const calculateButton = $("calculate-calories");
 if (calculateButton) calculateButton.addEventListener("click", () => {
