@@ -343,8 +343,28 @@ const caloriePanel = document.createElement("div");
     background: #fff;
   }
 
-  .recipe h3 { margin: 0 0 5px; }
+ .recipe h3 {
+  margin: 0 0 5px;
+}
 
+.recipe details {
+  margin-top: 12px;
+  padding: 10px;
+  background: #fff0f6;
+  border-radius: 12px;
+}
+
+.recipe summary {
+  color: #b94f82;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.recipe details p {
+  line-height: 1.6;
+  margin: 10px 0;
+}
   .badge {
     display: inline-block;
     background: var(--mint);
