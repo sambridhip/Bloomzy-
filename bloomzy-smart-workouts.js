@@ -1,5 +1,4 @@
-
-/* BLOOMZY MOVE — CLEAN WORKOUT PLANNER */
+/* EDHA MOVE — corrected workout planner */
 (() => {
   "use strict";
 
@@ -101,14 +100,9 @@
     return ((days % 14) + 14) % 14;
   }
 
-  function getMove() {
-    return document.getElementById("move");
-  }
-
   function setup() {
-    const move = getMove();
+    const move = document.getElementById("move");
     if (!move) return false;
-
     if (document.getElementById("bloomzy-smart-launcher")) return true;
 
     const button = document.createElement("button");
@@ -142,7 +136,7 @@
     return `
       <article style="padding:14px;border:1px solid #f0e5f2;border-radius:15px;margin:12px 0;background:#fff;">
         <h3 style="color:#8956b5;">${escapeHTML(name)}</h3>
-        <div style="height:110px;border-radius:12px;background:#fce8f2;display:grid;place-items:center;font-size:40px;">🌸</div>
+        <div data-photo="${escapeHTML(name)}" style="height:150px;border-radius:12px;background:#fce8f2;display:grid;place-items:center;font-size:40px;">🌸 Loading photo…</div>
         <p>${escapeHTML(data[0])}</p>
         <p><strong>${escapeHTML(data[1])}</strong></p>
         <p><strong>Your equipment:</strong> ${escapeHTML(option)}</p>
@@ -157,7 +151,8 @@
   }
 
   function renderWeightHistory() {
-    const entries = Object.entries(state.history).filter(([, records]) => Array.isArray(records) && records.length);
+    const entries = Object.entries(state.history)
+      .filter(([, records]) => Array.isArray(records) && records.length);
 
     if (!entries.length) {
       return `<div style="padding:16px;background:#fff;border-radius:16px;margin:12px 0;"><h3>📈 My Weight Progress</h3><p>Your exercise history will appear here as you record workouts.</p></div>`;
@@ -179,7 +174,6 @@
   function saveExerciseHistory(name, goodForm) {
     const weight = Number(state.weights[name] || 0);
     if (!weight) return;
-
     if (!Array.isArray(state.history[name])) state.history[name] = [];
 
     const record = { date: today(), weight, goodForm: Boolean(goodForm) };
@@ -188,7 +182,6 @@
 
     if (index >= 0) records[index] = record;
     else records.push(record);
-
     save();
   }
 
@@ -197,8 +190,8 @@
     let remaining = 60;
     const clock = document.getElementById("bm-clock");
     if (!clock) return;
-
     clock.textContent = "60 seconds";
+
     timer = setInterval(() => {
       remaining--;
       if (!clock.isConnected) {
@@ -212,75 +205,75 @@
         timer = null;
       }
     }, 1000);
-  }
-async function loadPhotos(app) {
-  const boxes = app.querySelectorAll("[data-photo]");
-  if (!boxes.length) return;
+  async function loadPhotos(app) {
+    const boxes = app.querySelectorAll("[data-photo]");
+    if (!boxes.length) return;
 
-  try {
-    const response = await fetch(
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json"
-    );
-
-    if (!response.ok) throw new Error("Photo library unavailable");
-
-    const database = await response.json();
-
-    const aliases = {
-      "Glute Bridges": "glute bridge",
-      "Squats": "bodyweight squat",
-      "Reverse Lunges": "reverse lunge",
-      "Calf Raises": "calf raise",
-      "Romanian Deadlifts": "romanian deadlift",
-      "Step-Ups": "step up",
-      "Sumo Squats": "sumo squat",
-      "Donkey Kicks": "donkey kick",
-      "Push-Ups": "push up",
-      "Shoulder Press": "shoulder press",
-      "Bicep Curls": "biceps curl",
-      "Tricep Dips": "bench dip",
-      "Dumbbell Rows": "dumbbell row",
-      "Lateral Raises": "lateral raise",
-      "Tricep Extensions": "triceps extension",
-      "Plank": "plank"
-    };
-
-    const normalize = value =>
-      value.toLowerCase().replace(/[^a-z0-9]/g, "");
-
-    boxes.forEach(box => {
-      const search = normalize(aliases[box.dataset.photo] || box.dataset.photo);
-
-      const match = database.find(item =>
-        normalize(item.name) === search
-      ) || database.find(item =>
-        normalize(item.name).includes(search)
+    try {
+      const response = await fetch(
+        "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json"
       );
 
-      if (!match || !match.images || !match.images.length) {
-        box.textContent = "Photo unavailable — see exercise demonstration.";
-        return;
-      }
+      if (!response.ok) throw new Error("Photo library unavailable");
+      const database = await response.json();
 
-      const img = document.createElement("img");
-      img.src = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/" + match.images[0];
-      img.alt = box.dataset.photo;
-      img.loading = "lazy";
-      img.style.cssText = "width:100%;height:150px;object-fit:contain;border-radius:12px;";
-
-      img.onerror = () => {
-        box.textContent = "Photo unavailable — see exercise demonstration.";
+      const aliases = {
+        "Glute Bridges": "glute bridge",
+        "Squats": "bodyweight squat",
+        "Reverse Lunges": "reverse lunge",
+        "Calf Raises": "calf raise",
+        "Romanian Deadlifts": "romanian deadlift",
+        "Step-Ups": "step up",
+        "Sumo Squats": "sumo squat",
+        "Donkey Kicks": "donkey kick",
+        "Push-Ups": "push up",
+        "Shoulder Press": "shoulder press",
+        "Bicep Curls": "biceps curl",
+        "Tricep Dips": "bench dip",
+        "Dumbbell Rows": "dumbbell row",
+        "Lateral Raises": "lateral raise",
+        "Tricep Extensions": "triceps extension",
+        "Plank": "plank"
       };
 
-      box.replaceWith(img);
-    });
+      const normalize = value =>
+        value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-  } catch (error) {
-    boxes.forEach(box => {
-      box.textContent = "Photos could not load. Exercise instructions are available below.";
-    });
+      boxes.forEach(box => {
+        const search = normalize(
+          aliases[box.dataset.photo] || box.dataset.photo
+        );
+
+        const match = database.find(item =>
+          normalize(item.name) === search
+        ) || database.find(item =>
+          normalize(item.name).includes(search)
+        );
+
+        if (!match || !match.images || !match.images.length) {
+          box.textContent = "Photo unavailable — see exercise demonstration.";
+          return;
+        }
+
+        const img = document.createElement("img");
+        img.src = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/" + match.images[0];
+        img.alt = box.dataset.photo;
+        img.loading = "lazy";
+        img.style.cssText = "width:100%;height:150px;object-fit:contain;border-radius:12px;";
+
+        img.onerror = () => {
+          box.textContent = "Photo unavailable — see exercise demonstration.";
+        };
+
+        box.replaceWith(img);
+      });
+    } catch (error) {
+      boxes.forEach(box => {
+        box.textContent = "Photos could not load. Exercise instructions are available below.";
+      });
+    }
   }
-}
+
   function render() {
     const app = document.getElementById("bloomzy-smart-app");
     if (!app) return;
@@ -309,6 +302,7 @@ async function loadPhotos(app) {
 
       <div style="padding:16px;border-radius:18px;background:#fff;">
         <h3>Day ${day + 1} — ${type}</h3>
+
         <label>Equipment
           <select id="bm-equipment">
             <option value="home" ${state.equipment === "home" ? "selected" : ""}>Home — no equipment</option>
@@ -316,7 +310,9 @@ async function loadPhotos(app) {
             <option value="gym" ${state.equipment === "gym" ? "selected" : ""}>Gym — mostly free weights</option>
           </select>
         </label>
+
         <br>
+
         <label>Fitness level
           <select id="bm-level">
             ${["Beginner","Intermediate","Advanced"].map(level => `<option value="${level}" ${state.level === level ? "selected" : ""}>${level}</option>`).join("")}
@@ -333,32 +329,42 @@ async function loadPhotos(app) {
           </div>
         ` : `
           ${names.map(exerciseCard).join("")}
+
           <div style="padding:14px;background:#f0e8fa;border-radius:14px;">
             <h3>⏱️ Rest timer</h3>
             <strong id="bm-clock">60 seconds</strong><br>
             <button type="button" id="bm-timer">Start 60-second rest</button>
           </div>
-          <button type="button" id="bm-done">${state.completed[day + ":" + today()] ? "Workout completed ✓" : "Mark workout complete"}</button>
+
+          <button type="button" id="bm-done">
+            ${state.completed[day + ":" + today()] ? "Workout completed ✓" : "Mark workout complete"}
+          </button>
         `}
+
         <button type="button" id="bm-back" style="margin:8px;">Back to today's plan</button>
       </div>
 
       <div style="padding:16px;border-radius:18px;background:#fff;margin-top:12px;">
         <h3>👟 Daily step goal</h3>
         <p>${steps.toLocaleString()} / ${state.goal.toLocaleString()} steps (${percent}%)</p>
+
         <div style="height:12px;background:#f0e8fa;border-radius:20px;overflow:hidden;">
           <div style="height:100%;width:${percent}%;background:#8cac7c;"></div>
         </div>
+
         <label>Enter today's steps
           <input id="bm-steps" type="number" min="0" value="${steps}">
         </label>
+
         <br>
+
         <label>Daily step goal
           <select id="bm-goal">
             ${Array.from({length:59},(_,i)=>(i+2)*500).map(value => `<option value="${value}" ${value === state.goal ? "selected" : ""}>${value.toLocaleString()}</option>`).join("")}
           </select>
         </label>
       </div>
+
       ${renderWeightHistory()}
       <p>Your workout weights and progress are saved on this device.</p>
     `;
@@ -366,78 +372,7 @@ async function loadPhotos(app) {
     app.querySelectorAll("[data-day]").forEach(button => {
       button.addEventListener("click", () => {
         selectedDay = Number(button.dataset.day);
-        render()  
-async function loadPhotos(app) {
-  const boxes = app.querySelectorAll("[data-photo]");
-  if (!boxes.length) return;
-
-  try {
-    const response = await fetch(
-      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json"
-    );
-
-    if (!response.ok) throw new Error("Photo library unavailable");
-
-    const database = await response.json();
-
-    const aliases = {
-      "Glute Bridges": "glute bridge",
-      "Squats": "bodyweight squat",
-      "Reverse Lunges": "reverse lunge",
-      "Calf Raises": "calf raise",
-      "Romanian Deadlifts": "romanian deadlift",
-      "Step-Ups": "step up",
-      "Sumo Squats": "sumo squat",
-      "Donkey Kicks": "donkey kick",
-      "Push-Ups": "push up",
-      "Shoulder Press": "shoulder press",
-      "Bicep Curls": "biceps curl",
-      "Tricep Dips": "bench dip",
-      "Dumbbell Rows": "dumbbell row",
-      "Lateral Raises": "lateral raise",
-      "Tricep Extensions": "triceps extension",
-      "Plank": "plank"
-    };
-
-    const normalize = value =>
-      value.toLowerCase().replace(/[^a-z0-9]/g, "");
-
-    boxes.forEach(box => {
-      const search = normalize(
-        aliases[box.dataset.photo] || box.dataset.photo
-      );
-
-      const match = database.find(item =>
-        normalize(item.name) === search
-      ) || database.find(item =>
-        normalize(item.name).includes(search)
-      );
-
-      if (!match || !match.images || !match.images.length) {
-        box.textContent = "Photo unavailable — see exercise demonstration.";
-        return;
-      }
-
-      const img = document.createElement("img");
-      img.src = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/" + match.images[0];
-      img.alt = box.dataset.photo;
-      img.loading = "lazy";
-      img.style.cssText = "width:100%;height:150px;object-fit:contain;border-radius:12px;";
-
-      img.onerror = () => {
-        box.textContent = "Photo unavailable — see exercise demonstration.";
-      };
-
-      box.replaceWith(img);
-    });
-
-  } catch (error) {
-    boxes.forEach(box => {
-      box.textContent = "Photos could not load. Exercise instructions are available below.";
-    });
-  }
-}
-;
+        render();
       });
     });
 
@@ -476,16 +411,25 @@ async function loadPhotos(app) {
         state.weights[name] = Math.max(0, Number(input.value) || 0);
         save();
 
-        const note = Array.from(app.querySelectorAll("[data-note]")).find(el => el.dataset.note === name);
-        if (note) note.textContent = state.weights[name] ? "Saved weight: " + state.weights[name] + " kg" : "No weight saved yet.";
+        const note = Array.from(app.querySelectorAll("[data-note]"))
+          .find(el => el.dataset.note === name);
+
+        if (note) {
+          note.textContent = state.weights[name]
+            ? "Saved weight: " + state.weights[name] + " kg"
+            : "No weight saved yet.";
+        }
       });
     });
 
-  app.querySelectorAll("[data-form]").forEach(box => {
+    app.querySelectorAll("[data-form]").forEach(box => {
       box.addEventListener("change", () => {
         const name = box.dataset.form;
         const weight = Number(state.weights[name] || 0);
-        const suggestion = Array.from(app.querySelectorAll("[data-tip]")).find(el => el.dataset.tip === name);
+
+        const suggestion = Array.from(app.querySelectorAll("[data-tip]"))
+          .find(el => el.dataset.tip === name);
+
         saveExerciseHistory(name, box.checked);
 
         if (suggestion) {
@@ -497,14 +441,16 @@ async function loadPhotos(app) {
     });
 
     const timerButton = app.querySelector("#bm-timer");
-    if (timerButton) timerButton.addEventListener("click", startTimer);
+    if (timerButton) {
+      timerButton.addEventListener("click", startTimer);
+    }
 
     const doneButton = app.querySelector("#bm-done");
     if (doneButton) {
       doneButton.addEventListener("click", () => {
         state.completed[day + ":" + today()] = true;
         save();
-            render();
+        render();
       });
     }
 
@@ -518,7 +464,11 @@ async function loadPhotos(app) {
       if (setup()) observer.disconnect();
     });
 
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
     setTimeout(() => observer.disconnect(), 30000);
   }
 
@@ -528,3 +478,5 @@ async function loadPhotos(app) {
     boot();
   }
 })();
+    
+  }
