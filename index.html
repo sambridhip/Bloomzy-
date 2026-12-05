@@ -1258,55 +1258,292 @@ $("gardenCanvas").addEventListener("click", event => {
         awardPoints("workout", 5, "Your movement earned you 5 Bloom Points! 🌷");
       });
 
-      // Fuel & Glow recipe inspiration and meal notes
+      // Fuel & Glow: balanced meal inspiration and optional calorie guidance
       const recipeData = [
-        { name: "Vegetable Poha", type: "Breakfast · Indian · Vegetarian", desc: "Flattened rice with peas, peanuts, lemon and curry leaves.", steps: "Rinse poha briefly. Soften onion, peas and spices in a little oil. Fold in poha, warm through and finish with lemon." },
-        { name: "Nepali Dal Bhat", type: "Lunch or dinner · Nepali · Vegetarian", desc: "Rice, lentil dal and seasonal vegetable tarkari.", steps: "Cook rice. Simmer lentils with turmeric until soft. Cook seasonal vegetables with onion, garlic and cumin. Serve together." },
-        { name: "Vegetable Momo", type: "Snack · Nepali · Vegetarian", desc: "Steamed dumplings with cabbage, carrot and a tomato dip.", steps: "Mix finely chopped vegetables with ginger and seasoning. Fill wrappers, seal and steam until cooked. Serve with tomato chutney." },
-        { name: "Paneer Curry", type: "Dinner · Indian · Vegetarian · Protein", desc: "Paneer in a gently spiced tomato gravy.", steps: "Soften onion, add ginger-garlic and spices, then tomatoes. Cook until saucy, add paneer and simmer gently. Serve with roti or rice." },
-        { name: "Egg Bhurji", type: "Breakfast · Indian · Protein", desc: "Soft scrambled eggs with tomato, onion and spinach.", steps: "Soften onion and tomato with cumin. Add spinach, then beaten eggs. Stir gently until fully set and serve with roti." }
+        {
+          name: "Vegetable Poha",
+          type: "Breakfast · Indian · Vegetarian",
+          desc: "Flattened rice with peas, peanuts, lemon and curry leaves.",
+          protein: 9, fibre: 5, carbs: 48, calories: 300,
+          ingredients: "Poha, peas, peanuts, onion, lemon, curry leaves and a little oil.",
+          steps: "Rinse poha briefly. Soften onion and peas with spices in a little oil. Fold in poha, warm through and finish with peanuts and lemon.",
+          swap: "Add boiled eggs or plain yoghurt for extra protein."
+        },
+        {
+          name: "Nepali Dal Bhat",
+          type: "Lunch or dinner · Nepali · Vegetarian",
+          desc: "Rice, lentil dal and seasonal vegetable tarkari.",
+          protein: 17, fibre: 12, carbs: 75, calories: 480,
+          ingredients: "Rice, lentils, seasonal vegetables, onion, garlic, turmeric and cumin.",
+          steps: "Cook rice. Simmer lentils with turmeric until soft. Cook seasonal vegetables with onion, garlic and cumin. Serve together.",
+          swap: "Add tofu, paneer or an egg if you want more protein."
+        },
+        {
+          name: "Vegetable Momo",
+          type: "Snack or meal · Nepali · Vegetarian",
+          desc: "Steamed dumplings with cabbage, carrot and a tomato dip.",
+          protein: 8, fibre: 5, carbs: 42, calories: 260,
+          ingredients: "Momo wrappers, cabbage, carrot, onion, ginger and tomato chutney.",
+          steps: "Mix finely chopped vegetables with ginger and seasoning. Fill wrappers, seal and steam until cooked. Serve with tomato chutney.",
+          swap: "Use minced chicken, tofu or paneer as a filling alternative."
+        },
+        {
+          name: "Paneer Curry",
+          type: "Dinner · Indian · Vegetarian · Protein",
+          desc: "Paneer in a gently spiced tomato gravy.",
+          protein: 22, fibre: 5, carbs: 28, calories: 390,
+          ingredients: "Paneer, tomatoes, onion, ginger, garlic and spices.",
+          steps: "Soften onion, add ginger-garlic and spices, then tomatoes. Cook until saucy, add paneer and simmer gently. Serve with roti or rice.",
+          swap: "Use tofu instead of paneer if you prefer."
+        },
+        {
+          name: "Egg Bhurji",
+          type: "Breakfast · Indian · Protein",
+          desc: "Soft scrambled eggs with tomato, onion and spinach.",
+          protein: 18, fibre: 4, carbs: 12, calories: 240,
+          ingredients: "Eggs, tomato, onion, spinach, cumin and a little oil.",
+          steps: "Soften onion and tomato with cumin. Add spinach, then beaten eggs. Stir gently until fully cooked and serve with roti.",
+          swap: "Try crumbled tofu instead of eggs."
+        },
+        {
+          name: "Berry Yoghurt Oats",
+          type: "Breakfast · Vegetarian · Protein · Fibre",
+          desc: "Creamy oats with yoghurt, berries and seeds.",
+          protein: 20, fibre: 9, carbs: 48, calories: 370,
+          ingredients: "Oats, plain Greek yoghurt, berries, chia seeds and milk.",
+          steps: "Mix oats, yoghurt and milk. Leave overnight in the fridge or cook the oats first. Top with berries and chia seeds.",
+          swap: "Use soy yoghurt and soy milk for a plant-based version."
+        },
+        {
+          name: "Chickpea Rainbow Salad",
+          type: "Lunch · Vegetarian · Fibre",
+          desc: "Chickpeas, cucumber, tomatoes, greens and lemon dressing.",
+          protein: 15, fibre: 13, carbs: 42, calories: 350,
+          ingredients: "Cooked chickpeas, cucumber, tomatoes, lettuce, lemon and olive oil.",
+          steps: "Rinse chickpeas. Chop the vegetables. Mix everything with lemon juice, olive oil and your favourite herbs.",
+          swap: "Add grilled chicken, tuna or feta if you like."
+        },
+        {
+          name: "Chicken Rice Bowl",
+          type: "Lunch or dinner · Non-vegetarian · Protein",
+          desc: "Grilled chicken with brown rice and colourful vegetables.",
+          protein: 35, fibre: 7, carbs: 52, calories: 460,
+          ingredients: "Chicken breast, brown rice, broccoli, carrots and olive oil.",
+          steps: "Cook rice. Season and cook chicken thoroughly. Steam or stir-fry vegetables. Serve together.",
+          swap: "Replace chicken with tofu, tempeh or beans."
+        },
+        {
+          name: "Salmon and Sweet Potato",
+          type: "Dinner · Non-vegetarian · Protein",
+          desc: "Oven-cooked salmon with sweet potato and green vegetables.",
+          protein: 32, fibre: 8, carbs: 43, calories: 470,
+          ingredients: "Salmon, sweet potato, broccoli, lemon and olive oil.",
+          steps: "Bake diced sweet potato until tender. Cook salmon thoroughly with lemon. Steam broccoli and serve together.",
+          swap: "Try baked tofu, beans or chicken instead of salmon."
+        },
+        {
+          name: "Tofu Vegetable Stir-Fry",
+          type: "Lunch or dinner · Vegan · Protein · Fibre",
+          desc: "Tofu with colourful vegetables and brown rice.",
+          protein: 23, fibre: 8, carbs: 50, calories: 420,
+          ingredients: "Firm tofu, broccoli, peppers, carrots, brown rice and soy sauce.",
+          steps: "Cook rice. Brown tofu in a pan. Add chopped vegetables and a little soy sauce. Stir-fry until vegetables are tender.",
+          swap: "Use chicken, prawns or paneer instead of tofu."
+        },
+        {
+          name: "Red Lentil Soup",
+          type: "Lunch · Vegetarian · Vegan · Fibre",
+          desc: "A comforting lentil soup with carrots and warming spices.",
+          protein: 18, fibre: 13, carbs: 40, calories: 310,
+          ingredients: "Red lentils, carrots, onion, tomatoes, garlic and vegetable stock.",
+          steps: "Soften onion and garlic. Add carrots, lentils, tomatoes and stock. Simmer until the lentils are soft. Blend if desired.",
+          swap: "Serve with yoghurt or a boiled egg for extra protein."
+        },
+        {
+          name: "Apple and Peanut Butter",
+          type: "Snack · Vegetarian · Fibre",
+          desc: "Apple slices with peanut butter for a satisfying snack.",
+          protein: 5, fibre: 5, carbs: 25, calories: 190,
+          ingredients: "One apple and one tablespoon of peanut butter.",
+          steps: "Wash and slice the apple. Serve with peanut butter for dipping.",
+          swap: "Try almond butter, sunflower seed butter or yoghurt."
+        },
+        {
+          name: "Tuna and Sweetcorn Toast",
+          type: "Lunch or snack · Non-vegetarian · Protein",
+          desc: "Wholegrain toast topped with tuna, sweetcorn and yoghurt.",
+          protein: 25, fibre: 6, carbs: 32, calories: 320,
+          ingredients: "Tuna, wholegrain bread, sweetcorn, plain yoghurt and lemon.",
+          steps: "Mix drained tuna and sweetcorn with yoghurt and lemon. Spoon over toasted wholegrain bread.",
+          swap: "Use mashed chickpeas instead of tuna."
+        }
       ];
 
       function renderRecipes() {
         const query = $("recipeSearch").value.trim().toLowerCase();
         const recipeList = $("recipe-list");
         recipeList.innerHTML = "";
+
         const found = recipeData.filter(recipe =>
-          `${recipe.name} ${recipe.type} ${recipe.desc}`.toLowerCase().includes(query)
+          `${recipe.name} ${recipe.type} ${recipe.desc} ${recipe.ingredients} ${recipe.swap}`
+            .toLowerCase().includes(query)
         );
+
         if (!found.length) {
-          recipeList.textContent = "No matching ideas yet. Try another search.";
+          recipeList.textContent = "No matching ideas yet. Try another search. 💗";
           return;
         }
+
         found.forEach(recipe => {
           const card = document.createElement("article");
           card.className = "recipe";
+
           const heading = document.createElement("h3");
           heading.textContent = recipe.name;
+
           const meta = document.createElement("p");
           meta.className = "small";
           meta.textContent = recipe.type;
+
           const description = document.createElement("p");
           description.textContent = recipe.desc;
+
+          const nutrition = document.createElement("p");
+          nutrition.className = "small";
+          nutrition.textContent =
+            `Approx. per serving: ${recipe.calories} kcal · ` +
+            `${recipe.protein}g protein · ${recipe.fibre}g fibre · ` +
+            `${recipe.carbs}g carbohydrates`;
+
           const details = document.createElement("details");
           const summary = document.createElement("summary");
-          summary.textContent = "View simple method";
+          summary.textContent = "View ingredients, method and alternatives";
+
+          const ingredients = document.createElement("p");
+          ingredients.textContent = `Ingredients: ${recipe.ingredients}`;
+
           const method = document.createElement("p");
-          method.textContent = recipe.steps;
-          details.append(summary, method);
-          card.append(heading, meta, description, details);
+          method.textContent = `Method: ${recipe.steps}`;
+
+          const alternative = document.createElement("p");
+          alternative.textContent = `Easy alternative: ${recipe.swap}`;
+
+          details.append( summary, ingredients, method, alternative );
+          card.append(heading, meta, description, nutrition, details);
           recipeList.append(card);
         });
       }
+
       $("recipeSearch").addEventListener("input", renderRecipes);
       renderRecipes();
+
+      // Optional adult daily energy estimate
+      const caloriePanel = document.createElement("div");
+      caloriePanel.className = "panel";
+      caloriePanel.innerHTML = `
+        <h3>🌸 My optional calorie guide</h3>
+        <p class="small">
+          Curious about your general daily energy needs? You can use this
+          optional estimate. You do not need to count calories to enjoy EDHA.
+        </p>
+
+        <div class="field">
+          <label for="calorie-age">Age (18 or older)</label>
+          <input id="calorie-age" type="number" min="18" max="100"
+            placeholder="Your age" inputmode="numeric">
+        </div>
+
+        <div class="field">
+          <label for="calorie-equation">Calculation option</label>
+          <select id="calorie-equation">
+            <option value="female">Female equation</option>
+            <option value="male">Male equation</option>
+          </select>
+          <p class="small">
+            The standard formula uses one of these two biological-sex
+            constants. Choose the equation that is most appropriate for you.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="calorie-height">Height (cm)</label>
+          <input id="calorie-height" type="number" min="120" max="230"
+            placeholder="e.g. 165" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="calorie-weight">Weight (kg)</label>
+          <input id="calorie-weight" type="number" min="35" max="300"
+            placeholder="e.g. 65" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="calorie-activity">Usual activity level</label>
+          <select id="calorie-activity">
+            <option value="1.2">Mostly sitting / little planned activity</option>
+            <option value="1.375">Light activity 1–3 days per week</option>
+            <option value="1.55">Moderate activity 3–5 days per week</option>
+            <option value="1.725">High activity 6–7 days per week</option>
+            <option value="1.9">Very high activity</option>
+          </select>
+        </div>
+
+        <button type="button" id="calculate-calories">
+          Estimate my daily energy 🌷
+        </button>
+
+        <p id="calorie-result" class="small" role="status" aria-live="polite"></p>
+
+        <p class="small">
+          This is a rough adult maintenance-energy estimate, not a prescription
+          or a weight-loss target. Actual needs vary. This calculator is not
+          intended for anyone under 18, pregnant or breastfeeding, or anyone
+          who needs individual nutrition advice. If calorie tracking feels
+          stressful or unhelpful, you can simply skip it.
+        </p>
+      `;
+
+      $("recipe-list").before(caloriePanel);
+
+      $("calculate-calories").addEventListener("click", () => {
+        const age = Number($("calorie-age").value);
+        const height = Number($("calorie-height").value);
+        const weight = Number($("calorie-weight").value);
+        const equation = $("calorie-equation").value;
+        const activity = Number($("calorie-activity").value);
+        const result = $("calorie-result");
+
+        if (
+          !Number.isFinite(age) || age < 18 || age > 100 ||
+          !Number.isFinite(height) || height < 120 || height > 230 ||
+          !Number.isFinite(weight) || weight < 35 || weight > 300
+        ) {
+          result.textContent =
+            "Please enter an age of 18–100, height of 120–230 cm and weight of 35–300 kg.";
+          return;
+        }
+
+        // Mifflin-St Jeor equation: estimated resting energy expenditure.
+        const base = 10 * weight + 6.25 * height - 5 * age;
+        const resting = equation === "female" ? base - 161 : base + 5;
+        const daily = Math.round((resting * activity) / 50) * 50;
+
+        result.textContent =
+          `Your estimated maintenance energy is around ${daily.toLocaleString()} kcal per day. ` +
+          `Think of this as a broad starting estimate, not a rule. Your actual needs may be different. 💗`;
+      });
+
+      // Save meal notes on this device
       $("save-meal-note").addEventListener("click", () => {
         localStorage.setItem("bloomzy-meal-note", $("meal-note").value);
-        $("meal-note-status").textContent = "Your meal note has been saved on this device. 💗";
+        $("meal-note-status").textContent =
+          "Your meal note has been saved on this device. 💗";
       });
-      $("meal-note").value = localStorage.getItem("bloomzy-meal-note") || "";
 
-      // Progress: optional weight history and weekly reflections
+      $("meal-note").value =
+        localStorage.getItem("bloomzy-meal-note") || "";
+
+     
       function renderWeights() {
         const records = safeRead("bloomzy-weight-history", []);
         const history = $("weightHistory");
