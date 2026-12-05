@@ -1526,7 +1526,8 @@ $("gardenCanvas").addEventListener("click", event => {
 
       $("recipe-list").before(caloriePanel);
 
-      $("calculate-calories").addEventListener("click", () => {
+     const calculateButton = $("calculate-calories");
+if (calculateButton) calculateButton.addEventListener("click", () => {
         const age = Number($("calorie-age").value);
         const height = Number($("calorie-height").value);
         const weight = Number($("calorie-weight").value);
