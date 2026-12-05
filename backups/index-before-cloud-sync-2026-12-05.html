@@ -1,0 +1,1697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6a8d0">
+  <meta name="description" content="EDHA — Empower. Develop. Heal. Achieve. Your journey. Your growth. Your glow.">
+  <title>EDHA — Empower. Develop. Heal. Achieve.</title>
+  <link rel="manifest" href="./manifest.json">
+  
+<style>
+  :root {
+    --plum: #bd668d;
+    --ink: #684b5b;
+    --muted: #a98798;
+    --pink: #fce4ed;
+    --lav: #f6eafa;
+    --mint: #e8f5ed;
+    --cream: #fff8fa;
+    --line: #f3e3e9;
+    --white: #fff;
+    --rose: #e99ab8;
+    --deep-rose: #c65f8b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  button, input, select, textarea { font: inherit; }
+
+  button {
+    border: 0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    background: var(--deep-rose);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 9px #c65f8b20;
+    transition: transform .18s ease, background .18s ease;
+    touch-action: manipulation;
+  }
+
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+
+  button.secondary {
+    background: var(--pink);
+    color: var(--deep-rose);
+    box-shadow: none;
+  }
+
+  button.ghost {
+    background: #fff0f5;
+    color: var(--deep-rose);
+    box-shadow: none;
+  }
+
+  a { color: var(--deep-rose); }
+
+  header {
+    max-width: 760px;
+    margin: auto;
+    padding: 20px 18px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 29px;
+    font-weight: 850;
+    color: var(--deep-rose);
+    letter-spacing: -.8px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #b47d98;
+  }
+
+  .mascot { font-size: 42px; }
+
+  main {
+    max-width: 760px;
+    margin: auto;
+    padding: 12px 16px 120px;
+  }
+
+  .welcome, .edha-message, .panel, .tile, .tracker {
+    border-radius: 24px;
+  }
+
+  .welcome {
+    background: linear-gradient(135deg, #ffe1ec, #f8e9f5);
+    padding: 23px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 5px 18px #d98eac16;
+  }
+
+  .edha { font-size: 55px; flex-shrink: 0; }
+
+  .welcome h1 {
+    font-size: 23px;
+    margin: 0 0 7px;
+    color: var(--deep-rose);
+  }
+
+  .edha-message {
+    background: linear-gradient(135deg, #fff0f5, #f8effb);
+    padding: 17px;
+    margin-top: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .edha-message .icon { font-size: 32px; }
+
+  .panel, .tracker {
+    background: white;
+    padding: 18px;
+    margin: 13px 0;
+    box-shadow: 0 5px 20px #bd668d12;
+    border: 1px solid #f9edf1;
+  }
+
+  .tile {
+    padding: 17px;
+    min-height: 110px;
+    box-shadow: 0 4px 14px #bd668d10;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .pink { background: var(--pink); }
+  .lav { background: var(--lav); }
+  .mint { background: var(--mint); }
+  .yellow { background: #fff3dc; }
+
+  .tile .emoji { font-size: 27px; }
+
+  .tile h3 {
+    margin: 5px 0;
+    color: var(--deep-rose);
+  }
+
+  h2 {
+    font-size: 20px;
+    color: var(--deep-rose);
+    margin: 25px 0 12px;
+  }
+
+  h3 {
+    font-size: 16px;
+    color: var(--deep-rose);
+    margin: 8px 0;
+  }
+
+  p { margin: 5px 0; }
+
+  .small, small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .field { margin: 12px 0; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 5px;
+  }
+
+  .field input, .field select, .field textarea,
+  input[type="text"], input[type="number"], input[type="password"],
+  input[type="email"], select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f0dce5;
+    border-radius: 14px;
+    background: #fffbfd;
+    color: var(--ink);
+    font: inherit;
+    outline-color: var(--rose);
+  }
+
+  textarea { resize: vertical; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .account-bar { margin-bottom: 8px; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .stat {
+    background: #fff0f5;
+    padding: 13px;
+    border-radius: 17px;
+  }
+
+  .stat strong {
+    display: block;
+    color: var(--deep-rose);
+    font-size: 21px;
+  }
+
+  .progress-track {
+    height: 11px;
+    background: #f5e8ee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f3b4ca, #d975a0);
+    width: 0;
+    border-radius: 20px;
+  }
+
+  .habit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .habit input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--deep-rose);
+    flex: 0 0 auto;
+  }
+
+  .habit label { flex: 1; }
+
+  .water-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+  }
+
+  .water-controls button { padding: 8px 12px; }
+
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fffafd;
+    box-shadow: 0 -4px 22px #bd668d18;
+    border-top: 1px solid #f5e7ed;
+    display: none;
+    justify-content: space-around;
+    padding: 9px 3px calc(9px + env(safe-area-inset-bottom));
+    z-index: 100;
+  }
+
+  .nav.visible { display: flex; }
+
+  .nav a {
+    text-decoration: none;
+    color: #a77c91;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 2px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .nav a.active {
+    background: #fce8f0;
+    color: var(--deep-rose);
+    font-weight: 800;
+  }
+
+  .nav span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 3px;
+  }
+
+  .screen { display: none; }
+  .screen.active-screen { display: block; }
+
+  .message {
+    background: #fff5f8;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 13px;
+    margin: 10px 0;
+  }
+
+  .recipe {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin: 9px 0;
+    background: #fff;
+  }
+
+ .recipe h3 {
+  margin: 0 0 5px;
+}
+
+.recipe details {
+  margin-top: 12px;
+  padding: 10px;
+  background: #fff0f6;
+  border-radius: 12px;
+}
+
+.recipe summary {
+  color: #b94f82;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.recipe details p {
+  line-height: 1.6;
+  margin: 10px 0;
+}
+  .badge {
+    display: inline-block;
+    background: var(--mint);
+    color: #438b6c;
+    padding: 4px 9px;
+    border-radius: 18px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .garden-canvas {
+    min-height: 150px;
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 34px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe5ef, #eaf5e9);
+    border-bottom: 7px solid #b8d5a9;
+  }
+
+  .garden-points { margin: 12px 0; }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 16px 0;
+  }
+
+  .hidden { display: none !important; }
+
+  .auth-wrap {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 26px;
+    box-shadow: 0 8px 30px #bd668d1c;
+    border: 1px solid #f9edf1;
+  }
+
+  .auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .auth-tabs button { flex: 1; }
+
+  .auth-tabs button.active {
+    background: var(--deep-rose);
+    color: #fff;
+  }
+
+  .auth-tabs button:not(.active) {
+    background: var(--pink);
+    color: var(--deep-rose);
+    box-shadow: none;
+  }
+
+  .auth-submit {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .auth-link {
+    background: none;
+    color: var(--deep-rose);
+    padding: 8px 0;
+    text-decoration: underline;
+    box-shadow: none;
+  }
+
+  .chat {
+    background: #fff2f7;
+    padding: 15px;
+    border-radius: 19px;
+    margin-top: 14px;
+  }
+
+  .chat form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .chat form input { flex: 1; min-width: 0; }
+  .chat form button { white-space: nowrap; }
+
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .day-grid button {
+    padding: 9px 2px;
+    background: var(--lav);
+    color: var(--deep-rose);
+    font-size: 11px;
+    box-shadow: none;
+  }
+
+  .day-grid button.active {
+    background: var(--pink);
+    outline: 2px solid #e8a9c2;
+  }
+
+  .day-grid button.done { background: var(--mint); }
+
+  .list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 440px) {
+    header { padding: 16px 15px 8px; }
+    main { padding: 10px 13px 120px; }
+    .grid { gap: 8px; }
+    .welcome { padding: 18px; }
+    .welcome h1 { font-size: 20px; }
+    .nav a { font-size: 9px; }
+    .nav span { font-size: 19px; }
+    .nav { padding-left: 2px; padding-right: 2px; }
+    .auth-card { padding: 20px; }
+  }
+
+  @media (min-width: 768px) {
+    body { background: #fff0f5; }
+    header, main { max-width: 620px; }
+    main {
+      background: #fffafd;
+      min-height: calc(100vh - 85px);
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 0 35px #bd668d12;
+    }
+  }
+</style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://yaisuwuiilyibwgbadoc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_HaS3dKfp75FkgXQYTYloWA_HXKx_ZDh";
+    const bloomzySupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="logo">EDHA 🌸</div>
+      <div class="tag">EMPOWER. DEVELOP. HEAL. ACHIEVE.</div>
+    </div>
+    <div class="mascot" aria-hidden="true">🦋</div>
+  </header>
+
+  <main>
+    <section id="bloomzy-auth" class="auth-wrap">
+      <div class="auth-card">
+        <div style="text-align:center;font-size:42px" aria-hidden="true">🦋🌸</div>
+        <h1 id="auth-heading" style="text-align:center;color:var(--plum)">Your little world of wellbeing 💗</h1>
+        <p class="small" style="text-align:center">A gentle space to grow, one little step at a time.</p>
+        <div class="auth-tabs">
+          <button type="button" id="show-signup" class="active">Create Account</button>
+          <button type="button" id="show-login">Log In</button>
+        </div>
+
+        <form id="bloomzy-auth-form">
+          <div class="field" id="name-field">
+            <label for="account-name">Your name</label>
+            <input id="account-name" type="text" maxlength="60" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="account-email">Email address</label>
+            <input id="account-email" type="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="account-password">Password</label>
+            <input id="account-password" type="password" minlength="6" required autocomplete="new-password">
+          </div>
+          <button id="auth-submit" class="auth-submit" type="submit">Create my account 🌷</button>
+        </form>
+
+        <button type="button" class="auth-link" id="forgot-password">Forgot password?</button>
+        <div id="password-reset-panel" class="hidden">
+          <h2>Create a new password 💗</h2>
+          <form id="password-reset-form">
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" minlength="6" required autocomplete="new-password">
+            </div>
+            <div class="field">
+              <label for="confirm-new-password">Confirm new password</label>
+              <input id="confirm-new-password" type="password" minlength="6" required autocomplete="new-password">
+            </div>
+            <button class="auth-submit" type="submit">Save new password 🌷</button>
+          </form>
+          <p id="password-reset-message" class="message" role="status" aria-live="polite"></p>
+        </div>
+        <p id="bloomzy-auth-message" class="message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="bloomzy-app" class="hidden">
+      <div class="row account-bar">
+        <p id="account-greeting" class="small"></p>
+        <button type="button" class="secondary" id="bloomzy-logout-button">Sign out</button>
+      </div>
+
+      <section id="home" class="screen active-screen">
+        <div class="welcome">
+          <div class="edha" aria-hidden="true">🦋</div>
+          <div>
+            <h1>Welcome to EDHA! 🌸</h1>
+            <p>Hi, lovely! I'm Edha, your little wellness companion. I'll cheer you on and help you bloom, one day at a time! 💗</p>
+          </div>
+        </div>
+        <div class="edha-message">
+          <div class="icon" aria-hidden="true">🦋</div>
+          <div><strong>Edha's little reminder 💗</strong><p id="dailyMessage">Every little step helps you grow.</p></div>
+        </div>
+        <div class="chat">
+          <strong>Ask Edha 💬</strong>
+          <p id="edha-chat-reply" class="small">Hi, lovely! How are you feeling today?</p>
+          <form id="edha-chat-form">
+            <input id="edha-chat-input" type="text" placeholder="Talk to Edha…" aria-label="Message Edha" required>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+        <h2>🌸 Today's Bloom</h2>
+        <div class="grid">
+          <div class="tile lav"><div class="emoji">👟</div><h3>Steps</h3><p id="homeSteps">0 / 10,000 steps</p></div>
+          <div class="tile mint">
+            <div class="emoji">💧</div><h3>Water</h3>
+            <p id="water">0 glasses</p><p id="waterVolume" class="small">0 ml</p>
+            <div class="water-controls">
+              <button type="button" class="secondary" id="remove-water" aria-label="Remove one glass of water">−</button>
+              <button type="button" id="add-water">+ Add glass</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="move" class="screen">
+        <h2>🏋️ EDHA Move</h2>
+        <div class="tracker">
+          <h3>👟 My Step Tracker</h3>
+          <div class="field">
+            <label for="stepGoal">Daily step goal</label>
+            <select id="stepGoal">
+              <option value="3000">3,000</option><option value="5000">5,000</option>
+              <option value="8000">8,000</option><option value="10000" selected>10,000</option>
+              <option value="12000">12,000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stepInput">Today's steps</label>
+            <input id="stepInput" type="number" min="0" max="200000" step="1" placeholder="Enter your steps" inputmode="numeric">
+          </div>
+          <button type="button" id="save-steps">Save today's steps</button>
+          <div class="stats">
+            <div class="stat">Today's steps<strong id="stepCount">0</strong></div>
+            <div class="stat">Daily goal<strong id="stepGoalText">10,000</strong></div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Daily step goal progress" aria-valuemin="0" aria-valuemax="100">
+            <div id="stepProgressBar" class="progress-fill"></div>
+          </div>
+          <p id="stepMessage" class="small">Every step counts. 🌷</p>
+        </div>
+        <div class="tracker">
+          <h3>🌷 Weekly movement plan</h3>
+          <p class="small">Choose the days you would like to move. Rest days are important too.</p>
+          <div class="day-grid" id="dayGrid" aria-label="Choose movement days"></div>
+          <div id="workoutPlan" class="panel">
+            <h3>Gentle movement</h3>
+            <p>Try a comfortable walk, chair squats, wall push-ups or stretching. Choose what feels right for your body.</p>
+            <label class="habit"><input id="workout-done" type="checkbox"> I completed today's movement</label>
+            <button type="button" id="save-workout">Save today's activity</button>
+            <p id="workoutMessage" class="small" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="nourish" class="screen">
+        <h2>🥗 EDHA Fuel &amp; Glow</h2>
+        <div class="edha-message">
+          <div class="icon" aria-hidden="true">🍲</div>
+          <div>
+            <strong>Eat well. Feel good.</strong>
+            <p class="small">A flexible collection of simple everyday ideas. Choose what you enjoy.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="recipeSearch">Find a meal</label>
+          <input id="recipeSearch" type="text" placeholder="Search poha, dal, momo…">
+        </div>
+        <div id="recipe-list" aria-live="polite"></div>
+        <div class="panel">
+          <h3>📅 My meal notes</h3>
+          <div class="field">
+            <label for="meal-note">What would you like to eat?</label>
+            <textarea id="meal-note" rows="3" placeholder="Write your meal plan…"></textarea>
+          </div>
+          <button type="button" id="save-meal-note">Save meal note</button>
+          <p id="meal-note-status" class="small" role="status"></p>
+        </div>
+      </section>
+
+      <section id="habits" class="screen">
+        <h2>🌷 EDHA My Journey</h2>
+        <div class="edha-message">
+          <div class="icon" aria-hidden="true">🌱</div>
+          <div><strong>Little steps make a lovely journey.</strong><p class="small">Celebrate the care you give yourself. Your progress does not need to be perfect.</p></div>
+        </div>
+        <div class="panel">
+          <h3>🌷 Today's Habits</h3>
+          <div class="habit"><input type="checkbox" id="h1"><label for="h1">Reach my personal step goal</label></div>
+          <div class="habit"><input type="checkbox" id="h2"><label for="h2">Drink water regularly</label></div>
+          <div class="habit"><input type="checkbox" id="h3"><label for="h3">Eat nourishing meals</label></div>
+          <div class="habit"><input type="checkbox" id="h4"><label for="h4">Move or recover</label></div>
+          <div class="habit"><input type="checkbox" id="h5"><label for="h5">Make time for rest</label></div>
+          <p id="habitProgress" class="small" aria-live="polite">0 of 5 habits completed</p>
+          <p class="small">Each habit you complete for the first time today earns 5 Bloom Points for your garden.</p>
+        </div>
+
+        <h2>🦋 My Happy Little Garden</h2>
+        <div class="panel">
+          <p class="small">Your garden grows as you care for yourself. Collect Bloom Points by completing your daily habits.</p>
+          <div class="garden-canvas" id="gardenCanvas" aria-label="Your happy little garden">🌱 🌷 🌼 🌸 🦋</div>
+          <p class="garden-points">🌷 <strong id="bloomPointBalance">0</strong> Bloom Points</p>
+          <div class="row">
+            <button type="button" class="secondary" id="plant-flower">Plant a flower · 10 points</button>
+            <button type="button" id="garden-theme">Change garden</button>
+          </div>
+          <p id="gardenMessage" class="small" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="progress" class="screen">
+        <h2>💗 EDHA Progress</h2>
+        <div class="tracker">
+          <h3>My weight journey</h3>
+          <p class="small">Optional personal tracking. Daily changes are normal; focus on wellbeing, not just numbers.</p>
+          <div class="field">
+            <label for="currentWeight">Today's weight (kg)</label>
+            <input id="currentWeight" type="number" min="1" max="500" step=".1" inputmode="decimal">
+          </div>
+          <button type="button" id="save-weight">Save entry</button>
+          <p id="weightMessage" class="small" role="status"></p>
+          <div id="weightHistory"></div>
+        </div>
+        <div class="tracker">
+          <h3>🌷 My weekly reflection</h3>
+          <textarea id="reflection" rows="4" placeholder="What went well this week? What are you proud of?"></textarea>
+          <button type="button" id="save-reflection">Save reflection</button>
+          <p id="reflectionMessage" class="small" role="status"></p>
+        </div>
+      </section>
+
+      <p class="footer-note">Your wellness entries are stored in this browser on this device. Signing in protects access to EDHA, but trackers are not yet synced to Supabase or across devices. Do not use a shared device for private entries. EDHA is a general wellbeing companion, not medical advice.</p>
+    </section>
+  </main>
+
+  <nav class="nav" id="bloomzy-nav" aria-label="Main navigation">
+    <a href="#home" data-screen="home"><span>🏠</span>Home</a>
+    <a href="#move" data-screen="move"><span>🏋️</span>EDHA Move</a>
+    <a href="#nourish" data-screen="nourish"><span>🥗</span>EDHA Fuel &amp; Glow</a>
+    <a href="#habits" data-screen="habits"><span>🌷</span>EDHA My Journey</a>
+    <a href="#progress" data-screen="progress"><span>💗</span>EDHA Progress</a>
+  </nav>
+
+  <script>
+    "use strict";
+    (() => {
+      const $ = id => document.getElementById(id);
+      const auth = $("bloomzy-auth");
+      const app = $("bloomzy-app");
+      const nav = $("bloomzy-nav");
+      const form = $("bloomzy-auth-form");
+      const authMsg = $("bloomzy-auth-message");
+      let authMode = "signup";
+      let recoveryMode = false;
+
+      const safeRead = (storageKey, fallback) => {
+        try {
+          const value = localStorage.getItem(storageKey);
+          return value === null ? fallback : JSON.parse(value);
+        } catch {
+          return fallback;
+        }
+      };
+      const today = () => {
+        const date = new Date();
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      };
+      const key = name => `bloomzy-${name}-${today()}`;
+
+      function setMode(mode) {
+        authMode = mode;
+        $("name-field").classList.toggle("hidden", mode !== "signup");
+        $("show-signup").classList.toggle("active", mode === "signup");
+        $("show-login").classList.toggle("active", mode === "login");
+        $("auth-heading").textContent = mode === "signup" ? "Your little world of wellbeing 💗" : "Welcome back, lovely! 🌸";
+        $("auth-submit").textContent = mode === "signup" ? "Create my account 🌷" : "Sign in 💗";
+        $("account-password").autocomplete = mode === "signup" ? "new-password" : "current-password";
+        authMsg.textContent = "";
+      }
+
+      $("show-signup").addEventListener("click", () => setMode("signup"));
+      $("show-login").addEventListener("click", () => setMode("login"));
+
+      function showScreen(id) {
+        const valid = ["home", "move", "nourish", "habits", "progress"];
+        // Old garden links now open My Journey, where the garden lives.
+        if (id === "garden") id = "habits";
+        if (!valid.includes(id)) id = "home";
+        document.querySelectorAll(".screen").forEach(screen => {
+          screen.classList.toggle("active-screen", screen.id === id);
+        });
+        document.querySelectorAll(".nav a").forEach(link => {
+          const active = link.dataset.screen === id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        history.replaceState(null, "", `#${id}`);
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll(".nav a").forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          showScreen(link.dataset.screen);
+        });
+      });
+
+      async function refreshSession() {
+        try {
+          const { data, error } = await bloomzySupabase.auth.getSession();
+          if (error) throw error;
+          const user = data.session?.user;
+          auth.classList.toggle("hidden", !!user);
+          app.classList.toggle("hidden", !user);
+          nav.classList.toggle("visible", !!user);
+          if (user) {
+            $("account-greeting").textContent = `Hi, ${user.user_metadata?.full_name || user.email || "lovely"} 💗`;
+            const requestedScreen = window.location.hash.slice(1);
+            showScreen(requestedScreen || "home");
+          }
+        } catch (error) {
+          authMsg.textContent = error.message || "We couldn't check your sign-in. Please refresh and try again.";
+        }
+      }
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const email = $("account-email").value.trim();
+        const password = $("account-password").value;
+        $("auth-submit").disabled = true;
+        authMsg.textContent = authMode === "signup" ? "Creating your account…" : "Signing you in…";
+        try {
+          let result;
+          if (authMode === "signup") {
+            result = await bloomzySupabase.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name: $("account-name").value.trim() } }
+            });
+          } else {
+            result = await bloomzySupabase.auth.signInWithPassword({ email, password });
+          }
+          if (result.error) throw result.error;
+          if (authMode === "signup" && !result.data.session) {
+            authMsg.textContent = "Your account has been created. Check your email if confirmation is enabled, then sign in. 💌";
+          } else {
+            authMsg.textContent = "Welcome to EDHA! 🌸";
+            await refreshSession();
+          }
+        } catch (error) {
+          authMsg.textContent = error.message || "Something went wrong. Please try again.";
+        } finally {
+          $("auth-submit").disabled = false;
+        }
+      });
+
+      $("forgot-password").addEventListener("click", async () => {
+        const email = $("account-email").value.trim();
+        if (!email) {
+          authMsg.textContent = "Enter your email address first, then tap Forgot password.";
+          return;
+        }
+        authMsg.textContent = "Sending password reset email…";
+        try {
+          const { error } = await bloomzySupabase.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+          });
+          authMsg.textContent = error ? error.message : "Check your email for a password reset link. 💗";
+        } catch (error) {
+          authMsg.textContent = error.message || "We couldn't send the reset email. Please try again.";
+        }
+      });
+
+      function enterRecovery() {
+        recoveryMode = true;
+        auth.classList.remove("hidden");
+        app.classList.add("hidden");
+        nav.classList.remove("visible");
+        form.classList.add("hidden");
+        document.querySelector(".auth-tabs").classList.add("hidden");
+        $("forgot-password").classList.add("hidden");
+        $("auth-heading").textContent = "Create a new password 💗";
+        $("password-reset-panel").classList.remove("hidden");
+      }
+
+      bloomzySupabase.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          enterRecovery();
+          return;
+        }
+        if (event === "SIGNED_OUT") {
+          recoveryMode = false;
+          form.classList.remove("hidden");
+          document.querySelector(".auth-tabs").classList.remove("hidden");
+          $("forgot-password").classList.remove("hidden");
+          $("password-reset-panel").classList.add("hidden");
+          setMode("login");
+        }
+        if (event === "SIGNED_IN" && !recoveryMode) {
+          auth.classList.add("hidden");
+          app.classList.remove("hidden");
+          nav.classList.add("visible");
+          $("account-greeting").textContent = `Hi, ${session?.user?.user_metadata?.full_name || session?.user?.email || "lovely"} 💗`;
+          showScreen("home");
+        }
+      });
+
+      $("password-reset-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const password = $("new-password").value;
+        const confirmPassword = $("confirm-new-password").value;
+        const message = $("password-reset-message");
+        if (password.length < 6) {
+          message.textContent = "Please use at least 6 characters.";
+          return;
+        }
+        if (password !== confirmPassword) {
+          message.textContent = "Your passwords do not match. 💗";
+          return;
+        }
+        message.textContent = "Saving your new password…";
+        try {
+          const { error } = await bloomzySupabase.auth.updateUser({ password });
+          if (error) throw error;
+          message.textContent = "Your password has been updated. You can now continue to EDHA. 🌸";
+          recoveryMode = false;
+          $("password-reset-panel").classList.add("hidden");
+          form.classList.remove("hidden");
+          document.querySelector(".auth-tabs").classList.remove("hidden");
+          $("forgot-password").classList.remove("hidden");
+          await refreshSession();
+        } catch (error) {
+          message.textContent = error.message || "We couldn't update your password. Please try again.";
+        }
+      });
+
+      $("bloomzy-logout-button").addEventListener("click", async () => {
+        const button = $("bloomzy-logout-button");
+        button.disabled = true;
+        try {
+          const { error } = await bloomzySupabase.auth.signOut();
+          if (error) throw error;
+          app.classList.add("hidden");
+          nav.classList.remove("visible");
+          auth.classList.remove("hidden");
+          authMsg.textContent = "You have signed out successfully.";
+        } catch (error) {
+          authMsg.textContent = error.message || "We couldn't sign you out. Please try again.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      // Bloom Points are awarded once per daily activity, so unchecking and
+      // rechecking a habit cannot repeatedly earn points on the same day.
+      
+let points = Math.max(0, Number(localStorage.getItem("bloomzy-points") || 0));
+let flowers = Math.max(3, Number(localStorage.getItem("bloomzy-flowers") || 3));
+let theme = Math.max(0, Number(localStorage.getItem("bloomzy-garden-theme") || 0));
+
+const themes = [
+  "🌱 🌷 🌼 🌸 🦋",
+  "🌸 🌺 🌷 🦋 💗",
+  "🌿 🌻 🍀 🌼 🐝",
+  "✨ 🌙 💜 🦋 🌟"
+];
+
+const flowerPalette = [
+  { name: "Pink", color: "#f28ab2" },
+  { name: "Lavender", color: "#a78bfa" },
+  { name: "Yellow", color: "#facc15" },
+  { name: "Peach", color: "#fb923c" },
+  { name: "Blue", color: "#60a5fa" },
+  { name: "White", color: "#f8fafc" }
+];
+
+let flowerColors = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("bloomzy-flower-colors") || "[]"
+  );
+  if (Array.isArray(saved)) flowerColors = saved;
+} catch {
+  flowerColors = [];
+}
+
+function renderGarden() {
+  $("bloomPointBalance").textContent = String(points);
+
+  const totalFlowers = 3 + Math.min(20, Math.max(0, flowers - 3));
+
+  while (flowerColors.length < totalFlowers) {
+    flowerColors.push("#f28ab2");
+  }
+
+  flowerColors = flowerColors.slice(0, totalFlowers);
+
+  const canvas = $("gardenCanvas");
+
+  const backgrounds = [
+    "linear-gradient(135deg, #dff1ff, #dff5d8)",
+    "linear-gradient(135deg, #ffe4ef, #f3e8ff)",
+    "linear-gradient(135deg, #fef3c7, #dcfce7)",
+    "linear-gradient(135deg, #ede9fe, #dbeafe)"
+  ];
+
+  canvas.style.background = backgrounds[theme % backgrounds.length];
+
+  canvas.innerHTML = Array.from(
+    { length: totalFlowers },
+    (_, index) => {
+      const color = flowerColors[index];
+      const selected = flowerPalette.find(
+        item => item.color === color
+      ) || flowerPalette[0];
+
+      return `
+        <button
+          type="button"
+          class="garden-flower"
+          data-flower-index="${index}"
+          title="Click to change flower colour"
+          aria-label="Flower ${index + 1}, ${selected.name}. Click to change colour."
+          style="padding:4px;border:0;background:transparent;cursor:pointer;border-radius:12px;"
+        >
+          <svg viewBox="0 0 60 80" width="54" height="70" aria-hidden="true">
+            <path d="M30 35 Q27 55 30 73"
+              stroke="#39834b" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M29 56 Q12 43 12 57 Q21 67 29 60"
+              fill="#70ad72"/>
+            <path d="M30 63 Q45 48 48 60 Q42 70 30 66"
+              fill="#70ad72"/>
+            <circle cx="30" cy="12" r="10" fill="${color}"/>
+            <circle cx="43" cy="23" r="10" fill="${color}"/>
+            <circle cx="38" cy="37" r="10" fill="${color}"/>
+            <circle cx="22" cy="37" r="10" fill="${color}"/>
+            <circle cx="17" cy="23" r="10" fill="${color}"/>
+            <circle cx="30" cy="25" r="7" fill="#fbbf24"/>
+          </svg>
+        </button>
+      `;
+    }
+  ).join("");
+
+  localStorage.setItem(
+    "bloomzy-flower-colors",
+    JSON.stringify(flowerColors)
+  );
+}
+
+$("gardenCanvas").addEventListener("click", event => {
+  const button = event.target.closest(".garden-flower");
+  if (!button) return;
+
+  const index = Number(button.dataset.flowerIndex);
+  const current = flowerPalette.findIndex(
+    item => item.color === flowerColors[index]
+  );
+
+  flowerColors[index] =
+    flowerPalette[(current + 1) % flowerPalette.length].color;
+
+  localStorage.setItem(
+    "bloomzy-flower-colors",
+    JSON.stringify(flowerColors)
+  );
+
+  renderGarden();
+});
+
+
+      function awardPoints(activity, amount, message) {
+        const awards = safeRead(key("garden-awards"), []);
+        if (awards.includes(activity)) return false;
+        awards.push(activity);
+        localStorage.setItem(key("garden-awards"), JSON.stringify(awards));
+        points += amount;
+        localStorage.setItem("bloomzy-points", String(points));
+        $("gardenMessage").textContent = message;
+        renderGarden();
+        return true;
+      }
+
+      // Daily encouragement and Ask Edha
+      const sayings = [
+        "You don't have to bloom overnight. Every little step helps you grow. 💗",
+        "Be proud of yourself for showing up today. 🌸",
+        "Rest is productive too. Give yourself kindness today. 💕",
+        "Small steps can lead to beautiful changes. 🌷",
+        "Today is another chance to care for yourself. 💗"
+      ];
+      $("dailyMessage").textContent = sayings[Math.floor(Date.now() / 86400000) % sayings.length];
+
+      const edhaReplies = [
+        { words: ["sad", "low", "upset", "cry", "lonely"], replies: [
+          "Oh sweetheart, I'm here with you. What's been making you feel this way? 💗",
+          "It's okay not to feel okay. Would you like to tell me about it? 🌷",
+          "You deserve kindness today. What's one little thing that might comfort you?"
+        ] },
+        { words: ["stress", "anxious", "worried", "overwhelmed"], replies: [
+          "Let's take a breath together. What's worrying you most right now? 💕",
+          "You don't have to solve everything today. What's one thing we can make easier?",
+          "I'm listening. Would a little breathing exercise help?"
+        ] },
+        { words: ["tired", "sleep", "exhausted", "rest"], replies: [
+          "Your body might be asking for a break. Have you had enough rest lately? 🌙",
+          "Rest is self-care too! Could you make a little time to relax today?",
+          "Let's take things slowly. What's been taking up your energy?"
+        ] },
+        { words: ["happy", "good", "great", "excited", "amazing"], replies: [
+          "That makes me smile! 🦋 What made your day special?",
+          "I love this energy! What's the best thing that happened today?",
+          "You deserve these happy moments! Tell me more! 💗"
+        ] },
+        { words: ["water", "drink", "hydration"], replies: [
+          "Hydration check! 💧 Have you had a glass of water recently?",
+          "Let's take a little sip together. How is your water goal going?",
+          "Every sip counts! Are you keeping up with your water tracker?"
+        ] },
+        { words: ["exercise", "workout", "move", "walk", "fitness"], replies: [
+          "Let's get moving gently! What kind of movement do you enjoy most?",
+          "Even five minutes counts. Would you prefer a walk or some stretching?",
+          "Movement should feel good, not like punishment. What's your favourite way to move?"
+        ] },
+        { words: ["food", "eat", "meal", "recipe", "hungry"], replies: [
+          "Let's nourish your body! What kind of food are you craving today? 🥗",
+          "Food is also about enjoyment. Have you tried anything delicious lately?",
+          "Would you like something quick and easy, or something fun to cook?"
+        ] },
+        { words: ["habit", "routine", "goal", "progress", "morning", "motivation", "motivated", "productive"], replies: [
+          "Let's build a gentle morning routine! 🌸 Start with a glass of water, five minutes of stretching, and a nourishing breakfast. Which would you like to try first?",
+          "Let's make your goal manageable! 💗 Choose one small habit, practise it for five minutes today, and celebrate completing it. What habit matters most to you?",
+          "Feeling unmotivated? That's okay! Pick just one tiny task, set a five-minute timer, and begin. What's the first thing you'd like to accomplish?",
+          "Let's create a routine together! 🌷 Try waking up, drinking water, moving your body gently, and writing down one daily goal. Which step sounds easiest?",
+          "Progress takes patience. Choose one small action you can repeat every day. What would you love to improve?"
+        ] },
+        { words: ["hello", "hi", "hey", "hiya"], replies: [
+          "Hiii! 🌸 How are you feeling today?",
+          "Hello, lovely! What's on your mind?",
+          "There you are! Tell me, how has your day been?"
+        ] },
+        { words: ["thank", "thanks"], replies: [
+          "Always here to cheer you on! 💗 What else is on your mind?",
+          "Aww, you're welcome! How are you feeling now? 🌷"
+        ] }
+      ];
+
+      $("edha-chat-form").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = $("edha-chat-input");
+        const question = input.value.trim().toLowerCase();
+        if (!question) return;
+        let options = [
+          "I'm listening! Can you tell me a little more? 💗",
+          "That's interesting! How does that make you feel?",
+          "I'm here for you. What would you like to focus on today? 🌸",
+          "Let's take this one step at a time. What do you think would help?",
+          "Tell me more! I want to hear what's on your mind. 🦋"
+        ];
+        const category = edhaReplies.find(item => item.words.some(word => question.includes(word)));
+        if (category) options = category.replies;
+        const previous = $("edha-chat-reply").textContent;
+        let answer = options[Math.floor(Math.random() * options.length)];
+        if (options.length > 1 && answer === previous) answer = options[(options.indexOf(answer) + 1) % options.length];
+        $("edha-chat-reply").textContent = answer;
+        input.value = "";
+      });
+
+      // Water tracker
+      let glasses = Math.max(0, Number(localStorage.getItem(key("water")) || 0));
+      function renderWater() {
+        const millilitres = glasses * 250;
+        $("water").textContent = `${glasses} ${glasses === 1 ? "glass" : "glasses"}`;
+        $("waterVolume").textContent = `${millilitres} ml · ${(millilitres / 1000).toFixed(2)} L`;
+      }
+      $("add-water").addEventListener("click", () => {
+        glasses += 1;
+        localStorage.setItem(key("water"), String(glasses));
+        renderWater();
+      });
+      $("remove-water").addEventListener("click", () => {
+        glasses = Math.max(0, glasses - 1);
+        localStorage.setItem(key("water"), String(glasses));
+        renderWater();
+      });
+      renderWater();
+
+      // Step tracker
+      let stepGoal = Number(localStorage.getItem("bloomzy-step-goal") || 10000);
+      let steps = Math.max(0, Number(localStorage.getItem(key("steps")) || 0));
+      function renderSteps() {
+        $("stepGoal").value = String(stepGoal);
+        $("stepCount").textContent = steps.toLocaleString();
+        $("stepGoalText").textContent = stepGoal.toLocaleString();
+        $("homeSteps").textContent = `${steps.toLocaleString()} / ${stepGoal.toLocaleString()} steps`;
+        const percent = Math.min(100, (steps / stepGoal) * 100);
+        $("stepProgressBar").style.width = `${percent}%`;
+        $("stepProgressBar").parentElement.setAttribute("aria-valuenow", String(Math.round(percent)));
+      }
+      $("stepGoal").addEventListener("change", () => {
+        stepGoal = Number($("stepGoal").value);
+        localStorage.setItem("bloomzy-step-goal", String(stepGoal));
+        renderSteps();
+      });
+      $("save-steps").addEventListener("click", () => {
+        const value = Number($("stepInput").value);
+        if (!Number.isInteger(value) || value < 0 || value > 200000) {
+          $("stepMessage").textContent = "Please enter a valid step count.";
+          return;
+        }
+        steps = value;
+        localStorage.setItem(key("steps"), String(steps));
+        $("stepMessage").textContent = steps >= stepGoal
+          ? "You reached your step goal! Wonderful work. 🌷"
+          : "Your steps have been saved. Every step counts! 💗";
+        if (steps >= stepGoal) awardPoints("step-goal", 5, "You reached your step goal and earned 5 Bloom Points! 🌷");
+        $("stepInput").value = "";
+        renderSteps();
+      });
+      renderSteps();
+
+      // My Journey habits
+      const habitIds = ["h1", "h2", "h3", "h4", "h5"];
+      const savedHabits = safeRead(key("habits"), []);
+      function saveHabits() {
+        const values = habitIds.map(id => $(id).checked);
+        localStorage.setItem(key("habits"), JSON.stringify(values));
+        $("habitProgress").textContent = `${values.filter(Boolean).length} of 5 habits completed`;
+      }
+      habitIds.forEach((id, index) => {
+        $(id).checked = savedHabits[index] === true;
+        $(id).addEventListener("change", () => {
+          saveHabits();
+          if ($(id).checked) awardPoints(`habit-${id}`, 5, "Lovely work! You earned 5 Bloom Points for caring for yourself. 🌸");
+        });
+      });
+      saveHabits();
+
+      // Weekly movement selector and activity
+      const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const days = safeRead("bloomzy-selected-days", ["Mon", "Tue", "Thu", "Sat"]);
+      const dayGrid = $("dayGrid");
+      dayNames.forEach(day => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = day;
+        button.setAttribute("aria-pressed", String(days.includes(day)));
+        button.classList.toggle("active", days.includes(day));
+        button.addEventListener("click", () => {
+          const index = days.indexOf(day);
+          if (index >= 0) days.splice(index, 1);
+          else days.push(day);
+          button.classList.toggle("active", days.includes(day));
+          button.setAttribute("aria-pressed", String(days.includes(day)));
+          localStorage.setItem("bloomzy-selected-days", JSON.stringify(days));
+        });
+        dayGrid.append(button);
+      });
+      $("save-workout").addEventListener("click", () => {
+        if (!$("workout-done").checked) {
+          $("workoutMessage").textContent = "Tick the box when you've completed your chosen activity.";
+          return;
+        }
+        localStorage.setItem(key("workout"), "done");
+        $("workoutMessage").textContent = "Lovely job showing up for yourself! 🌸";
+        awardPoints("workout", 5, "Your movement earned you 5 Bloom Points! 🌷");
+      });
+
+      // Fuel & Glow: balanced meal inspiration and optional calorie guidance
+      const recipeData = [
+        {
+          name: "Vegetable Poha",
+          type: "Breakfast · Indian · Vegetarian",
+          desc: "Flattened rice with peas, peanuts, lemon and curry leaves.",
+          protein: 9, fibre: 5, carbs: 48, calories: 300,
+          ingredients: "Poha, peas, peanuts, onion, lemon, curry leaves and a little oil.",
+          steps: "Rinse poha briefly. Soften onion and peas with spices in a little oil. Fold in poha, warm through and finish with peanuts and lemon.",
+          swap: "Add boiled eggs or plain yoghurt for extra protein."
+        },
+        {
+          name: "Nepali Dal Bhat",
+          type: "Lunch or dinner · Nepali · Vegetarian",
+          desc: "Rice, lentil dal and seasonal vegetable tarkari.",
+          protein: 17, fibre: 12, carbs: 75, calories: 480,
+          ingredients: "Rice, lentils, seasonal vegetables, onion, garlic, turmeric and cumin.",
+          steps: "Cook rice. Simmer lentils with turmeric until soft. Cook seasonal vegetables with onion, garlic and cumin. Serve together.",
+          swap: "Add tofu, paneer or an egg if you want more protein."
+        },
+        {
+          name: "Vegetable Momo",
+          type: "Snack or meal · Nepali · Vegetarian",
+          desc: "Steamed dumplings with cabbage, carrot and a tomato dip.",
+          protein: 8, fibre: 5, carbs: 42, calories: 260,
+          ingredients: "Momo wrappers, cabbage, carrot, onion, ginger and tomato chutney.",
+          steps: "Mix finely chopped vegetables with ginger and seasoning. Fill wrappers, seal and steam until cooked. Serve with tomato chutney.",
+          swap: "Use minced chicken, tofu or paneer as a filling alternative."
+        },
+        {
+          name: "Paneer Curry",
+          type: "Dinner · Indian · Vegetarian · Protein",
+          desc: "Paneer in a gently spiced tomato gravy.",
+          protein: 22, fibre: 5, carbs: 28, calories: 390,
+          ingredients: "Paneer, tomatoes, onion, ginger, garlic and spices.",
+          steps: "Soften onion, add ginger-garlic and spices, then tomatoes. Cook until saucy, add paneer and simmer gently. Serve with roti or rice.",
+          swap: "Use tofu instead of paneer if you prefer."
+        },
+        {
+          name: "Egg Bhurji",
+          type: "Breakfast · Indian · Protein",
+          desc: "Soft scrambled eggs with tomato, onion and spinach.",
+          protein: 18, fibre: 4, carbs: 12, calories: 240,
+          ingredients: "Eggs, tomato, onion, spinach, cumin and a little oil.",
+          steps: "Soften onion and tomato with cumin. Add spinach, then beaten eggs. Stir gently until fully cooked and serve with roti.",
+          swap: "Try crumbled tofu instead of eggs."
+        },
+        {
+          name: "Berry Yoghurt Oats",
+          type: "Breakfast · Vegetarian · Protein · Fibre",
+          desc: "Creamy oats with yoghurt, berries and seeds.",
+          protein: 20, fibre: 9, carbs: 48, calories: 370,
+          ingredients: "Oats, plain Greek yoghurt, berries, chia seeds and milk.",
+          steps: "Mix oats, yoghurt and milk. Leave overnight in the fridge or cook the oats first. Top with berries and chia seeds.",
+          swap: "Use soy yoghurt and soy milk for a plant-based version."
+        },
+        {
+          name: "Chickpea Rainbow Salad",
+          type: "Lunch · Vegetarian · Fibre",
+          desc: "Chickpeas, cucumber, tomatoes, greens and lemon dressing.",
+          protein: 15, fibre: 13, carbs: 42, calories: 350,
+          ingredients: "Cooked chickpeas, cucumber, tomatoes, lettuce, lemon and olive oil.",
+          steps: "Rinse chickpeas. Chop the vegetables. Mix everything with lemon juice, olive oil and your favourite herbs.",
+          swap: "Add grilled chicken, tuna or feta if you like."
+        },
+        {
+          name: "Chicken Rice Bowl",
+          type: "Lunch or dinner · Non-vegetarian · Protein",
+          desc: "Grilled chicken with brown rice and colourful vegetables.",
+          protein: 35, fibre: 7, carbs: 52, calories: 460,
+          ingredients: "Chicken breast, brown rice, broccoli, carrots and olive oil.",
+          steps: "Cook rice. Season and cook chicken thoroughly. Steam or stir-fry vegetables. Serve together.",
+          swap: "Replace chicken with tofu, tempeh or beans."
+        },
+        {
+          name: "Salmon and Sweet Potato",
+          type: "Dinner · Non-vegetarian · Protein",
+          desc: "Oven-cooked salmon with sweet potato and green vegetables.",
+          protein: 32, fibre: 8, carbs: 43, calories: 470,
+          ingredients: "Salmon, sweet potato, broccoli, lemon and olive oil.",
+          steps: "Bake diced sweet potato until tender. Cook salmon thoroughly with lemon. Steam broccoli and serve together.",
+          swap: "Try baked tofu, beans or chicken instead of salmon."
+        },
+        {
+          name: "Tofu Vegetable Stir-Fry",
+          type: "Lunch or dinner · Vegan · Protein · Fibre",
+          desc: "Tofu with colourful vegetables and brown rice.",
+          protein: 23, fibre: 8, carbs: 50, calories: 420,
+          ingredients: "Firm tofu, broccoli, peppers, carrots, brown rice and soy sauce.",
+          steps: "Cook rice. Brown tofu in a pan. Add chopped vegetables and a little soy sauce. Stir-fry until vegetables are tender.",
+          swap: "Use chicken, prawns or paneer instead of tofu."
+        },
+        {
+          name: "Red Lentil Soup",
+          type: "Lunch · Vegetarian · Vegan · Fibre",
+          desc: "A comforting lentil soup with carrots and warming spices.",
+          protein: 18, fibre: 13, carbs: 40, calories: 310,
+          ingredients: "Red lentils, carrots, onion, tomatoes, garlic and vegetable stock.",
+          steps: "Soften onion and garlic. Add carrots, lentils, tomatoes and stock. Simmer until the lentils are soft. Blend if desired.",
+          swap: "Serve with yoghurt or a boiled egg for extra protein."
+        },
+        {
+          name: "Apple and Peanut Butter",
+          type: "Snack · Vegetarian · Fibre",
+          desc: "Apple slices with peanut butter for a satisfying snack.",
+          protein: 5, fibre: 5, carbs: 25, calories: 190,
+          ingredients: "One apple and one tablespoon of peanut butter.",
+          steps: "Wash and slice the apple. Serve with peanut butter for dipping.",
+          swap: "Try almond butter, sunflower seed butter or yoghurt."
+        },
+        {
+          name: "Tuna and Sweetcorn Toast",
+          type: "Lunch or snack · Non-vegetarian · Protein",
+          desc: "Wholegrain toast topped with tuna, sweetcorn and yoghurt.",
+          protein: 25, fibre: 6, carbs: 32, calories: 320,
+          ingredients: "Tuna, wholegrain bread, sweetcorn, plain yoghurt and lemon.",
+          steps: "Mix drained tuna and sweetcorn with yoghurt and lemon. Spoon over toasted wholegrain bread.",
+          swap: "Use mashed chickpeas instead of tuna."
+        }
+      ];
+
+      function renderRecipes() {
+        const query = $("recipeSearch").value.trim().toLowerCase();
+        const recipeList = $("recipe-list");
+        recipeList.innerHTML = "";
+
+        const found = recipeData.filter(recipe =>
+          `${recipe.name} ${recipe.type} ${recipe.desc} ${recipe.ingredients} ${recipe.swap}`
+            .toLowerCase().includes(query)
+        );
+
+        if (!found.length) {
+          recipeList.textContent = "No matching ideas yet. Try another search. 💗";
+          return;
+        }
+
+        found.forEach(recipe => {
+          const card = document.createElement("article");
+          card.className = "recipe";
+
+          const heading = document.createElement("h3");
+          heading.textContent = recipe.name;
+
+          const meta = document.createElement("p");
+          meta.className = "small";
+          meta.textContent = recipe.type;
+
+          const description = document.createElement("p");
+          description.textContent = recipe.desc;
+
+          const nutrition = document.createElement("p");
+          nutrition.className = "small";
+          nutrition.textContent =
+            `Approx. per serving: ${recipe.calories} kcal · ` +
+            `${recipe.protein}g protein · ${recipe.fibre}g fibre · ` +
+            `${recipe.carbs}g carbohydrates`;
+
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "View ingredients, method and alternatives";
+
+          const ingredients = document.createElement("p");
+          ingredients.textContent = `Ingredients: ${recipe.ingredients}`;
+
+          const method = document.createElement("p");
+          method.textContent = `Method: ${recipe.steps}`;
+
+          const alternative = document.createElement("p");
+          alternative.textContent = `Easy alternative: ${recipe.swap}`;
+
+          details.append( summary, ingredients, method, alternative );
+          card.append(heading, meta, description, nutrition, details);
+          recipeList.append(card);
+        });
+      }
+
+      $("recipeSearch").addEventListener("input", renderRecipes);
+      renderRecipes();
+
+      // Optional adult daily energy estimate
+      const caloriePanel = document.createElement("div");
+      caloriePanel.className = "panel";
+      caloriePanel.innerHTML = `
+        
+<h3>🌸 My BMI Guide</h3>
+<p class="small">
+  Discover your general adult BMI category using your height and weight.
+</p>
+
+<div class="field">
+  <label for="bmi-height">Height (cm)</label>
+  <input id="bmi-height" type="number" min="120" max="230"
+    placeholder="e.g. 165" inputmode="decimal">
+</div>
+
+<div class="field">
+  <label for="bmi-weight">Weight (kg)</label>
+  <input id="bmi-weight" type="number" min="35" max="300"
+    placeholder="e.g. 65" inputmode="decimal">
+</div>
+
+<button type="button" id="calculate-bmi">
+  Calculate my BMI 🌷
+</button>
+
+<p id="bmi-result" class="small" role="status" aria-live="polite"></p>
+
+<hr>
+
+<h3>🔥 My Daily Energy Guide</h3>
+<p class="small">
+  Get an optional estimate of your daily maintenance energy needs.
+  No strict diets or calorie targets required.
+</p>
+
+<div class="field">
+  <label for="calorie-age">Age (18 or older)</label>
+  <input id="calorie-age" type="number" min="18" max="100"
+    placeholder="Your age" inputmode="numeric">
+</div>
+
+<div class="field">
+  <label for="calorie-equation">Calculation option</label>
+  <select id="calorie-equation">
+    <option value="female">Female equation</option>
+    <option value="male">Male equation</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="calorie-height">Height (cm)</label>
+  <input id="calorie-height" type="number" min="120" max="230"
+    placeholder="e.g. 165" inputmode="decimal">
+</div>
+
+<div class="field">
+  <label for="calorie-weight">Weight (kg)</label>
+  <input id="calorie-weight" type="number" min="35" max="300"
+    placeholder="e.g. 65" inputmode="decimal">
+</div>
+
+<div class="field">
+  <label for="calorie-activity">Usual activity level</label>
+  <select id="calorie-activity">
+    <option value="1.2">Sedentary — little planned activity</option>
+    <option value="1.375">Lightly active — 1–3 days per week</option>
+    <option value="1.55">Moderately active — 3–5 days per week</option>
+    <option value="1.725">Very active — 6–7 days per week</option>
+    <option value="1.9">Extra active — very demanding activity</option>
+  </select>
+</div>
+
+<button type="button" id="calculate-calories">
+  Estimate my daily energy 🌷
+</button>
+
+<p id="calorie-result" class="small" role="status" aria-live="polite"></p>
+
+<p class="small">
+  This is a rough adult maintenance-energy estimate, not a prescription
+  or a weight-loss target. Actual needs vary. This calculator is not
+  intended for anyone under 18, pregnant or breastfeeding, or anyone
+  who needs individual nutrition advice. You can skip calorie estimates
+  whenever you wish.
+</p>
+
+      `;
+      $("recipe-list").before(caloriePanel);
+      
+
+
+const bmiButton = $("calculate-bmi");
+
+if (bmiButton) {
+  bmiButton.addEventListener("click", () => {
+    const height = Number($("bmi-height").value) / 100;
+    const weight = Number($("bmi-weight").value);
+    const result = $("bmi-result");
+
+    if (!height || height <= 0 || !weight || weight <= 0) {
+      result.textContent = "Please enter your height and weight first. 💗";
+      return;
+    }
+
+    const bmi = weight / (height * height);
+    let category = "";
+
+    if (bmi < 18.5) {
+      category = "Underweight";
+    } else if (bmi < 25) {
+      category = "Healthy weight range";
+    } else if (bmi < 30) {
+      category = "Overweight";
+    } else if (bmi < 35) {
+      category = "Obesity class 1";
+    } else if (bmi < 40) {
+      category = "Obesity class 2";
+    } else {
+      category = "Obesity class 3";
+    }
+
+    result.textContent =
+      `Your BMI is ${bmi.toFixed(1)} — ${category}. ` +
+      "This is a general adult screening guide, not a diagnosis. " +
+      "BMI does not measure your overall health or define your worth. 🌸";
+  });
+}
+
+     const calculateButton = $("calculate-calories");
+if (calculateButton) calculateButton.addEventListener("click", () => {
+        const age = Number($("calorie-age").value);
+        const height = Number($("calorie-height").value);
+        const weight = Number($("calorie-weight").value);
+        const equation = $("calorie-equation").value;
+        const activity = Number($("calorie-activity").value);
+        const result = $("calorie-result");
+
+        if (
+          !Number.isFinite(age) || age < 18 || age > 100 ||
+          !Number.isFinite(height) || height < 120 || height > 230 ||
+          !Number.isFinite(weight) || weight < 35 || weight > 300
+        ) {
+          result.textContent =
+            "Please enter an age of 18–100, height of 120–230 cm and weight of 35–300 kg.";
+          return;
+        }
+
+        // Mifflin-St Jeor equation: estimated resting energy expenditure.
+        const base = 10 * weight + 6.25 * height - 5 * age;
+        const resting = equation === "female" ? base - 161 : base + 5;
+        const daily = Math.round((resting * activity) / 50) * 50;
+
+        result.textContent =
+          `Your estimated maintenance energy is around ${daily.toLocaleString()} kcal per day. ` +
+          `Think of this as a broad starting estimate, not a rule. Your actual needs may be different. 💗`;
+      });
+
+      // Save meal notes on this device
+      $("save-meal-note").addEventListener("click", () => {
+        localStorage.setItem("bloomzy-meal-note", $("meal-note").value);
+        $("meal-note-status").textContent =
+          "Your meal note has been saved on this device. 💗";
+      });
+
+      $("meal-note").value =
+        localStorage.getItem("bloomzy-meal-note") || "";
+
+     
+      function renderWeights() {
+        const records = safeRead("bloomzy-weight-history", []);
+        const history = $("weightHistory");
+        history.innerHTML = "";
+        records.slice().reverse().forEach(record => {
+          const row = document.createElement("div");
+          row.className = "list-row";
+          const date = document.createElement("span");
+          date.textContent = record.date;
+          const value = document.createElement("strong");
+          value.textContent = `${record.weight} kg`;
+          row.append(date, value);
+          history.append(row);
+        });
+        if (!records.length) history.textContent = "No entries saved yet.";
+      }
+      $("save-weight").addEventListener("click", () => {
+        const weight = Number($("currentWeight").value);
+        if (!Number.isFinite(weight) || weight < 1 || weight > 500) {
+          $("weightMessage").textContent = "Please enter a valid weight in kg.";
+          return;
+        }
+        const records = safeRead("bloomzy-weight-history", []);
+        records.push({ date: today(), weight });
+        localStorage.setItem("bloomzy-weight-history", JSON.stringify(records));
+        $("currentWeight").value = "";
+        $("weightMessage").textContent = "Your entry has been saved. 💗";
+        renderWeights();
+      });
+      renderWeights();
+      $("reflection").value = localStorage.getItem(key("reflection")) || "";
+      $("save-reflection").addEventListener("click", () => {
+        localStorage.setItem(key("reflection"), $("reflection").value);
+        $("reflectionMessage").textContent = "Your reflection has been saved. 🌷";
+      });
+
+      // Happy Little Garden controls
+      $("plant-flower").addEventListener("click", () => {
+        if (points < 10) {
+          $("gardenMessage").textContent = "You need 10 Bloom Points to plant a flower. Complete a habit to earn points. 🌱";
+          return;
+        }
+        points -= 10;
+        flowers += 1;
+        localStorage.setItem("bloomzy-points", String(points));
+        localStorage.setItem("bloomzy-flowers", String(flowers));
+        $("gardenMessage").textContent = "A new flower has bloomed! 🌸";
+        renderGarden();
+      });
+      $("garden-theme").addEventListener("click", () => {
+        theme = (theme + 1) % themes.length;
+        localStorage.setItem("bloomzy-garden-theme", String(theme));
+        renderGarden();
+      });
+      renderGarden();
+
+      // Restore an existing sign-in session.
+      refreshSession();
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(error => {
+            console.warn("EDHA offline setup:", error);
+          });
+        });
+      }
+    })();
+  </script>
+  <script src="./bloomzy-smart-workouts.js"></script>
+</body>
+</html>
